@@ -64,3 +64,11 @@ l0062,custom,women_lifting_perho,practised_in,place,perho,paulaharju01011930:per
 l0063,custom,women_lifting_perho,practised_at,stone,perho2,pohjolanhelleenit01012007:perho2,local_tradition,certain,
 l0064,custom,guest_challenge_ritola,practised_at,stone,haapavesi1,suomenurheilulehti01041911:haapavesi1,documented,certain,
 l0065,custom,holy_evening_lifting_sonkajarvi,practised_at,stone,sonkajarvi1,hakkapeliitta29091931:sonkajarvi1,local_tradition,certain,
+l0066,custom,marriage_lift_terjarv,practised_at,stone,teerijarvi1,sls407_22:teerijarvi1,local_tradition,certain,'The old people claimed' (1932 caption).
+l0067,custom,shoulder_throw_jomala,practised_at,stone,jomala1,sls399b_16:jomala1,documented,probable,"The caption describing the shoulder throw belongs to the Björsby photo, and one informant is from Björsby."
+l0068,person,maximilian_stejskal,photographed,stone,teerijarvi1,sls407_22:teerijarvi1,documented,certain,
+l0069,person,maximilian_stejskal,photographed,stone,jomala1,sls399b_16:jomala1,documented,certain,
+l0070,person,joensuun_iso_heikki,lifted,stone,saarijarvi1,sks1949koskela:saarijarvi1,local_tradition,possible,
+l0071,story,iso_heikki_lifts_vakikivi,about,stone,saarijarvi1,sks1949koskela:saarijarvi1,local_tradition,possible,
+l0072,story,iso_heikki_lifts_vakikivi,features,person,joensuun_iso_heikki,sks1949koskela:saarijarvi1,local_tradition,certain,
+l0073,story,iso_heikki_lifts_vakikivi,set_in,place,saarijarvi,sks1949koskela:saarijarvi1,local_tradition,certain,
