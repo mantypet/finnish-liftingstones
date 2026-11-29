@@ -72,7 +72,7 @@ liitto18081914,newspaper,,,1914-08-18,day,,https://digi.kansalliskirjasto.fi/san
 liitto20031913,newspaper,,,1913-03-20,day,,https://digi.kansalliskirjasto.fi/sanomalehti/binding/1265176?page=1,2025-12-05,fi,,,,,
 liitto28101922,newspaper,,,1922-10-28,day,,https://digi.kansalliskirjasto.fi/sanomalehti/binding/1432505?term=v%C3%A4kikiven&page=6,2025-12-15,fi,,,,,
 louhi10061898,newspaper,,,1898-06-10,day,,https://digi.kansalliskirjasto.fi/sanomalehti/binding/531053?term=w%C3%A4kikiwen&page=2,2025-12-13,fi,,,,,
-map20260530,dataset,Stone map data (docs/stones.json),,2026-05-30,day,,docs/stones.json,,,,,,,Coordinates placed by the researcher for the web map; also entry_data/2026-05-30-finstones_mun.geoJSON.
+map20260530,dataset,Stone map data 2026-05-30,,2026-05-30,day,,data/sources/2026-05-30-map-stones.json,,,,,,,Coordinates placed by the researcher for the web map; original GeoJSON in data/sources/2026-05-30-finstones_mun.geojson.
 nousevavoima01111928,periodical,,Toivo Salonen,1928-11-01,day,,https://digi.kansalliskirjasto.fi/aikakausi/binding/868021?term=Kivennosto&page=25&ocr=true,2026-02-12,fi,,,,,
 nuorisoseuralainen1909,book,,Prof. Dr. Ferdinand August Schmidt,,,,https://digi.kansalliskirjasto.fi/teos/binding/1985448?term=Kivennosto&page=33,,fi,,,,,
 osterbottenstidning09062019,newspaper,Österbottens Tidning,,2019-06-09,day,,https://www.osterbottenstidning.fi/nykarleby/alla-munsalas-konfirmander-mellan-tva-parmar/,2026-09-11,sv,,,,,

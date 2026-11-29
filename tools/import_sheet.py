@@ -3,7 +3,7 @@
     python tools/import_sheet.py [--force]
 
 Reads  data/sources/2026-01-09-finnish-stones-sources_cleaned.xlsx
-       docs/stones.json (the map's stone list, 2026-05-30)
+       data/sources/2026-05-30-map-stones.json (the map's stone list, 2026-05-30)
 Writes data/csv/*.csv
 
 This was run once to create data/csv/. From then on the CSV files are the
@@ -30,7 +30,7 @@ import openpyxl
 
 ROOT = Path(__file__).resolve().parents[1]
 SHEET = ROOT / "data/sources/2026-01-09-finnish-stones-sources_cleaned.xlsx"
-MAP = ROOT / "docs/stones.json"
+MAP = ROOT / "data/sources/2026-05-30-map-stones.json"
 OUT = ROOT / "data/csv"
 
 SHEET_SRC = "sheet20260109"
@@ -553,9 +553,9 @@ def main():
                               pub_date="2026-01-09", date_precision="day",
                               url="data/sources/2026-01-09-finnish-stones-sources_cleaned.xlsx",
                               note="The project's own research log. Basis for stone status, condition and coordinates.")
-    sources[MAP_SRC] = dict(source_id=MAP_SRC, source_type="dataset", title="Stone map data (docs/stones.json)",
-                            pub_date="2026-05-30", date_precision="day", url="docs/stones.json",
-                            note="Coordinates placed by the researcher for the web map; also entry_data/2026-05-30-finstones_mun.geoJSON.")
+    sources[MAP_SRC] = dict(source_id=MAP_SRC, source_type="dataset", title="Stone map data 2026-05-30",
+                            pub_date="2026-05-30", date_precision="day", url="data/sources/2026-05-30-map-stones.json",
+                            note="Coordinates placed by the researcher for the web map; original GeoJSON in data/sources/2026-05-30-finstones_mun.geojson.")
     sources[REPORT_SRC] = dict(source_id=REPORT_SRC, source_type="analysis", title="Finnish lifting stones: source analysis",
                                pub_date="2026-11-27", date_precision="day", url="https://claude.ai/artifact/7BbyoeSodsiXPLsMRpkVrp",
                                note="Cross-reading of the sheet and ten excerpts. Basis for the reprint links and the Perho split.")

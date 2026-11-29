@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -94,9 +94,9 @@
       border-bottom: none;
     }
 
-    .popup-notes {
-      color: #666;
-      font-style: italic;
+    .popup-src {
+      color: #777;
+      font-size: 0.78rem;
     }
 
     footer {
@@ -116,14 +116,14 @@
 <header>
   <span style="font-size:1.5rem">🪨</span>
   <h1>Finnish Liftingstones</h1>
-  <span class="subtitle" id="count">ladataan…</span>
+  <span class="subtitle" id="count">loading…</span>
 </header>
 
 <div id="map"></div>
 
 <footer>
-  Koordinaatit: EUREF-FIN / TM35FIN (EPSG:3067) &nbsp;|&nbsp;
-  Lähde: TODO
+  Coordinates: ETRS-TM35FIN (EPSG:3067) &nbsp;|&nbsp;
+  Data: <a href="https://github.com/mantypet/finnish-liftingstones/tree/master/data">stone database</a>, every fact linked to its source
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>

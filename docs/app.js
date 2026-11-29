@@ -1,3 +1,6 @@
+// Map of Finnish lifting stones. Data: stones.json, generated from the stone
+// database by tools/export_map.py (do not edit stones.json by hand).
+
 const map = L.map('map').setView([64.5, 26.0], 5);
 
 L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
@@ -13,22 +16,43 @@ const stoneIcon = L.divIcon({
   popupAnchor: [0, -15]
 });
 
+const STATUS = {
+  confirmed: 'Confirmed',
+  unconfirmed: 'Unconfirmed',
+  unknown: 'Not checked',
+  lost: 'Lost'
+};
+
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function row(label, html) {
+  return html ? `<tr><td>${label}</td><td>${html}</td></tr>` : '';
+}
+
 function buildPopup(stone) {
-  const tm35 = stone.northing && stone.easting
-    ? `<tr><td>TM35FIN</td><td>N ${stone.northing.toLocaleString('fi-FI')} E ${stone.easting.toLocaleString('fi-FI')}</td></tr>`
-    : '';
-  const notes = stone.notes
-    ? `<tr><td colspan="2" class="popup-notes">${stone.notes}</td></tr>`
-    : '';
+  const place = [stone.parish, stone.municipality]
+    .filter((v, i, a) => v && a.indexOf(v) === i).map(esc).join(', ');
+  const weights = stone.weights.map(w => {
+    const src = w.url
+      ? `<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.source)}</a>`
+      : esc(w.source);
+    return `${esc(w.value)} <span class="popup-src">(${src})</span>`;
+  }).join('<br>');
   return `
     <div class="popup-content">
-      <h3>${stone.name}</h3>
+      <h3>${esc(stone.name)}</h3>
       <table class="popup-table">
-        <tr><td>Location</td><td>${stone.location}</td></tr>
-        <tr><td>Weight</td><td>${stone.weight_kg} kg</td></tr>
-        <tr><td>Historical Stone</td><td>${stone.historical}</td></tr>
-        ${tm35}
-        ${notes}
+        ${row('Also', stone.other_names.map(esc).join(', '))}
+        ${row('Place', place)}
+        ${row('Type', esc(stone.type))}
+        ${row('Status', esc(STATUS[stone.status] || stone.status))}
+        ${row('Weight', weights)}
+        ${row('Stories', stone.stories.map(esc).join('<br>'))}
+        ${row('Sources', stone.n_sources ? String(stone.n_sources) : 'none yet')}
+        ${row('TM35FIN', `N ${stone.northing.toLocaleString('fi-FI')} E ${stone.easting.toLocaleString('fi-FI')}`)}
       </table>
     </div>`;
 }
@@ -39,10 +63,8 @@ fetch('stones.json')
     data.stones.forEach(stone => {
       L.marker([stone.lat, stone.lon], { icon: stoneIcon })
         .addTo(map)
-        .bindPopup(buildPopup(stone), { maxWidth: 280 });
+        .bindPopup(buildPopup(stone), { maxWidth: 320 });
     });
-
-    document.getElementById('count').textContent =
-      `${data.stones.length} stones`;
+    document.getElementById('count').textContent = `${data.stones.length} stones`;
   })
   .catch(err => console.error('Failed to load stones.json:', err));
