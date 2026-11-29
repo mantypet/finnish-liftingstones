@@ -10,10 +10,13 @@ data/
   sources/
     2026-01-09-finnish-stones-sources.xlsx           original sheet, unchanged
     2026-01-09-finnish-stones-sources_cleaned.xlsx   cleaned copy, with a `changes` tab
+    2026-05-30-finstones_mun.geojson                 map points as placed by the researcher (TM35FIN)
+    2026-05-30-map-stones.json                       the same points as the old map's stone list
 tools/
   clean_sheet.py    original sheet -> cleaned sheet (every fix listed in the code and the changes tab)
-  import_sheet.py   cleaned sheet + docs/stones.json -> data/csv/ (one-off bootstrap)
+  import_sheet.py   cleaned sheet + 2026-05-30 map points -> data/csv/ (one-off bootstrap)
   build_db.py       data/csv/ -> build/stones.sqlite, and checks every reference
+  export_map.py     build_db.py, then build/stones.sqlite -> docs/stones.json for the map
 ```
 
 ## Why CSV plus SQLite
@@ -84,6 +87,7 @@ stone status, condition and coordinates come from the researcher's own work.
 
 ```sh
 python tools/build_db.py           # build and check
+python tools/export_map.py         # build, check and update the map data
 ```
 
 Example queries (`sqlite3 build/stones.sqlite` or any SQLite tool):
