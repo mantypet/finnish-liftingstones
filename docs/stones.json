@@ -16,7 +16,7 @@
       "stories": [
         "Siltalan Kustavi throws the village stone"
       ],
-      "n_sources": 3
+      "n_sources": 4
     },
     {
       "id": "alaveteli1",
@@ -56,7 +56,7 @@
       "stories": [
         "Tomas carries the stone from the church"
       ],
-      "n_sources": 2
+      "n_sources": 3
     },
     {
       "id": "alavus1",
@@ -74,7 +74,7 @@
       "stories": [
         "Tohni rolls a stone onto the church wall"
       ],
-      "n_sources": 1
+      "n_sources": 2
     },
     {
       "id": "haapavesi1",
@@ -90,7 +90,7 @@
       "northing": 7109125,
       "weights": [],
       "stories": [],
-      "n_sources": 1
+      "n_sources": 2
     },
     {
       "id": "haapavesi2",
@@ -348,15 +348,18 @@
       "easting": 382076,
       "northing": 7023994,
       "weights": [],
-      "stories": [],
-      "n_sources": 0
+      "stories": [
+        "Hiiden äijä lifts his väkikivi at Salamajärvi"
+      ],
+      "n_sources": 1
     },
     {
       "id": "pietarsaari1",
       "name": "Skriftskolsten 2 (name?)",
       "other_names": [
         "Skrifskolstennar #2",
-        "Skriftskolsten 2 (name)"
+        "Skriftskolsten 2 (name)",
+        "skriftskolstenen"
       ],
       "type": "skriftskolsten",
       "status": "unknown",
@@ -368,7 +371,7 @@
       "northing": 7066739,
       "weights": [],
       "stories": [],
-      "n_sources": 1
+      "n_sources": 3
     },
     {
       "id": "sipoo1",

@@ -139,7 +139,8 @@ CREATE TABLE custom (
     custom_id       TEXT PRIMARY KEY,
     tag             TEXT NOT NULL CHECK (tag IN (
                         'confirmation test','marriage condition','bachelor test','sunday sport',
-                        'guest challenge','strength feat','carrying test','women lifters','added weight')),
+                        'guest challenge','strength feat','carrying test','women lifters','added weight',
+                        'manhood test')),
     lift_style      TEXT CHECK (lift_style IN (
                         'off the ground','to the knees','to the chest','into the arms','upright',
                         'shoulder and throw','over a fence','carry')),

@@ -114,12 +114,13 @@ unless given `--force`.
 
 ## Open questions in the data
 
-- 109 sources added on 2026-11-29 from a Digi search (note starts "Digi search hit") were picked from the search snippet only. Their passages are `confidence = possible`: read each page, link it to a stone, person or custom, or drop it.
+- 109 sources added on 2026-11-29 from a Digi search were read in full the same day: 23 false hits were dropped, the Digi copy of *Suomenselän vieriltä* was merged into `paulaharju01011930`, and the rest carry real excerpts. Most are general context; 17 pages are linked to stones, people or customs.
 - Four sources have an id and a date that disagree (`source.date_note`); check them on digi.kansalliskirjasto.fi.
 - Kotiliesi 15.8.1929: the URL points to page 14, the excerpt says page 12.
 - `sipoo1` Nilsfafas lyftån: Stejskal writes "Gästerby, Si."; read as Sibbo (the map agrees), not Sideby.
-- `alavus1` Tohnisen äijän kivi: the 1914 text says Kyrö church, the map says Alavus.
-- Seven map stones (`hyrynsalmi1`, `korsnas1`, `mustasaari1`, `perho3`, `teerijarvi2`, and the sheet's `haapavesi2`, `haapavesi3`) have no source passage yet.
+- `alavus1` Tohnisen äijän kivi: the 1914 text tells of Kyrö church, but Vaasa 9.1.1913 puts the stone itself at Tohninmäki, Töysä (then part of Alavus), so the map is right. No coordinates for Tohninmäki yet.
+- Six map stones (`hyrynsalmi1`, `korsnas1`, `mustasaari1`, `teerijarvi2`, and the sheet's `haapavesi2`, `haapavesi3`) have no source passage yet.
 - `kumlinge1` Enklinge lyftsten and `saarijarvi1` Joensuun Iso-Heikin väkikivi come from Finna archive metadata only (2026-11-29). Neither has coordinates; Iso-Heikki's stone may not be one specific stone until the 1949 SKS recording is heard.
 - Åbo Akademi's 1984 questionnaire `Lyftstenar` (IF FR F1984/002) has about ten answers that may name more stones.
 - Where the sheet and the map give different coordinates, the map point is current (it is newer); the sheet point is kept.
+- New stones from the Digi pages (`kittila1`, `uusikaarlepyy2`, `impilahti1`, `hietama1`, `nurmes1`) have no coordinates. `nurmes1` has an impossible printed weight (47 leiviskä); `hietama1` needs today's municipality.
