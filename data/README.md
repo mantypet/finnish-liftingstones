@@ -17,6 +17,8 @@ tools/
   import_sheet.py   cleaned sheet + 2026-05-30 map points -> data/csv/ (one-off bootstrap)
   build_db.py       data/csv/ -> build/stones.sqlite, and checks every reference
   export_map.py     build_db.py, then build/stones.sqlite -> docs/stones.json for the map
+  digi_search.py    search digi.kansalliskirjasto.fi -> build/digi_candidates.csv
+  add_digi_candidates.py  reviewed candidates (reviewed = add) -> new source + attestation rows
 ```
 
 ## Why CSV plus SQLite
@@ -112,6 +114,7 @@ unless given `--force`.
 
 ## Open questions in the data
 
+- 109 sources added on 2026-11-29 from a Digi search (note starts "Digi search hit") were picked from the search snippet only. Their passages are `confidence = possible`: read each page, link it to a stone, person or custom, or drop it.
 - Four sources have an id and a date that disagree (`source.date_note`); check them on digi.kansalliskirjasto.fi.
 - Kotiliesi 15.8.1929: the URL points to page 14, the excerpt says page 12.
 - `sipoo1` Nilsfafas lyftån: Stejskal writes "Gästerby, Si."; read as Sibbo (the map agrees), not Sideby.
