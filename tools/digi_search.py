@@ -34,6 +34,7 @@ already cites that binding. --text-dir saves OCR text for strong hits only.
 
 import argparse
 import csv
+import html
 import json
 import re
 import sys
@@ -70,7 +71,7 @@ DEFAULT_TERMS = [
     "lyftesten",           # 807, top hits include Budkavlen 1929, which * misses
     "lyftesten*",          # 1
     "lyftån",              # 2 / 4
-    "kraftsten*",          # 27
+    "kraftsten*",          # 27, mostly the old remedy "kraftstenar" (crab's eyes): weak
     "skriftskolsten*",
     "ungkarlssten*",
 ]
@@ -79,7 +80,7 @@ DEFAULT_TERMS = [
 # word; everything else is kept but marked "weak" for a quick skim.
 STRONG = re.compile(
     r"^(?:v|w)äki[kc]i(?:v|w)(?!ää)|^nosto[kc]i(?:v|w)|^ki(?:v|w)en+osto|^voimaki(?:v|w)"
-    r"|^lyft\w*st[ea]n|^kraftsten(?!kol|öm)|^skriftskolst|^ungkarlsst|^lyftån",
+    r"|^lyft\w*st[ea]n|^skriftskolst|^ungkarlsst|^lyftån",
     re.IGNORECASE,
 )
 
@@ -197,7 +198,7 @@ def main():
                     "search_terms": set(),
                     "matched_words": set(),
                     "url": f"{BASE}/{KIND.get(row.get('generalType'), 'teos')}/binding/{key[0]}?page={key[1]}",
-                    "snippet": " … ".join(SNIPPET_TAGS.sub("", s).replace("\n", " ") for s in snippets),
+                    "snippet": " … ".join(html.unescape(SNIPPET_TAGS.sub("", s)).replace("\n", " ") for s in snippets),
                 }
             hit["search_terms"].add(term)
             hit["matched_words"].update(row.get("terms") or [])
