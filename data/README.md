@@ -117,4 +117,6 @@ unless given `--force`.
 - `sipoo1` Nilsfafas lyftån: Stejskal writes "Gästerby, Si."; read as Sibbo (the map agrees), not Sideby.
 - `alavus1` Tohnisen äijän kivi: the 1914 text says Kyrö church, the map says Alavus.
 - Seven map stones (`hyrynsalmi1`, `korsnas1`, `mustasaari1`, `perho3`, `teerijarvi2`, and the sheet's `haapavesi2`, `haapavesi3`) have no source passage yet.
+- `kumlinge1` Enklinge lyftsten and `saarijarvi1` Joensuun Iso-Heikin väkikivi come from Finna archive metadata only (2026-11-29). Neither has coordinates; Iso-Heikki's stone may not be one specific stone until the 1949 SKS recording is heard.
+- Åbo Akademi's 1984 questionnaire `Lyftstenar` (IF FR F1984/002) has about ten answers that may name more stones.
 - Where the sheet and the map give different coordinates, the map point is current (it is newer); the sheet point is kept.

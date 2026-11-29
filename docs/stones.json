@@ -156,7 +156,7 @@
       "northing": 6693064,
       "weights": [],
       "stories": [],
-      "n_sources": 1
+      "n_sources": 2
     },
     {
       "id": "kangasniemi1",
@@ -456,10 +456,18 @@
           "source": "Folklig idrott",
           "date": "1954-01-01",
           "url": "https://digi.kansalliskirjasto.fi/teos/binding/2100584?page=1"
+        },
+        {
+          "value": "between 150 and 200 kg",
+          "status": "documented",
+          "confidence": "certain",
+          "source": "SLS 407_22 Risbacka lyftsten (1932)",
+          "date": "1932-01-01",
+          "url": "https://www.finna.fi/Record/sls.SLS+407_SLS+407_22"
         }
       ],
       "stories": [],
-      "n_sources": 2
+      "n_sources": 3
     },
     {
       "id": "teerijarvi2",
