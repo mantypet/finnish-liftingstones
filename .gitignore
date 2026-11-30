@@ -6,3 +6,5 @@
 # built database (python tools/build_db.py)
 build/
 __pycache__/
+# built website (python tools/build_site.py)
+_site/

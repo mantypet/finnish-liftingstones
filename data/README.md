@@ -16,7 +16,8 @@ tools/
   clean_sheet.py    original sheet -> cleaned sheet (every fix listed in the code and the changes tab)
   import_sheet.py   cleaned sheet + 2026-05-30 map points -> data/csv/ (one-off bootstrap)
   build_db.py       data/csv/ -> build/stones.sqlite, and checks every reference
-  export_map.py     build_db.py, then build/stones.sqlite -> docs/stones.json for the map
+  build_site.py     build_db.py, then build/stones.sqlite -> _site/ (the website, see ../README.md)
+  coords.py         TM35FIN <-> WGS84 conversion
   digi_search.py    search digi.kansalliskirjasto.fi -> build/digi_candidates.csv
   add_digi_candidates.py  reviewed candidates (reviewed = add) -> new source + attestation rows
 ```
@@ -89,7 +90,7 @@ stone status, condition and coordinates come from the researcher's own work.
 
 ```sh
 python tools/build_db.py           # build and check
-python tools/export_map.py         # build, check and update the map data
+python tools/build_site.py         # build, check and write the website to _site/
 ```
 
 Example queries (`sqlite3 build/stones.sqlite` or any SQLite tool):

@@ -1,0 +1,24 @@
+name: Korjaus tai lisäys / Correction or addition
+description: Ehdota korjausta kiven tietoihin tai uutta kiveä. Suggest a correction to a stone or a new stone.
+labels: ["data"]
+body:
+  - type: input
+    id: stone
+    attributes:
+      label: Kiven tunnus / Stone id
+      description: Kiven sivun osoitteen loppuosa, esim. perho1. Tyhjä, jos kyseessä on uusi kivi. The end of the stone page's address, e.g. perho1. Leave empty for a new stone.
+  - type: textarea
+    id: what
+    attributes:
+      label: Mikä pitäisi korjata tai lisätä? / What should change?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Lähde / Source
+      description: Mistä tieto on peräisin? Linkki, kirja, lehti tai oma havainto. Where does this come from? A link, book, newspaper or your own visit.
+  - type: markdown
+    attributes:
+      value: |
+        Älä kirjoita yksityismaalla olevan kiven tarkkaa sijaintia julkisesti. Do not post the exact location of a stone on private land here.

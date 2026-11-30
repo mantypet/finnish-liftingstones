@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block head %}
+<link rel="stylesheet" href="{{ root }}static/leaflet/leaflet.css">
+{% endblock %}
+{% block content %}
+<section class="intro">
+  <p class="lead">{{ t('home_lead') }}</p>
+  <p class="counts">{{ t('home_counts', stones=n_stones, sources=n_sources, people=n_people) }}</p>
+</section>
+<div id="map" class="map-large"
+     data-api="{{ root }}api/v1/stones.json" data-root="{{ root }}" data-lang="{{ lang }}"
+     data-private="{{ t('map_private') }}" data-open="{{ t('map_open_stone') }}"
+     data-status-confirmed="{{ tv('stone_status', 'confirmed') }}" data-status-unconfirmed="{{ tv('stone_status', 'unconfirmed') }}"
+     data-status-unknown="{{ tv('stone_status', 'unknown') }}" data-status-lost="{{ tv('stone_status', 'lost') }}"></div>
+<p class="muted">{{ t('home_no_point', n=n_no_point) }} <a href="{{ u('stones') }}">{{ t('nav_stones') }} →</a></p>
+{% endblock %}
+{% block scripts %}
+<script src="{{ root }}static/leaflet/leaflet.js"></script>
+<script src="{{ root }}static/map.js"></script>
+{% endblock %}

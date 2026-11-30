@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ t('sources_title') }} · {{ t('site_title') }}{% endblock %}
+{% block content %}
+<h1>{{ t('sources_title') }}</h1>
+<p>{{ t('sources_lead') }}</p>
+<input type="search" id="filter" class="filter" placeholder="{{ t('stones_filter') }}" aria-label="{{ t('stones_filter') }}">
+<table class="list sortable" id="list">
+  <thead><tr><th>{{ t('col_date') }}</th><th>{{ t('col_source') }}</th><th>{{ t('col_kind') }}</th><th>{{ t('col_stones') }}</th></tr></thead>
+  <tbody>
+  {% for s in sources %}
+    <tr>
+      <td data-sort="{{ s.date or '' }}">{{ d(s.date, s.date_precision) }}</td>
+      <td><a href="{{ u('source', s.id) }}">{{ s.label }}</a>{% if s.author and s.title %}<br><span class="muted small">{{ s.author }}</span>{% endif %}</td>
+      <td>{{ tv('source_type', s.type) }}</td>
+      <td>{% for sid in s.stones %}<a href="{{ u('stone', sid) }}">{{ stone_names[sid] }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}static/list.js"></script>{% endblock %}

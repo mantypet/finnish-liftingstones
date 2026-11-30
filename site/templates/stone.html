@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% from "macros.html" import src, badge, excerpt with context %}
+{% block title %}{{ s.name }} · {{ t('site_title') }}{% endblock %}
+{% block description %}{{ s.name }}{% if s.parish %}, {{ s.parish }}{% endif %} · {{ t('site_subtitle') }}{% endblock %}
+{% block head %}
+{% if s.point %}<link rel="stylesheet" href="{{ root }}static/leaflet/leaflet.css">{% endif %}
+{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ u('stones') }}">{{ t('nav_stones') }}</a> /</p>
+<h1>{{ s.name }}</h1>
+<div class="stone-top">
+<table class="facts">
+  {% if s.other_names %}<tr><th>{{ t('f_other_names') }}</th><td>{% for n in s.other_names %}<span{% if n.language in ('fi', 'sv') %} lang="{{ n.language }}"{% endif %}>{{ n.name }}</span>{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>{% endif %}
+  <tr><th>{{ t('f_type') }}</th><td>{{ tv('stone_type', s.type) }}</td></tr>
+  <tr><th>{{ t('f_status') }}</th><td>{{ tv('stone_status', s.status) }}</td></tr>
+  {% if s.condition %}<tr><th>{{ t('f_condition') }}</th><td>{{ s.condition }}</td></tr>{% endif %}
+  <tr><th>{{ t('f_place') }}</th><td>{{ s.parish or '' }}{% if s.municipality and s.municipality != s.parish %} ({{ s.municipality }}){% endif %}{% if s.place and s.place != s.parish %}<br>{{ s.place }}{% endif %}</td></tr>
+  <tr><th>{{ t('f_location') }}</th><td>
+    {% if s.private %}{% if s.point %}{{ t('loc_private', place=s.centre_place) }}{% else %}{{ t('loc_private_none') }}{% endif %}
+    {% elif s.point %}{% if s.point.marks %}{{ t('loc_point_marks', what=tv('point_marks', s.point.marks)) }}<br>{% endif %}
+      <span class="small">ETRS-TM35FIN N {{ s.point.northing }} E {{ s.point.easting }}<br>WGS84 {{ s.point.lat }}, {{ s.point.lon }}</span>
+    {% else %}{{ t('loc_unknown') }}{% endif %}
+  </td></tr>
+  {% if s.record_confidence != 'certain' %}<tr><th>{{ t('f_record') }}</th><td>{{ tv('confidence', s.record_confidence) }}</td></tr>{% endif %}
+</table>
+{% if s.point %}
+<div id="stone-map" class="map-small" data-lat="{{ s.point.lat }}" data-lon="{{ s.point.lon }}" data-private="{{ 1 if s.private else 0 }}"></div>
+{% endif %}
+</div>
+{% if s.note %}<p class="note"><strong>{{ t('f_note') }}:</strong> {{ s.note }}</p>{% endif %}
+
+{% if s.claims %}
+<h2>{{ t('h_facts') }}</h2>
+<table class="list">
+  <thead><tr><th>{{ t('col_field') }}</th><th>{{ t('col_value') }}</th><th>{{ t('col_statement') }}</th><th>{{ t('col_source') }}</th></tr></thead>
+  <tbody>
+  {% for c in s.claims %}
+    <tr>
+      <td class="nowrap">{{ tv('field', c.field) }}</td>
+      <td>{{ c.value }}{% if c.method %} <span class="muted small">({{ tv('method', c.method) }})</span>{% endif %}{% if c.note %}<br><span class="note small">{{ c.note }}</span>{% endif %}</td>
+      <td>{{ badge('status', c.status) }}{% if c.confidence != 'certain' %} {{ badge('confidence', c.confidence) }}{% endif %}</td>
+      <td class="small">{{ src(c.source) }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if s.stories %}
+<h2>{{ t('h_stories') }}</h2>
+{% for st in s.stories %}
+<section class="card">
+  <h3>{{ st.title }} {{ badge('status', st.status) }}</h3>
+  <p>{{ st.summary }}</p>
+  {% if st.people %}<p class="small">{{ t('h_people') }}: {% for p in st.people %}<a href="{{ u('person', p.id) }}">{{ p.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  {% if st.motifs %}<p class="small">{{ t('motifs') }}: {% for m in st.motifs %}{{ tv('motif', m) }}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  {% if st.note %}<p class="note small">{{ st.note }}</p>{% endif %}
+  <p class="small muted">{% for r in st.sources %}{{ src(r) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>
+</section>
+{% endfor %}
+{% endif %}
+
+{% if s.customs %}
+<h2>{{ t('h_customs') }}</h2>
+{% for c in s.customs %}
+<section class="card">
+  <h3>{{ tv('custom_tag', c.tag) }} {{ badge('status', c.status) }}</h3>
+  {% if c.lift_style %}<p class="small">{{ t('lift_style') }}: {{ tv('lift', c.lift_style) }}</p>{% endif %}
+  {% if c.description %}<p>{{ c.description }}</p>{% endif %}
+  <p class="small muted">{{ src(c.source) }}</p>
+</section>
+{% endfor %}
+{% endif %}
+
+{% if s.people %}
+<h2>{{ t('h_people') }}</h2>
+<table class="list">
+  <thead><tr><th>{{ t('col_name') }}</th><th>{{ t('col_role') }}</th><th>{{ t('col_statement') }}</th><th>{{ t('col_source') }}</th></tr></thead>
+  <tbody>
+  {% for p in s.people %}
+    <tr><td><a href="{{ u('person', p.id) }}">{{ p.name }}</a></td><td>{{ tv('role', p.role) }}</td>
+      <td>{{ badge('status', p.status) }}{% if p.confidence != 'certain' %} {{ badge('confidence', p.confidence) }}{% endif %}</td>
+      <td class="small">{{ src(p.source) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if s.media %}
+<h2>{{ t('h_media') }}</h2>
+<ul class="plain">
+{% for m in s.media %}
+  <li>{{ tv('media_kind', m.kind) }}{% if m.year %} {{ m.year }}{% endif %}{% if m.photographer %}, {{ t('photographer') }} {{ m.photographer }}{% endif %}{% if m.caption %}: {{ m.caption }}{% endif %}
+    {% if m.url %}<a href="{{ m.url }}" rel="noopener">→</a>{% else %}<span class="muted small">{{ t('no_link') }}</span>{% endif %}
+    <span class="small muted">({{ src(m.source) }})</span></li>
+{% endfor %}
+</ul>
+{% endif %}
+
+{% if s.history %}
+<h2>{{ t('h_history') }}</h2>
+<ul class="plain">
+{% for h in s.history %}
+  <li>{% if h.from or h.to %}{{ d(h.from) if h.from else '' }}–{{ d(h.to) if h.to else '' }}: {% endif %}{{ h.description or h.place }}
+    <span class="small muted">({{ src(h.source) }})</span>{% if h.note %}<br><span class="note small">{{ h.note }}</span>{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+<h2>{{ t('h_sources') }}</h2>
+{% for a in s.attestations %}{{ excerpt(a) }}{% endfor %}
+{% if lang == 'fi' %}<p class="muted small">{{ t('notes_in_english') }}</p>{% endif %}
+
+<p class="suggest"><a href="{{ repo }}/issues/new?template=korjaus.yml&amp;title={{ ('Korjaus: ' ~ s.name ~ ' (' ~ s.id ~ ')')|urlencode }}&amp;stone={{ s.id|urlencode }}">{{ t('suggest') }}</a>
+ · <a href="{{ root }}api/v1/stones/{{ s.id }}.json">JSON</a></p>
+{% endblock %}
+{% block scripts %}
+{% if s.point %}
+<script src="{{ root }}static/leaflet/leaflet.js"></script>
+<script src="{{ root }}static/map.js"></script>
+{% endif %}
+{% endblock %}

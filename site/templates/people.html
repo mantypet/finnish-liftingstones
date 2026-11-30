@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ t('people_title') }} · {{ t('site_title') }}{% endblock %}
+{% block content %}
+<h1>{{ t('people_title') }}</h1>
+<table class="list">
+  <thead><tr><th>{{ t('col_name') }}</th><th>{{ t('col_years') }}</th><th>{{ t('col_stones') }}</th></tr></thead>
+  <tbody>
+  {% for p in people %}
+    <tr>
+      <td><a href="{{ u('person', p.id) }}">{{ p.name }}</a></td>
+      <td>{% if p.birth_year or p.death_year %}{{ 'n. ' if p.years_approx and lang == 'fi' else ('c. ' if p.years_approx else '') }}{{ p.birth_year or '' }}–{{ p.death_year or '' }}{% endif %}</td>
+      <td>{% for sid in p.stones %}<a href="{{ u('stone', sid) }}">{{ stone_names[sid] }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

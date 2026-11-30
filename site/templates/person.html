@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "macros.html" import src, badge, excerpt with context %}
+{% block title %}{{ p.name }} · {{ t('site_title') }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ u('people') }}">{{ t('nav_people') }}</a> /</p>
+<h1>{{ p.name }}</h1>
+{% if p.birth_year or p.death_year %}<p>{{ t('f_years') }}: {{ 'n. ' if p.years_approx and lang == 'fi' else ('c. ' if p.years_approx else '') }}{{ p.birth_year or '' }}–{{ p.death_year or '' }}</p>{% endif %}
+{% if p.note %}<p class="note"><strong>{{ t('f_note') }}:</strong> {{ p.note }}</p>{% endif %}
+<table class="list">
+  <thead><tr><th>{{ t('col_role') }}</th><th></th><th>{{ t('col_statement') }}</th><th>{{ t('col_source') }}</th></tr></thead>
+  <tbody>
+  {% for r in p.relations %}
+    <tr>
+      <td>{{ tv('role', r.role) }}</td>
+      <td>{% if r.type == 'stone' %}<a href="{{ u('stone', r.id) }}">{{ r.label }}</a>{% elif r.type == 'person' %}<a href="{{ u('person', r.id) }}">{{ r.label }}</a>{% else %}{{ r.label }}{% endif %}</td>
+      <td>{{ badge('status', r.status) }}{% if r.confidence != 'certain' %} {{ badge('confidence', r.confidence) }}{% endif %}</td>
+      <td class="small">{{ src(r.source) }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if p.attestations %}
+<h2>{{ t('h_excerpts') }}</h2>
+{% for a in p.attestations %}{{ excerpt(a, show_stone=true) }}{% endfor %}
+{% endif %}
+{% endblock %}
