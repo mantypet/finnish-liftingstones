@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ t_fi.not_found_title.fi }}</title>
+<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem;line-height:1.5}</style>
+</head>
+<body>
+<h1>{{ t_fi.not_found_title.fi }} · {{ t_fi.not_found_title.en }}</h1>
+<p>{{ t_fi.not_found_text.fi }} <a id="home" href="/">Väkikivien juurilla</a></p>
+<p lang="en">{{ t_fi.not_found_text.en }}</p>
+<script>
+// On GitHub Pages the site sits under /<repo>/; elsewhere at the domain root.
+var base = location.hostname.endsWith('github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/';
+document.getElementById('home').href = base + 'fi/kivet/';
+</script>
+</body>
+</html>

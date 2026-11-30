@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ t('stones_title') }} · {{ t('site_title') }}{% endblock %}
+{% block content %}
+<h1>{{ t('stones_title') }}</h1>
+<input type="search" id="filter" class="filter" placeholder="{{ t('stones_filter') }}" aria-label="{{ t('stones_filter') }}">
+<table class="list sortable" id="list">
+  <thead><tr>
+    <th>{{ t('col_name') }}</th><th>{{ t('col_place') }}</th><th>{{ t('col_type') }}</th>
+    <th>{{ t('col_status') }}</th><th class="num">{{ t('col_sources') }}</th>
+  </tr></thead>
+  <tbody>
+  {% for s in stones %}
+    <tr>
+      <td><a href="{{ u('stone', s.id) }}">{{ s.name }}</a>{% if s.other_names %}<br><span class="muted small">{{ s.other_names|map(attribute='name')|join(', ') }}</span>{% endif %}</td>
+      <td>{{ s.parish or '' }}{% if s.municipality and s.municipality != s.parish %} ({{ s.municipality }}){% endif %}{% if not s.point %} <span class="muted small" title="{{ t('loc_unknown') }}">·&nbsp;{{ t('loc_unknown') }}</span>{% endif %}</td>
+      <td>{{ s.type }}</td>
+      <td>{{ tv('stone_status', s.status) }}</td>
+      <td class="num">{{ s.n_sources }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}static/list.js"></script>{% endblock %}

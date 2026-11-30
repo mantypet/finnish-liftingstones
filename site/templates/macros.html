@@ -1,0 +1,32 @@
+{% macro src(r) -%}
+{% if r.url %}<a href="{{ r.url }}" rel="noopener">{{ r.label }}</a>{% else %}{{ r.label }}{% endif %}
+{%- if r.date %} {{ d(r.date, r.date_precision) }}{% endif %}
+{%- if r.page %}, {{ t('f_page') }} {{ r.page }}{% endif %}
+ <a class="src-page" href="{{ u('source', r.id) }}" title="{{ t('col_source') }}">↗</a>
+{%- endmacro %}
+
+{% macro badge(prefix, value) -%}
+{% if value %}<span class="badge badge-{{ value|replace(' ', '_') }}">{{ tv(prefix, value) }}</span>{% endif %}
+{%- endmacro %}
+
+{% macro excerpt(a, show_stone=false) %}
+<article class="excerpt" id="{{ a.id }}">
+  <header>
+    <span class="excerpt-src">{{ src(a.source) }}</span>
+    <span class="muted">{{ tv('source_type', a.source_type) }}</span>
+    {% if a.confidence != 'certain' %}{{ badge('confidence', a.confidence) }}{% endif %}
+    {% if show_stone %}
+      {% if a.stone_id %}<span>{{ t('about_stone') }} <a href="{{ u('stone', a.stone_id) }}">{{ stone_names[a.stone_id] }}</a></span>
+      {% else %}<span class="muted">{{ t('excerpt_context') }}</span>{% endif %}
+    {% endif %}
+  </header>
+  {% if lang == 'en' and a.en %}
+    <blockquote>{{ a.en }}</blockquote>
+    {% if a.original %}<details><summary>{{ t('excerpt_original') }} ({{ tv('language', a.original_language) }})</summary><blockquote lang="{{ a.original_language }}">{{ a.original }}</blockquote></details>{% endif %}
+  {% else %}
+    {% if a.original %}<blockquote lang="{{ a.original_language }}">{{ a.original }}</blockquote>{% endif %}
+    {% if a.en %}<details><summary>{{ t('excerpt_translation') }}</summary><blockquote lang="en">{{ a.en }}</blockquote></details>{% endif %}
+  {% endif %}
+  {% if a.note %}<p class="note">{{ a.note }}</p>{% endif %}
+</article>
+{% endmacro %}

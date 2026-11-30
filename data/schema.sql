@@ -79,6 +79,8 @@ CREATE TABLE place (
     municipality_fi TEXT,              -- municipality it lies in today
     municipality_sv TEXT,
     municipality_code TEXT,
+    centre_easting  INTEGER,           -- centre point (ETRS-TM35FIN): church village or village centre;
+    centre_northing INTEGER,           -- shown instead of the stone's own point when stone.access = private
     note            TEXT
 );
 
