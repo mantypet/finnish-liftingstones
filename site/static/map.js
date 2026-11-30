@@ -8,7 +8,7 @@
     }).addTo(map);
   }
   function icon(isPrivate) {
-    var size = isPrivate ? 22 : 14;
+    var size = isPrivate ? 24 : 16;
     return L.divIcon({ className: '', html: '<div class="stone-dot' + (isPrivate ? ' private' : '') + '"></div>',
       iconSize: [size, size], iconAnchor: [size / 2, size / 2], popupAnchor: [0, -size / 2] });
   }

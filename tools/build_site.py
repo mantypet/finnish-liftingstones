@@ -50,6 +50,7 @@ from coords import tm35fin_to_wgs84
 
 try:
     import jinja2
+    import markupsafe
 except ImportError:
     sys.exit("build_site.py needs Jinja2: pip install -r tools/requirements-site.txt")
 
@@ -433,8 +434,13 @@ def build_pages(data: dict, i18n: dict, generated: str) -> list[str]:
             def d(value, precision="day"):
                 return fmt_date(value, precision, lang)
 
+            def icon(name):
+                """A pictogram from static/icons.svg. Decorative: it always sits beside its word."""
+                return markupsafe.Markup(
+                    f'<svg class="ico" aria-hidden="true" focusable="false"><use href="{root}static/icons.svg#{name}"/></svg>')
+
             html = env.get_template(template).render(
-                lang=lang, root=root, t=t, tv=tv, u=u, d=d, kind=kind, repo=REPO, generated=generated,
+                lang=lang, root=root, t=t, tv=tv, u=u, d=d, icon=icon, kind=kind, repo=REPO, generated=generated,
                 twins=[(l, i18n["lang_name"][l], root + page_path(l, kind, ident)) for l in other],
                 canonical=SITE_URL + rel,
                 alternates=[(l, SITE_URL + page_path(l, kind, ident)) for l in LANGS],

@@ -6,7 +6,7 @@
 {%- endmacro %}
 
 {% macro badge(prefix, value) -%}
-{% if value %}<span class="badge badge-{{ value|replace(' ', '_') }}">{{ tv(prefix, value) }}</span>{% endif %}
+{% if value %}<span class="badge badge-{{ value|replace(' ', '_') }}">{% if prefix == 'status' and value in ('measured', 'documented', 'local_tradition', 'legend', 'fiction') %}{{ icon(value) }}{% endif %}{{ tv(prefix, value) }}</span>{% endif %}
 {%- endmacro %}
 
 {% macro excerpt(a, show_stone=false) %}
