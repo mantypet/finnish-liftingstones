@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<!-- Pictograms for Väkikivien juurilla. 24-unit grid, stroke 2, round ends, one colour (currentColor). -->
+<symbol id="map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6 L9 4 L15 6 L21 4 V18 L15 20 L9 18 L3 20 ZM9 4 V18M15 6 V20"/></symbol>
+<symbol id="stone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19 H22M5 19 C4 12 8 7 13 7 C18 7 20 12 19 19"/></symbol>
+<symbol id="people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2.2" fill="currentColor" stroke="none"/><path d="M12 8 V15M12 10 L7 6.5M12 10 L17 6.5M12 15 L8 21M12 15 L16 21"/></symbol>
+<symbol id="source" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3 H15 L19 7 V21 H6 ZM9 10 H16M9 14 H16M9 18 H13"/></symbol>
+<symbol id="measured" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 H21 V15 H3 ZM7 9 V12M11 9 V13M15 9 V12M19 9 V13"/></symbol>
+<symbol id="documented" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3 H18 V21 H6 ZM9 12.5 L11.5 15 L15.5 10"/></symbol>
+<symbol id="local_tradition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 H20 V15 H12 L8 19 V15 H4 Z"/></symbol>
+<symbol id="legend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12 a2 2 0 0 1 2 2 a4 4 0 0 1 -8 0 a6 6 0 0 1 12 0 a8 8 0 0 1 -8 8"/></symbol>
+<symbol id="fiction" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7 C9 5 6 5 3 6 V19 C6 18 9 18 12 20 C15 18 18 18 21 19 V6 C18 5 15 5 12 7 ZM12 7 V20"/></symbol>
+</svg>
