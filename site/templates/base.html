@@ -9,6 +9,7 @@
 {% for l, href in alternates %}
 <link rel="alternate" hreflang="{{ l }}" href="{{ href }}">
 {% endfor %}
+<link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
 <link rel="stylesheet" href="{{ asset('style.css') }}">
 {% block head %}{% endblock %}
 </head>
@@ -16,8 +17,11 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="{{ u('home') }}">
-      <span class="brand-title">{{ t('site_title') }}</span>
-      <span class="brand-sub">{{ t('site_subtitle') }}</span>
+      <svg class="brand-mark" width="26" height="44" aria-hidden="true" focusable="false"><use href="{{ asset('icons.svg') }}#logo"/></svg>
+      <span class="brand-text">
+        <span class="brand-title">{{ t('site_title') }}</span>
+        <span class="brand-sub">{{ t('site_subtitle') }}</span>
+      </span>
     </a>
     <nav>
       <a href="{{ u('home') }}"{% if kind == 'home' %} aria-current="page"{% endif %}>{{ icon('map') }}{{ t('nav_map') }}</a>
