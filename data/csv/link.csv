@@ -108,3 +108,11 @@ l0106,person,abraham_pada_beijar,owned,stone,mustasaari1,liftingstones25082025:m
 l0107,person,abraham_pada_beijar,lived_at,place,karpero_nysto,liftingstones25082025:mustasaari1-4,documented,certain,
 l0108,custom,lifting_contests_karpero,practised_at,stone,mustasaari1,liftingstones25082025:mustasaari1-2,documented,certain,
 l0109,custom,lifting_contests_karpero,practised_in,place,karpero,liftingstones25082025:mustasaari1-2,documented,certain,
+l0110,person,nauris_oskari,carried,stone,hyrynsalmi1,emuseokaunislehto_talli:hyrynsalmi1-2,local_tradition,certain,250 m to the Peltola gate.
+l0111,person,nauris_oskari,eponym_of,stone,hyrynsalmi1,emuseokaunislehto_talli:hyrynsalmi1,documented,certain,
+l0112,person,nauris_oskari,lived_at,place,naurisaho,vikholm_email:hyrynsalmi1,documented,certain,
+l0113,story,nauris_oskari_proposal,about,stone,hyrynsalmi1,emuseokaunislehto_talli:hyrynsalmi1-2,local_tradition,certain,
+l0114,story,nauris_oskari_proposal,features,person,nauris_oskari,emuseokaunislehto_talli:hyrynsalmi1-2,local_tradition,certain,
+l0115,story,nauris_oskari_proposal,set_in,place,peltola_vaisala,emuseokaunislehto_talli:hyrynsalmi1-2,local_tradition,certain,
+l0116,custom,stone_carry_contest_kaunislehto,practised_at,stone,hyrynsalmi1,vikholm_email:hyrynsalmi1-2,documented,certain,
+l0117,custom,stone_carry_contest_kaunislehto,practised_in,place,kaunislehto_museum,vikholm_email:hyrynsalmi1-2,documented,certain,
