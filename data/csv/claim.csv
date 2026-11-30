@@ -50,3 +50,14 @@ c0048,laatokka29061937:impilahti1,impilahti1,weight,could weigh even a hundred k
 c0049,uusisuometar11091888:nurmes1,nurmes1,weight,47 leiv. (as printed),47,,leiviskä,reported,documented,possible,"47 leiviskä is about 400 kg, impossible for one lift; Karjalatar 11.9.1888 prints the unit as the pound sign (47 naula is about 20 kg). Probably a misprint in Tapio."
 c0050,finlandssvenskafolkdiktning2sagner1928:uusikaarlepyy2-2,uusikaarlepyy2,marking,the year 1777 carved in it,,,,reported,local_tradition,certain,
 c0051,paulaharju01011930:perho3,perho3,location,"on Kalliosaari near the outlet of the Sallauvenjoki, Salamajärvi, resting on smaller stones; ""still seen there""",,,,reported,documented,probable,
+c0052,liftingstones25082025:mustasaari1,mustasaari1,weight,117 kg,117,,kg,reported,documented,certain,
+c0053,liftingstones25082025:mustasaari1,mustasaari1,dimensions,"circumference 142 cm lengthwise, 127 cm across",142,,cm,measured,measured,certain,
+c0054,liftingstones25082025:mustasaari1,mustasaari1,shape,"nearly egg-shaped, smooth, symmetrical; reddish",,,,,documented,certain,Colour from the page's photo description.
+c0055,liftingstones25082025:mustasaari1-4,mustasaari1,fittings,iron rod set into one side; its loop was later removed,,,,,documented,certain,Reportedly fitted at Nysto for finger-hook lifting (Evald Nygård).
+c0056,liftingstones25082025:mustasaari1,mustasaari1,handling,"easy with handgrips such as a rope; hard with arms only, especially lengthwise; the top feat is lifting it to the shoulder",,,,,documented,certain,
+c0057,liftingstones25082025:mustasaari1-2,mustasaari1,use,lifting contests at Nysto and at youth-centre events until the war; now a decorative stone,,,,,documented,certain,
+c0058,liftingstones25082025:mustasaari1-4,mustasaari1,dating,brought to Nysto in the 1880s,1880,,,traditional,local_tradition,probable,Dated from the tradition that Nysto Abb brought it home with his sons.
+c0059,liftingstones25082025:mustasaari1-2,mustasaari1,fate,"moved from the Nysto farm to the youth-centre yard in the 1930s, after the land redistribution",,,,,documented,certain,
+c0060,liftingstones25082025:mustasaari1-2,mustasaari1,location,"in front of the Carpella pavilion, Karperö (summers)",,,,,documented,certain,
+c0061,svwikipedia_karpero:mustasaari1,mustasaari1,weight,117 kg,117,,kg,reported,documented,certain,"From Fransholm 1986, not an independent weighing."
+c0062,svwikipedia_karpero:mustasaari1,mustasaari1,location,"outside Ungdomsgården Carpella, Karperö",,,,,documented,certain,
