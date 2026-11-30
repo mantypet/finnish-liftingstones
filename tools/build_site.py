@@ -34,6 +34,7 @@ moves, or change the default below.
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import os
@@ -409,6 +410,11 @@ def build_pages(data: dict, i18n: dict, generated: str) -> list[str]:
                              autoescape=True, trim_blocks=True, lstrip_blocks=True,
                              undefined=jinja2.StrictUndefined)
     written = []
+    digest = hashlib.sha256()
+    for f in sorted((SITE_SRC / "static").rglob("*")):
+        if f.is_file():
+            digest.update(f.relative_to(SITE_SRC).as_posix().encode() + b"\0" + f.read_bytes())
+    static_version = digest.hexdigest()[:10]
     n_no_point = sum(1 for s in data["stones"] if not s["point"])
     for lang in LANGS:
         other = [l for l in LANGS if l != lang]
@@ -434,13 +440,20 @@ def build_pages(data: dict, i18n: dict, generated: str) -> list[str]:
             def d(value, precision="day"):
                 return fmt_date(value, precision, lang)
 
+            def asset(path):
+                """Address of a file in static/, with a version so a new build is never mixed
+                with a stylesheet or script the browser saved from an older one."""
+                return f"{root}static/{path}?v={static_version}"
+
             def icon(name):
-                """A pictogram from static/icons.svg. Decorative: it always sits beside its word."""
+                """A pictogram from static/icons.svg. Decorative: it always sits beside its word.
+                The width and height keep it small even if the stylesheet has not loaded."""
                 return markupsafe.Markup(
-                    f'<svg class="ico" aria-hidden="true" focusable="false"><use href="{root}static/icons.svg#{name}"/></svg>')
+                    f'<svg class="ico" width="18" height="18" aria-hidden="true" focusable="false">'
+                    f'<use href="{asset("icons.svg")}#{name}"/></svg>')
 
             html = env.get_template(template).render(
-                lang=lang, root=root, t=t, tv=tv, u=u, d=d, icon=icon, kind=kind, repo=REPO, generated=generated,
+                lang=lang, root=root, t=t, tv=tv, u=u, d=d, icon=icon, asset=asset, kind=kind, repo=REPO, generated=generated,
                 twins=[(l, i18n["lang_name"][l], root + page_path(l, kind, ident)) for l in other],
                 canonical=SITE_URL + rel,
                 alternates=[(l, SITE_URL + page_path(l, kind, ident)) for l in LANGS],

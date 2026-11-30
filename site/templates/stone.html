@@ -3,7 +3,7 @@
 {% block title %}{{ s.name }} · {{ t('site_title') }}{% endblock %}
 {% block description %}{{ s.name }}{% if s.parish %}, {{ s.parish }}{% endif %} · {{ t('site_subtitle') }}{% endblock %}
 {% block head %}
-{% if s.point %}<link rel="stylesheet" href="{{ root }}static/leaflet/leaflet.css">{% endif %}
+{% if s.point %}<link rel="stylesheet" href="{{ asset('leaflet/leaflet.css') }}">{% endif %}
 {% endblock %}
 {% block content %}
 <p class="crumbs"><a href="{{ u('stones') }}">{{ t('nav_stones') }}</a> /</p>
@@ -118,7 +118,7 @@
 {% endblock %}
 {% block scripts %}
 {% if s.point %}
-<script src="{{ root }}static/leaflet/leaflet.js"></script>
-<script src="{{ root }}static/map.js"></script>
+<script src="{{ asset('leaflet/leaflet.js') }}"></script>
+<script src="{{ asset('map.js') }}"></script>
 {% endif %}
 {% endblock %}

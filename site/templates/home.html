@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block head %}
-<link rel="stylesheet" href="{{ root }}static/leaflet/leaflet.css">
+<link rel="stylesheet" href="{{ asset('leaflet/leaflet.css') }}">
 {% endblock %}
 {% block content %}
 <section class="intro">
@@ -15,6 +15,6 @@
 <p class="muted">{{ t('home_no_point', n=n_no_point) }} <a href="{{ u('stones') }}">{{ t('nav_stones') }} →</a></p>
 {% endblock %}
 {% block scripts %}
-<script src="{{ root }}static/leaflet/leaflet.js"></script>
-<script src="{{ root }}static/map.js"></script>
+<script src="{{ asset('leaflet/leaflet.js') }}"></script>
+<script src="{{ asset('map.js') }}"></script>
 {% endblock %}
