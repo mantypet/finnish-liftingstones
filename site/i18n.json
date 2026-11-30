@@ -14,6 +14,7 @@
   "home_lead": {"fi": "Väkikivet ovat raskaita kiviä, joita nostamalla kylän miehet ja naiset ovat mitanneet voimiaan. Tähän tietokantaan on koottu suomalaiset väkikivet ja niistä kertovat lähteet: sanomalehtiartikkelit, kirjat, valokuvat ja perimätieto.", "en": "Lifting stones (väkikivet) are heavy stones that villagers lifted to test their strength. This database gathers the Finnish lifting stones and the sources that tell of them: newspaper articles, books, photographs and oral tradition."},
   "home_counts": {"fi": "{stones} kiveä, {sources} lähdettä, {people} henkilöä", "en": "{stones} stones, {sources} sources, {people} people"},
   "home_no_point": {"fi": "{n} kiven sijaintia ei tunneta, joten ne puuttuvat kartalta. Ne löytyvät kaikki kivilistasta.", "en": "{n} stones have no known location and are not on the map. All of them are in the stone list."},
+  "map_undecided": {"fi": "Ei vielä tiedetä, onko kivi yksityismaalla: kartalla näytetään vain kunnan tai kylän keskipiste.", "en": "Not yet known whether this is on private land: the map shows only the centre of the municipality or village."},
   "map_private": {"fi": "Yksityismaalla: kartalla näytetään vain kunnan tai kylän keskipiste.", "en": "On private land: the map shows only the centre of the municipality or village."},
   "map_open_stone": {"fi": "Avaa kiven sivu", "en": "Open the stone's page"},
 
@@ -59,6 +60,8 @@
 
   "loc_private": {"fi": "Kivi on yksityismaalla. Tarkkaa sijaintia ei julkaista; kartalla näkyy paikan {place} keskipiste.", "en": "The stone is on private land. Its exact location is not published; the map shows the centre of {place}."},
   "loc_private_none": {"fi": "Kivi on yksityismaalla. Tarkkaa sijaintia ei julkaista.", "en": "The stone is on private land. Its exact location is not published."},
+  "loc_undecided": {"fi": "Ei vielä tiedetä, onko kivi yksityismaalla. Tarkkaa sijaintia ei julkaista ennen kuin asia on selvitetty; kartalla näkyy paikan {place} keskipiste.", "en": "It is not yet known whether the stone is on private land. Its exact location is not published until that is settled; the map shows the centre of {place}."},
+  "loc_undecided_none": {"fi": "Ei vielä tiedetä, onko kivi yksityismaalla. Tarkkaa sijaintia ei julkaista ennen kuin asia on selvitetty.", "en": "It is not yet known whether the stone is on private land. Its exact location is not published until that is settled."},
   "loc_unknown": {"fi": "Sijaintia ei tunneta.", "en": "Location not known."},
   "loc_point_marks": {"fi": "Piste merkitsee: {what}", "en": "The point marks: {what}"},
 

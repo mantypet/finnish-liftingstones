@@ -116,9 +116,8 @@ def main() -> int:
                 errors.append(f"source {source_id}: {col} '{value}' is not a real YYYY-MM-DD date")
 
     warn_sql = {
-        "stones with no access value (published at their exact point; set public, private or museum)":
-            "SELECT stone_id FROM stone WHERE access IS NULL AND stone_id IN "
-            "(SELECT stone_id FROM location WHERE easting IS NOT NULL)",
+        "stones with no access value (shown at their parish centre until set to public, private or museum)":
+            "SELECT stone_id FROM stone WHERE access IS NULL",
         "stones with no source passage yet":
             "SELECT stone_id FROM stone WHERE stone_id NOT IN (SELECT stone_id FROM attestation WHERE stone_id IS NOT NULL)",
         "stones with no coordinates":

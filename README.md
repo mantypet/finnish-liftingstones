@@ -36,9 +36,9 @@ Interface words live in `site/i18n.json`, and the text of the about page in
 **Private land.** Stones with `access = private` are published only at the
 centre point of their village or parish (`place.centre_easting`/
 `centre_northing`), or with no point if that place has no centre yet. A stone
-with no `access` value is published at its exact point, and the build lists
-those stones as a note. After writing `_site/` the build searches every page,
-JSON file and download for the real points of private stones and fails if it
+with no `access` value is treated the same way until someone sets it to
+`public`, `private` or `museum`; the build lists those stones as a note. After writing `_site/` the build searches every page,
+JSON file and download for the real points of those stones and fails if it
 finds one.
 
 **JSON API** (`/api/v1/`): `stones.json`, `sources.json`, `people.json` and one

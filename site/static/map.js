@@ -24,19 +24,28 @@
     var map = L.map(big, { scrollWheelZoom: false }).setView([64.5, 26.0], 5);
     tiles(map);
     fetch(d.api).then(function (r) { return r.json(); }).then(function (data) {
-      var bounds = [];
+      var bounds = [], shared = {}, placed = {};
+      // Several stones can share one place centre: spread them in a small ring so each can be opened.
+      data.stones.forEach(function (s) {
+        if (s.point && s.point_hidden) shared[s.point.lat + ',' + s.point.lon] = (shared[s.point.lat + ',' + s.point.lon] || 0) + 1;
+      });
       data.stones.forEach(function (s) {
         if (!s.point) return;
+        var lat = s.point.lat, lon = s.point.lon, key = lat + ',' + lon;
+        if (shared[key] > 1) {
+          var i = placed[key] = (placed[key] || 0) + 1, a = 2 * Math.PI * i / shared[key];
+          lat += 0.03 * Math.cos(a); lon += 0.06 * Math.sin(a);
+        }
         var status = d['status' + s.status.charAt(0).toUpperCase() + s.status.slice(1)] || s.status;
         var place = [s.parish, s.municipality].filter(function (v, i, a) { return v && a.indexOf(v) === i; }).join(', ');
         var html = '<h3><a href="' + esc(root + s.pages[lang]) + '">' + esc(s.name) + '</a></h3>' +
           '<p>' + esc(place) + ' · ' + esc(s.type) + ' · ' + esc(status) + '</p>' +
           (s.weights.length ? '<p>' + s.weights.map(esc).join('; ') + '</p>' : '') +
-          (s.private ? '<p><em>' + esc(d.private) + '</em></p>' : '') +
+          (s.point_hidden ? '<p><em>' + esc(s.private ? d.private : d.undecided) + '</em></p>' : '') +
           '<p><a href="' + esc(root + s.pages[lang]) + '">' + esc(d.open) + ' →</a></p>';
-        L.marker([s.point.lat, s.point.lon], { icon: icon(s.private), title: s.name })
+        L.marker([lat, lon], { icon: icon(s.point_hidden), title: s.name })
           .addTo(map).bindPopup(html, { maxWidth: 300 });
-        bounds.push([s.point.lat, s.point.lon]);
+        bounds.push([lat, lon]);
       });
       if (bounds.length) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 8 });
     }).catch(function (e) { console.error('Could not load the stone list', e); });
