@@ -11,23 +11,33 @@ GitHub Pages (.github/workflows/pages.yml). Nothing in _site/ is committed.
 What it writes:
 
     fi/..., en/...          one page per stone, source and person, in Finnish and English
-    api/v1/*.json           the same data as JSON (stones.json, stones/<id>.json, sources.json, people.json)
+    api/v1/*.json           the same data as JSON: stones.json, sources.json, people.json and one
+                            file per record (stones/<id>.json, sources/<id>.json, people/<id>.json)
     download/               stones.sqlite and csv.zip, with private locations generalised
     static/                 CSS, JavaScript and Leaflet from site/static/
+    sitemap.xml, robots.txt
 
-Privacy: a stone with access = 'private' never has its own point published.
-Its point is replaced by the centre point of the nearest village or parish
+Privacy: a stone with access = 'private' never has its own point published,
+and neither does a stone whose access is empty (not yet known). Its point is replaced by the centre point of the nearest village or parish
 above it that has one (place.centre_easting/centre_northing), in the pages,
-the JSON and the downloads alike.
+the JSON and the downloads alike. If no place above it has a centre point, the
+stone is published with its parish and no point. After writing _site/ the build
+searches every published file for the real points and fails if it finds one
+(check_no_private_points).
 
 URLs are built from the database ids only, so they stay the same when the site
-moves to its own domain or to a server. All links are relative.
+moves to its own domain or to a server. Links inside the site are relative. The
+few places that need a full address (canonical links, sitemap, the "site" field
+of the JSON) use SITE_URL: set the environment variable SITE_URL when the site
+moves, or change the default below.
 """
 from __future__ import annotations
 
 import csv
 import io
 import json
+import os
+import re
 import shutil
 import sqlite3
 import sys
@@ -48,6 +58,7 @@ SITE_SRC = ROOT / "site"
 OUT = ROOT / "_site"
 LANGS = ("fi", "en")
 REPO = "https://github.com/mantypet/finnish-liftingstones"
+SITE_URL = os.environ.get("SITE_URL", "https://mantypet.github.io/finnish-liftingstones/").rstrip("/") + "/"
 API_VERSION = 1
 LICENCE = {"name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}
 
@@ -73,33 +84,98 @@ def rows(con, sql, *args):
     return [dict(r) for r in con.execute(sql, args)]
 
 
+# Stones whose own point is not published: on private land, or not yet known to be public.
+HIDDEN = "(s.access IS NULL OR s.access = 'private')"
+
+
+def private_points(con) -> list[dict]:
+    """The real points of private stones, read before they are generalised."""
+    out = []
+    for r in rows(con, "SELECT l.stone_id, l.location_id, l.easting, l.northing FROM location l "
+                       "JOIN stone s USING (stone_id) WHERE " + HIDDEN + " AND l.easting IS NOT NULL"):
+        lat, lon = tm35fin_to_wgs84(r["easting"], r["northing"])
+        out.append({**r, "lat": lat, "lon": lon})
+    return out
+
+
 def generalise_private_locations(con) -> None:
     """Replace the points of private stones with their village or parish centre, in place."""
     places = {p["place_id"]: p for p in rows(con, "SELECT * FROM place")}
 
-    def centre(place_id):
-        seen = set()
+    def public_place(place_id):
+        """(place to show, whether it has a centre point). Never a farm or site."""
+        seen, fallback = set(), None
         while place_id and place_id not in seen:
             seen.add(place_id)
             p = places.get(place_id)
             if not p:
-                return None
-            if p["kind"] in ("village", "parish") and p["centre_easting"] is not None:
-                return p
+                break
+            if p["kind"] in ("village", "parish"):
+                if p["centre_easting"] is not None:
+                    return p, True
+                fallback = p  # ends as the topmost village or parish
             place_id = p["parent_id"]
-        return None
+        return fallback, False
 
     # Rows with a point lose it and their farm or site name; rows that only describe
     # an earlier place (a museum in 1930, say) stay as they are.
+    no_centre = set()
     for loc in rows(con, "SELECT l.* FROM location l JOIN stone s USING (stone_id) "
-                         "WHERE s.access = 'private' AND l.easting IS NOT NULL"):
-        c = centre(loc["place_id"])
+                         "WHERE " + HIDDEN + " AND l.easting IS NOT NULL"):
+        p, has_centre = public_place(loc["place_id"])
+        if not has_centre:
+            no_centre.add(loc["stone_id"])
         con.execute(
             "UPDATE location SET easting = ?, northing = ?, point_marks = ?, place_id = ?, precision_m = NULL, "
             "description = NULL WHERE location_id = ?",
-            (c and c["centre_easting"], c and c["centre_northing"], c and "place_centre",
-             c and c["place_id"], loc["location_id"]))
+            (p["centre_easting"] if has_centre else None, p["centre_northing"] if has_centre else None,
+             "place_centre" if has_centre else None, p and p["place_id"], loc["location_id"]))
     con.commit()
+    if no_centre:
+        print("note: private or undecided stones published without a point, because no village or parish above them has "
+              "centre_easting/centre_northing in place.csv: " + ", ".join(sorted(no_centre)))
+
+
+def check_no_private_points(points: list[dict]) -> list[str]:
+    """Search everything in _site/ for the real points of private stones. Returns the leaks found.
+
+    A point counts as found in a file when both of its coordinates are there: easting and
+    northing as whole numbers, or latitude and longitude to three decimals (about 100 m).
+    """
+    def texts():
+        for path in sorted(OUT.rglob("*")):
+            rel = path.relative_to(OUT).as_posix()
+            if not path.is_file() or rel.startswith("static/"):
+                continue
+            if path.suffix == ".zip":
+                with zipfile.ZipFile(path) as z:
+                    for name in z.namelist():
+                        yield f"{rel}:{name}", z.read(name).decode("utf-8", "replace")
+            elif path.suffix == ".sqlite":
+                db = sqlite3.connect(path)
+                yield rel, "\n".join(db.iterdump())
+                bad = db.execute("SELECT l.location_id FROM location l JOIN stone s USING (stone_id) WHERE "
+                                 + HIDDEN + " AND l.easting IS NOT NULL "
+                                 "AND l.point_marks IS NOT 'place_centre'").fetchall()
+                db.close()
+                for (location_id,) in bad:
+                    yield rel, f"PRIVATE-POINT-NOT-CENTRE {location_id}"
+            else:
+                yield rel, path.read_text(encoding="utf-8", errors="replace")
+
+    def has(text, a, b):
+        return all(re.search(rf"(?<![\d.]){re.escape(v)}", text) for v in (a, b))
+
+    leaks = []
+    for rel, text in texts():
+        if "PRIVATE-POINT-NOT-CENTRE" in text:
+            leaks.append(f"{rel}: {text.split()[-1]} is a private stone's point that is not a place centre")
+        for pt in points:
+            grid = has(text, f"{pt['easting']}", f"{pt['northing']}")
+            geo = has(text, f"{pt['lat']:.6f}"[:-3], f"{pt['lon']:.6f}"[:-3])
+            if grid or geo:
+                leaks.append(f"{rel}: the real point of private stone {pt['stone_id']} ({pt['location_id']})")
+    return leaks
 
 
 def abs_url(url: str | None) -> str | None:
@@ -122,7 +198,8 @@ def excerpt(a: dict) -> dict:
     return {"original": orig, "original_language": lang, "en": a["excerpt_en"]}
 
 
-def load(con) -> dict:
+def load(con, had_point: set[str]) -> dict:
+    """had_point: ids of the private or undecided stones that have a real point."""
     sources = {s["source_id"]: s for s in rows(con, "SELECT * FROM source")}
     places = {p["place_id"]: p for p in rows(con, "SELECT * FROM place")}
     people = {p["person_id"]: p for p in rows(con, "SELECT * FROM person")}
@@ -170,13 +247,15 @@ def load(con) -> dict:
         sid = s["stone_id"]
         v = vstone[sid]
         private = s["access"] == "private"
+        # hidden: there is a real point that is not published; a place centre is shown instead
+        hidden = private or (s["access"] is None and sid in had_point)
         loc = con.execute("SELECT * FROM location WHERE stone_id = ? AND is_current = 1", (sid,)).fetchone()
         point = None
         if loc and loc["easting"] is not None:
             lat, lon = tm35fin_to_wgs84(loc["easting"], loc["northing"])
             point = {"lat": lat, "lon": lon, "easting": int(loc["easting"]), "northing": int(loc["northing"]),
-                     "marks": loc["point_marks"], "precision": "place_centre" if private else "point"}
-        centre_place = place_name(loc["place_id"]) if private and loc else None
+                     "marks": loc["point_marks"], "precision": "place_centre" if hidden else "point"}
+        centre_place = place_name(loc["place_id"]) if hidden and loc else None
 
         history = []
         for h in rows(con, "SELECT * FROM location WHERE stone_id = ? AND is_current = 0 "
@@ -235,7 +314,7 @@ def load(con) -> dict:
             "record_confidence": s["record_confidence"], "note": s["note"],
             "parish": v["parish"], "municipality": v["municipality"],
             "place": place_name(loc["place_id"]) if loc else None,
-            "point": point, "private": private, "centre_place": centre_place,
+            "point": point, "private": private, "point_hidden": hidden, "centre_place": centre_place,
             "history": history, "claims": claims, "people": persons, "stories": stone_stories,
             "customs": stone_customs, "media": media, "attestations": stone_atts,
             "n_sources": len({a["source"]["id"] for a in stone_atts}),
@@ -268,6 +347,7 @@ def load(con) -> dict:
                             "stones": sorted({r["id"] for r in rel if r["type"] == "stone"}),
                             "attestations": unique_atts(p_atts)})
 
+    all_media = rows(con, "SELECT * FROM media ORDER BY year, media_id")
     sources_out = []
     for s in sorted(sources.values(), key=lambda s: (s["pub_date"] or "0000", s["source_id"]), reverse=True):
         sa = [att_view(a) for a in atts.values() if a["source_id"] == s["source_id"]]
@@ -276,6 +356,11 @@ def load(con) -> dict:
                             "date_precision": s["date_precision"], "date_note": s["date_note"],
                             "url": abs_url(s["url"]), "language": s["language"], "reprint_of": s["reprint_of"],
                             "note": s["note"], "stones": sorted({a["stone_id"] for a in sa if a["stone_id"]}),
+                            "media": [{"kind": m["kind"], "url": m["url"], "year": m["year"],
+                                       "photographer": m["photographer"], "licence": m["licence"],
+                                       "caption": m["caption"], "confidence": m["confidence"],
+                                       "stone_id": m["stone_id"]}
+                                      for m in all_media if m["source_id"] == s["source_id"]],
                             "attestations": sa})
 
     return {"stones": stones, "people": persons_out, "sources": sources_out, "stone_names": stone_names}
@@ -293,16 +378,18 @@ def load_i18n() -> dict:
 
 
 def fmt_date(value, precision, lang):
+    """A date in the reader's style. Anything that is not YYYY, YYYY-MM or YYYY-MM-DD is shown as written."""
     if not value:
         return ""
-    parts = value.split("-")
-    if precision == "year" or len(parts) == 1:
-        return parts[0]
-    if len(parts) == 2:
-        y, m = parts
-        return f"{int(m)}/{y}" if lang == "fi" else f"{MONTHS_EN[int(m) - 1]} {y}"
-    y, m, d = parts
-    return f"{int(d)}.{int(m)}.{y}" if lang == "fi" else f"{int(d)} {MONTHS_EN[int(m) - 1]} {y}"
+    m = re.fullmatch(r"(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?", value)
+    if not m or (m.group(2) and not 1 <= int(m.group(2)) <= 12):
+        return value
+    y, mo, d = m.groups()
+    if precision == "year" or not mo:
+        return y
+    if not d:
+        return f"{int(mo)}/{y}" if lang == "fi" else f"{MONTHS_EN[int(mo) - 1]} {y}"
+    return f"{int(d)}.{int(mo)}.{y}" if lang == "fi" else f"{int(d)} {MONTHS_EN[int(mo) - 1]} {y}"
 
 
 def write(path: Path, text: str) -> None:
@@ -311,21 +398,21 @@ def write(path: Path, text: str) -> None:
 
 
 def write_json(rel: str, obj, generated: str) -> None:
-    body = {"api_version": API_VERSION, "generated_at": generated, "licence": LICENCE, **obj}
+    body = {"api_version": API_VERSION, "generated_at": generated, "licence": LICENCE, "site": SITE_URL, **obj}
     write(OUT / rel, json.dumps(body, ensure_ascii=False, indent=1) + "\n")
 
 
-def build_pages(data: dict, i18n: dict, generated: str) -> int:
+def build_pages(data: dict, i18n: dict, generated: str) -> list[str]:
+    """Write every page. Returns their site-relative paths."""
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(SITE_SRC / "templates"),
                              autoescape=True, trim_blocks=True, lstrip_blocks=True,
                              undefined=jinja2.StrictUndefined)
-    count = 0
+    written = []
     n_no_point = sum(1 for s in data["stones"] if not s["point"])
     for lang in LANGS:
         other = [l for l in LANGS if l != lang]
 
         def render(template, kind, ident=None, **ctx):
-            nonlocal count
             rel = page_path(lang, kind, ident)
             root = "../" * rel.count("/")
 
@@ -349,9 +436,11 @@ def build_pages(data: dict, i18n: dict, generated: str) -> int:
             html = env.get_template(template).render(
                 lang=lang, root=root, t=t, tv=tv, u=u, d=d, kind=kind, repo=REPO, generated=generated,
                 twins=[(l, i18n["lang_name"][l], root + page_path(l, kind, ident)) for l in other],
+                canonical=SITE_URL + rel,
+                alternates=[(l, SITE_URL + page_path(l, kind, ident)) for l in LANGS],
                 stone_names=data["stone_names"], **ctx)
             write(OUT / rel / "index.html", html)
-            count += 1
+            written.append(rel)
 
         render("home.html", "home", n_stones=len(data["stones"]), n_sources=len(data["sources"]),
                n_people=len(data["people"]), n_no_point=n_no_point)
@@ -367,29 +456,40 @@ def build_pages(data: dict, i18n: dict, generated: str) -> int:
             render("person.html", "person", p["id"], p=p)
 
     # The root sends visitors to the Finnish site first.
-    write(OUT / "index.html", env.get_template("root.html").render(target="fi/"))
+    write(OUT / "index.html", env.get_template("root.html").render(target="fi/", canonical=SITE_URL + "fi/"))
     write(OUT / "404.html", env.get_template("404.html").render(t_fi=i18n, generated=generated))
-    return count
+    return written
+
+
+def build_sitemap(pages: list[str], generated: str) -> None:
+    urls = "".join(f"<url><loc>{SITE_URL}{rel}</loc><lastmod>{generated[:10]}</lastmod></url>\n" for rel in pages)
+    write(OUT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
+    write(OUT / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n")
 
 
 def build_api(data: dict, generated: str) -> None:
-    def urls(kind, ident):
+    """Key names shared by every record: "pages" = this record's pages on the site per language
+    (relative to "site"), "url" = an outside link such as the scanned newspaper, "page" = a page number."""
+    def pages(kind, ident):
         return {lang: page_path(lang, kind, ident) for lang in LANGS}
+
+    def brief(record, kind):
+        return {k: v for k, v in record.items() if k != "attestations"} | {"pages": pages(kind, record["id"])}
 
     summary = [{"id": s["id"], "name": s["name"], "type": s["type"], "status": s["status"],
                 "parish": s["parish"], "municipality": s["municipality"], "place": s["place"],
-                "point": s["point"], "private": s["private"], "n_sources": s["n_sources"],
+                "point": s["point"], "private": s["private"], "point_hidden": s["point_hidden"],
+                "n_sources": s["n_sources"],
                 "weights": [c["value"] for c in s["claims"] if c["field"] == "weight"],
-                "url": urls("stone", s["id"])} for s in data["stones"]]
+                "pages": pages("stone", s["id"])} for s in data["stones"]]
     write_json("api/v1/stones.json", {"stones": summary}, generated)
-    for s in data["stones"]:
-        write_json(f"api/v1/stones/{s['id']}.json", {"stone": {**s, "url": urls("stone", s["id"])}}, generated)
-    write_json("api/v1/sources.json", {"sources": [
-        {k: v for k, v in s.items() if k != "attestations"} | {"page": urls("source", s["id"])}
-        for s in data["sources"]]}, generated)
-    write_json("api/v1/people.json", {"people": [
-        {k: v for k, v in p.items() if k != "attestations"} | {"page": urls("person", p["id"])}
-        for p in data["people"]]}, generated)
+    write_json("api/v1/sources.json", {"sources": [brief(s, "source") for s in data["sources"]]}, generated)
+    write_json("api/v1/people.json", {"people": [brief(p, "person") for p in data["people"]]}, generated)
+    for key, folder, kind in (("stones", "stone", "stone"), ("sources", "source", "source"),
+                              ("people", "person", "person")):
+        for r in data[key]:
+            write_json(f"api/v1/{key}/{r['id']}.json", {folder: {**r, "pages": pages(kind, r["id"])}}, generated)
 
 
 def build_downloads(con) -> None:
@@ -398,7 +498,8 @@ def build_downloads(con) -> None:
     con.execute("VACUUM INTO ?", (str(out / "stones.sqlite"),))
     readme = ("Väkikivien juurilla - Suomen väkikivet ja kivennostoperinne\n"
               f"Source: {REPO}\nLicence: CC BY 4.0, {LICENCE['url']}\n"
-              "Locations of stones on private land are replaced by the centre of their village or parish.\n")
+              "Locations of stones on private land, and of stones whose access is not yet known, are replaced\n"
+              "by the centre of their village or parish.\n")
     with zipfile.ZipFile(out / "csv.zip", "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("README.txt", readme)
         for table in build_db.TABLES:
@@ -425,18 +526,29 @@ def main() -> int:
     src.backup(con)
     src.close()
     con.row_factory = sqlite3.Row
+    real_points = private_points(con)
     generalise_private_locations(con)
 
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    data = load(con)
-    n = build_pages(data, i18n, generated)
+    data = load(con, {p["stone_id"] for p in real_points})
+    pages = build_pages(data, i18n, generated)
+    build_sitemap(pages, generated)
     build_api(data, generated)
     con.row_factory = None
     build_downloads(con)
     con.close()
     shutil.copytree(SITE_SRC / "static", OUT / "static")
     write(OUT / ".nojekyll", "")
-    print(f"wrote {OUT.relative_to(ROOT)}/: {n} pages, {len(data['stones'])} stones")
+
+    leaks = check_no_private_points(real_points)
+    if leaks:
+        shutil.rmtree(OUT)  # nothing half-safe is left to deploy
+        print(f"\n{len(leaks)} privacy error(s), _site/ removed:", file=sys.stderr)
+        for leak in leaks:
+            print("  " + leak, file=sys.stderr)
+        return 1
+    print(f"wrote {OUT.relative_to(ROOT)}/: {len(pages)} pages, {len(data['stones'])} stones; "
+          f"no real point of the {len({p['stone_id'] for p in real_points})} private or undecided stones found in it")
     return 0
 
 

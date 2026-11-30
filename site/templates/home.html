@@ -9,7 +9,7 @@
 </section>
 <div id="map" class="map-large"
      data-api="{{ root }}api/v1/stones.json" data-root="{{ root }}" data-lang="{{ lang }}"
-     data-private="{{ t('map_private') }}" data-open="{{ t('map_open_stone') }}"
+     data-private="{{ t('map_private') }}" data-undecided="{{ t('map_undecided') }}" data-open="{{ t('map_open_stone') }}"
      data-status-confirmed="{{ tv('stone_status', 'confirmed') }}" data-status-unconfirmed="{{ tv('stone_status', 'unconfirmed') }}"
      data-status-unknown="{{ tv('stone_status', 'unknown') }}" data-status-lost="{{ tv('stone_status', 'lost') }}"></div>
 <p class="muted">{{ t('home_no_point', n=n_no_point) }} <a href="{{ u('stones') }}">{{ t('nav_stones') }} →</a></p>

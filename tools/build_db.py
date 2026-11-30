@@ -3,12 +3,14 @@
     python tools/build_db.py
 
 Python standard library only. Fails (exit code 1) if any reference is broken,
-a value is outside its allowed list, or a record has no source.
+a value is outside its allowed list, a date or coordinate is impossible, or a
+record has no source. Each error names the file and line or the record.
 """
 from __future__ import annotations
 
 import csv
 import sqlite3
+from datetime import date
 import sys
 from pathlib import Path
 
@@ -34,6 +36,18 @@ LINK_ROLES = {
 ID_COL = {"stone": "stone_id", "person": "person_id", "story": "story_id", "custom": "custom_id", "place": "place_id"}
 
 
+# Rough bounds of Finland and ceded Karelia in ETRS-TM35FIN; catches swapped or mistyped coordinates.
+E_RANGE = (40000, 800000)
+N_RANGE = (6600000, 7800000)
+
+
+def is_date(value: str) -> bool:
+    try:
+        return len(value) == 10 and bool(date.fromisoformat(value))
+    except ValueError:
+        return False
+
+
 def main() -> int:
     DB.parent.mkdir(exist_ok=True)
     if DB.exists():
@@ -41,18 +55,24 @@ def main() -> int:
     con = sqlite3.connect(DB)
     con.executescript(SCHEMA.read_text(encoding="utf-8"))
     con.execute("PRAGMA foreign_keys = OFF")  # attestation/stone are mutually referenced; check after load
+    errors = []
     for t in TABLES:
         with (CSV_DIR / f"{t}.csv").open(encoding="utf-8", newline="") as f:
-            rows = list(csv.DictReader(f))
-        if not rows:
-            continue
-        cols = list(rows[0].keys())
-        con.executemany(
-            f"INSERT INTO {t} ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})",
-            [[(r[c] if r[c] != "" else None) for c in cols] for r in rows])
+            reader = csv.DictReader(f)
+            cols = list(reader.fieldnames or [])
+            sql = f"INSERT INTO {t} ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})"
+            # One row at a time, so a bad value is reported with its file and line.
+            for r in reader:
+                where = f"data/csv/{t}.csv line {reader.line_num}"
+                if None in r or None in r.values():
+                    errors.append(f"{where}: wrong number of columns")
+                    continue
+                try:
+                    con.execute(sql, [(r[c] if r[c] != "" else None) for c in cols])
+                except sqlite3.Error as e:
+                    errors.append(f"{where}: {e}")
     con.commit()
 
-    errors = []
     for row in con.execute("PRAGMA foreign_key_check"):
         errors.append(f"broken reference: table {row[0]} rowid {row[1]} -> {row[2]}")
 
@@ -76,15 +96,28 @@ def main() -> int:
             "(SELECT from_id FROM link WHERE from_type='person' UNION SELECT to_id FROM link WHERE to_type='person')",
         "stone with more than one current location":
             "SELECT stone_id FROM location WHERE is_current=1 GROUP BY stone_id HAVING count(*) > 1",
-        "date not YYYY-MM-DD":
-            "SELECT source_id FROM source WHERE (pub_date IS NOT NULL AND pub_date NOT GLOB '[0-9][0-9][0-9][0-9]-[01][0-9]-[0-3][0-9]') "
-            "OR (accessed IS NOT NULL AND accessed NOT GLOB '[0-9][0-9][0-9][0-9]-[01][0-9]-[0-3][0-9]')",
+        "location with only one of easting and northing":
+            "SELECT location_id FROM location WHERE (easting IS NULL) <> (northing IS NULL)",
+        "location point outside Finland (ETRS-TM35FIN, easting first)":
+            f"SELECT location_id FROM location WHERE easting NOT BETWEEN {E_RANGE[0]} AND {E_RANGE[1]} "
+            f"OR northing NOT BETWEEN {N_RANGE[0]} AND {N_RANGE[1]}",
+        "place centre with only one coordinate or outside Finland":
+            "SELECT place_id FROM place WHERE (centre_easting IS NULL) <> (centre_northing IS NULL) "
+            f"OR centre_easting NOT BETWEEN {E_RANGE[0]} AND {E_RANGE[1]} "
+            f"OR centre_northing NOT BETWEEN {N_RANGE[0]} AND {N_RANGE[1]}",
     }
     for label, sql in checks.items():
         for (bad,) in con.execute(sql):
             errors.append(f"{label}: {bad}")
 
+    for source_id, pub_date, accessed in con.execute("SELECT source_id, pub_date, accessed FROM source"):
+        for col, value in (("pub_date", pub_date), ("accessed", accessed)):
+            if value is not None and not is_date(value):
+                errors.append(f"source {source_id}: {col} '{value}' is not a real YYYY-MM-DD date")
+
     warn_sql = {
+        "stones with no access value (shown at their parish centre until set to public, private or museum)":
+            "SELECT stone_id FROM stone WHERE access IS NULL",
         "stones with no source passage yet":
             "SELECT stone_id FROM stone WHERE stone_id NOT IN (SELECT stone_id FROM attestation WHERE stone_id IS NOT NULL)",
         "stones with no coordinates":

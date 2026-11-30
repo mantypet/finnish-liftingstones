@@ -259,10 +259,30 @@ SELECT l.to_type, l.to_id, 'inverse of ' || l.role, l.from_type, l.from_id,
        l.status, l.confidence, a.source_id, l.link_id
 FROM link l JOIN attestation a USING (attestation_id);
 
+-- The historic parish and today's municipality of every place, found by walking up
+-- parent_id (farm -> village -> parish). A place with no parish above it gives its topmost place.
+CREATE VIEW v_place_parish AS
+WITH RECURSIVE up(place_id, anc_id, depth) AS (
+    SELECT place_id, place_id, 0 FROM place
+    UNION ALL
+    SELECT up.place_id, p.parent_id, up.depth + 1
+    FROM up JOIN place p ON p.place_id = up.anc_id
+    WHERE p.parent_id IS NOT NULL AND up.depth < 10
+)
+SELECT pl.place_id,
+       (SELECT a.name FROM up JOIN place a ON a.place_id = up.anc_id
+         WHERE up.place_id = pl.place_id
+         ORDER BY a.kind <> 'parish', CASE WHEN a.kind = 'parish' THEN up.depth ELSE -up.depth END
+         LIMIT 1) AS parish,
+       (SELECT a.municipality_fi FROM up JOIN place a ON a.place_id = up.anc_id
+         WHERE up.place_id = pl.place_id AND a.municipality_fi IS NOT NULL
+         ORDER BY up.depth LIMIT 1) AS municipality
+FROM place pl;
+
 -- One row per stone: current location and what the sources say it weighs.
 CREATE VIEW v_stone AS
 SELECT s.stone_id, s.preferred_name, s.stone_type, s.status, s.record_confidence,
-       COALESCE(par.name, p.name) AS parish, COALESCE(par.municipality_fi, p.municipality_fi) AS municipality,
+       pp.parish, pp.municipality,
        l.easting, l.northing, l.point_marks,
        (SELECT group_concat(c.value || ' (' || a.source_id || ')', '; ')
           FROM claim c JOIN attestation a USING (attestation_id)
@@ -273,5 +293,4 @@ SELECT s.stone_id, s.preferred_name, s.stone_type, s.status, s.record_confidence
                                       OR (k.from_type = 'stone' AND k.from_id = s.stone_id)) AS n_links
 FROM stone s
 LEFT JOIN location l ON l.stone_id = s.stone_id AND l.is_current = 1
-LEFT JOIN place p ON p.place_id = l.place_id
-LEFT JOIN place par ON par.place_id = p.parent_id AND p.kind <> 'parish';
+LEFT JOIN v_place_parish pp ON pp.place_id = l.place_id;

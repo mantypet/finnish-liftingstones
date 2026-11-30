@@ -3,7 +3,7 @@
 Reads the original sheet (left untouched) and writes a cleaned copy next to it,
 with a `changes` tab that lists every edit and why it was made.
 
-    python tools/clean_sheet.py
+    python tools/archive/clean_sheet.py
 
 Requires: openpyxl
 """
@@ -16,7 +16,7 @@ from pathlib import Path
 import openpyxl
 from openpyxl.styles import Font
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "data/sources/2026-01-09-finnish-stones-sources.xlsx"
 OUT = ROOT / "data/sources/2026-01-09-finnish-stones-sources_cleaned.xlsx"
 

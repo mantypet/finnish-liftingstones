@@ -1,14 +1,15 @@
 """Bootstrap the CSV database from the cleaned sources sheet and the map data.
 
-    python tools/import_sheet.py [--force]
+    python tools/archive/import_sheet.py [--force]
 
 Reads  data/sources/2026-01-09-finnish-stones-sources_cleaned.xlsx
        data/sources/2026-05-30-map-stones.json (the map's stone list, 2026-05-30)
 Writes data/csv/*.csv
 
-This was run once to create data/csv/. From then on the CSV files are the
-master copy: edit them directly. Re-running overwrites every CSV, so it refuses
-unless --force is given.
+ARCHIVED. This was run once (2026-11-27) to create data/csv/. Since then the CSV
+files are the master copy and hold much that this script does not know about.
+Re-running overwrites every CSV and loses that work, so it refuses unless
+--force is given. Kept only as the record of how the first import was made.
 
 The records typed in by hand below (claims, places, people, stories, customs,
 links, media) were read
@@ -28,7 +29,7 @@ from urllib.parse import parse_qs, urlparse
 
 import openpyxl
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SHEET = ROOT / "data/sources/2026-01-09-finnish-stones-sources_cleaned.xlsx"
 MAP = ROOT / "data/sources/2026-05-30-map-stones.json"
 OUT = ROOT / "data/csv"

@@ -13,6 +13,16 @@
   {% if s.reprint_of %}<tr><th>{{ t('f_reprint_of') }}</th><td><a href="{{ u('source', s.reprint_of) }}">{{ s.reprint_of }}</a></td></tr>{% endif %}
 </table>
 {% if s.note %}<p class="note"><strong>{{ t('f_note') }}:</strong> {{ s.note }}</p>{% endif %}
+{% if s.media %}
+<h2>{{ t('h_media') }}</h2>
+<ul class="plain">
+{% for m in s.media %}
+  <li>{{ tv('media_kind', m.kind) }}{% if m.year %} {{ m.year }}{% endif %}{% if m.photographer %}, {{ t('photographer') }} {{ m.photographer }}{% endif %}{% if m.caption %}: {{ m.caption }}{% endif %}
+    {% if m.url %}<a href="{{ m.url }}" rel="noopener">→</a>{% else %}<span class="muted small">{{ t('no_link') }}</span>{% endif %}
+    {% if m.stone_id %}<span class="small">· <a href="{{ u('stone', m.stone_id) }}">{{ stone_names[m.stone_id] }}</a></span>{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}
 {% if s.attestations %}
 <h2>{{ t('h_excerpts') }}</h2>
 {% for a in s.attestations %}{{ excerpt(a, show_stone=true) }}{% endfor %}
