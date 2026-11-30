@@ -120,7 +120,8 @@ unless given `--force`.
 - Kotiliesi 15.8.1929: the URL points to page 14, the excerpt says page 12.
 - `sipoo1` Nilsfafas lyftån: Stejskal writes "Gästerby, Si."; read as Sibbo (the map agrees), not Sideby.
 - `alavus1` Tohnisen äijän kivi: the 1914 text tells of Kyrö church, but Vaasa 9.1.1913 puts the stone itself at Tohninmäki, Töysä (then part of Alavus), so the map is right. No coordinates for Tohninmäki yet.
-- Five map stones (`hyrynsalmi1`, `korsnas1`, `teerijarvi2`, and the sheet's `haapavesi2`, `haapavesi3`) have no source passage yet.
+- Four map stones (`korsnas1`, `teerijarvi2`, and the sheet's `haapavesi2`, `haapavesi3`) have no source passage yet.
+- `hyrynsalmi1` Nauris-Oskarin väkikivi (issue #11, 2026-11-30): the museum gives 116.6 kg, Kainuun museo's 2023 blog 113 kg. The eMuseo page needs JavaScript, so its text is the researcher's copy. Päivi Kemppainen's photos (sent by email, free to use) and Paulaharju's photo of Nauris-Oskari in *Hyrynsalmen historia* (1988) are not added yet. No coordinates for Peltola or Naurisaho.
 - `mustasaari1` Karperö lyftsten: sources added 2026-11-30 from issue #9. Both read sources go back to Fransholm's 1986 article in *Karperö, byn vid fjärden 2*; the book itself has not been read.
 - `kumlinge1` Enklinge lyftsten and `saarijarvi1` Joensuun Iso-Heikin väkikivi come from Finna archive metadata only (2026-11-29). Neither has coordinates; Iso-Heikki's stone may not be one specific stone until the 1949 SKS recording is heard.
 - Åbo Akademi's 1984 questionnaire `Lyftstenar` (IF FR F1984/002) has about ten answers that may name more stones.

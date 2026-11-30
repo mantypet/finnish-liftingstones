@@ -61,3 +61,11 @@ c0059,liftingstones25082025:mustasaari1-2,mustasaari1,fate,"moved from the Nysto
 c0060,liftingstones25082025:mustasaari1-2,mustasaari1,location,"in front of the Carpella pavilion, Karperö (summers)",,,,,documented,certain,
 c0061,svwikipedia_karpero:mustasaari1,mustasaari1,weight,117 kg,117,,kg,reported,documented,certain,"From Fransholm 1986, not an independent weighing."
 c0062,svwikipedia_karpero:mustasaari1,mustasaari1,location,"outside Ungdomsgården Carpella, Karperö",,,,,documented,certain,
+c0063,emuseokaunislehto_talli:hyrynsalmi1,hyrynsalmi1,weight,116.6 kg,116.6,,kg,reported,documented,certain,
+c0064,kainuunpaikallismuseot01082023:hyrynsalmi1,hyrynsalmi1,weight,113 kg,113,,kg,reported,documented,certain,Differs from the museum's 116.6 kg; neither says how it was weighed.
+c0065,vikholm_email:hyrynsalmi1-2,hyrynsalmi1,weight,116.6 kg,116.6,,kg,reported,documented,certain,Same author as the eMuseo text.
+c0066,emuseokaunislehto_talli:hyrynsalmi1-2,hyrynsalmi1,carry_distance,"250 m, from the Peltola yard to the gate",250,,m,traditional,local_tradition,certain,
+c0067,vikholm_email:hyrynsalmi1,hyrynsalmi1,dating,events probably in the late 1800s,,,,,documented,probable,
+c0068,vikholm_email:hyrynsalmi1-3,hyrynsalmi1,fate,kept at the Peltola gate; later collected by Kalle Juntunen for the Kaunislehto house museum,,,,,documented,certain,
+c0069,emuseokaunislehto_talli:hyrynsalmi1,hyrynsalmi1,location,"Kaunislehto house museum, at the end of the stable building facing the living house",,,,,documented,certain,
+c0070,vikholm_email:hyrynsalmi1-2,hyrynsalmi1,use,carrying event in strength contests at Kaunislehto in the 1980s–1990s,,,,,documented,certain,

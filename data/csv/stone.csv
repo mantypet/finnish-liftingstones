@@ -5,7 +5,7 @@ alavus1,Tohnisen äijän kivi,väkikivi,unknown,,,,certain,map20260530,On the ma
 haapavesi1,Ukko Ritolan väkikivi,väkikivi,unknown,,,,certain,sheet20260109,
 haapavesi2,Väliahon Heikin väkikivi (porrasoja),väkikivi,unconfirmed,,,local,certain,sheet20260109,
 haapavesi3,Mieluskylän seurantalon väkikivi,väkikivi,unconfirmed,,,local,certain,sheet20260109,
-hyrynsalmi1,Nauris-Oskarin väkikivi,väkikivi,unknown,,,,certain,map20260530,On the map but not yet in the sources sheet.
+hyrynsalmi1,Nauris-Oskarin väkikivi,väkikivi,unconfirmed,,museum,,certain,map20260530,"On the map but not in the sources sheet. Sources added from issue #11 (2026-11-30): Kaunislehto museum (eMuseo), Kainuun museo blog 2023, and Iida Vikholm's email."
 jomala1,Björsby lyftsten,lyftsten,unknown,,,lyftsten,certain,stejskal1954,"Added: Stejskal 1954 p. D1 and fig. 27. Year 1783 carved into it, egg-shaped. Coordinates from docs/stones.json (map, 2026-05-30)."
 kangasniemi1,Nuija-Heikin väkikivi,väkikivi,unconfirmed,,,,certain,sheet20260109,
 kangasniemi2,Otto Aatunpojan väkikivi,väkikivi,unconfirmed,,,,certain,sheet20260109,
