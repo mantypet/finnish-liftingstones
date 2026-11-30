@@ -9,7 +9,7 @@
 {% for l, href in alternates %}
 <link rel="alternate" hreflang="{{ l }}" href="{{ href }}">
 {% endfor %}
-<link rel="stylesheet" href="{{ root }}static/style.css">
+<link rel="stylesheet" href="{{ asset('style.css') }}">
 {% block head %}{% endblock %}
 </head>
 <body>
