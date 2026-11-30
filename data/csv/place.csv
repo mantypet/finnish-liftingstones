@@ -1,8 +1,8 @@
 place_id,name,name_alt,kind,parent_id,municipality_fi,municipality_sv,municipality_code,centre_easting,centre_northing,note
 ahtari,Ähtäri,Etseri,parish,,Ähtäri,Etseri,989,,,
-haapavesi,Haapavesi,,parish,,Haapavesi,Haapavesi,071,,,
+haapavesi,Haapavesi,,parish,,Haapavesi,Haapavesi,071,420477,7113357,"Centre point = church village, approximate (entered 2026-11-30, check on a map)."
 haapajarvi,Haapajärvi,,parish,,Haapajärvi,Haapajärvi,069,,,
-kangasniemi,Kangasniemi,,parish,,Kangasniemi,Kangasniemi,213,,,
+kangasniemi,Kangasniemi,,parish,,Kangasniemi,Kangasniemi,213,481295,6873118,"Centre point = church village, approximate (entered 2026-11-30, check on a map)."
 perho,Perho,,parish,,Perho,Perho,584,370146,7012348,"Centre point = church village, approximate (entered 2026-11-30, check on a map)."
 kyyjarvi,Kyyjärvi,,parish,,Kyyjärvi,Kyyjärvi,256,,,
 sonkajarvi,Sonkajärvi,,parish,,Sonkajärvi,Sonkajärvi,762,,,
