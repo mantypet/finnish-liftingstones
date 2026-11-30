@@ -30,9 +30,27 @@ python tools/build_site.py              # checks the database, then writes _site
 python -m http.server -d _site 3000     # view it at http://localhost:3000/
 ```
 
-Interface words live in `site/i18n.json`. Stones with `access = private` are
-published only at the centre point of their village or parish
-(`place.centre_easting`/`centre_northing`).
+Interface words live in `site/i18n.json`, and the text of the about page in
+`site/templates/about.<language>.html`.
+
+**Private land.** Stones with `access = private` are published only at the
+centre point of their village or parish (`place.centre_easting`/
+`centre_northing`), or with no point if that place has no centre yet. A stone
+with no `access` value is published at its exact point, and the build lists
+those stones as a note. After writing `_site/` the build searches every page,
+JSON file and download for the real points of private stones and fails if it
+finds one.
+
+**JSON API** (`/api/v1/`): `stones.json`, `sources.json`, `people.json` and one
+file per record (`stones/<id>.json`, `sources/<id>.json`, `people/<id>.json`).
+In every record `pages` holds its pages on the site per language (relative to
+the `site` address at the top of the file), `url` is an outside link and `page`
+a page number.
+
+**Moving the site.** Links inside the site are relative. The full address is
+needed only for canonical links, the sitemap and the API's `site` field: set
+the `SITE_URL` environment variable in the workflow, or change the default in
+`tools/build_site.py`.
 
 ## Licence
 

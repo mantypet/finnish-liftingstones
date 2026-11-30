@@ -1,53 +1,8 @@
 {% extends "base.html" %}
 {% block title %}{{ t('about_title') }} · {{ t('site_title') }}{% endblock %}
 {% block content %}
+{# The text of this page is one file per language: about.<lang>.html #}
 <article class="prose">
-{% if lang == 'fi' %}
-<h1>Tietoa</h1>
-<p><strong>Väkikivien juurilla</strong> kokoaa yhteen suomalaiset väkikivet ja kivennostoperinteen. Väkikivi on raskas kivi, jonka nostamalla on koeteltu voimaa: rippikoulupoikien aikuisuutta, sulhasen kelpoisuutta tai pyhäpäivän kilpailuissa kylän vahvinta.</p>
-
-<h2>Mistä tiedot ovat</h2>
-<p>Tiedot on koottu käsin lähteistä: sanomalehdistä ja aikakauslehdistä (enimmäkseen Kansalliskirjaston <a href="https://digi.kansalliskirjasto.fi/">Digi-palvelusta</a>), kirjoista, arkistojen valokuvista (<a href="https://www.finna.fi/">Finna</a>) ja tutkijan omista käynneistä. Jokainen tieto viittaa lähteeseensä ja siihen kohtaan, jossa se mainitaan. Alkuperäiset otteet ovat suomeksi tai ruotsiksi, ja niihin on liitetty englanninkielinen käännös.</p>
-
-<h2>Miten tietoja luetaan</h2>
-<p>Jokaisella väitteellä on kaksi merkintää:</p>
-<ul>
-  <li><strong>Luonne</strong> kertoo, millainen väite on: <em>mitattu</em> (mittaus tai siitä laskettu), <em>dokumentoitu</em> (lähde esittää sen tosiasiana), <em>paikallinen perimätieto</em> (suullinen tieto todellisista ihmisistä ja paikoista), <em>taru</em> (epätodennäköinen tai yliluonnollinen) tai <em>kaunokirjallisuutta</em>.</li>
-  <li><strong>Varmuus</strong> kertoo, kuinka varmoja olemme omasta tulkinnastamme: <em>varma</em>, <em>todennäköinen</em> tai <em>mahdollinen</em>.</li>
-</ul>
-<p>Kiven <strong>tila</strong> kertoo, onko kiven olemassaolo tarkistettu paikan päällä.</p>
-
-<h2>Yksityismaalla olevat kivet</h2>
-<p>Jos kivi on yksityismaalla, sen tarkkaa sijaintia ei julkaista. Kartalla, rajapinnassa ja ladattavissa aineistoissa kivi näkyy kunnan tai kylän keskipisteessä. Kunnioitathan maanomistajia.</p>
-
-<h2>Käyttö ja lainaaminen</h2>
-<p>Aineisto on vapaasti käytettävissä <a href="https://creativecommons.org/licenses/by/4.0/deed.fi">CC BY 4.0</a> -lisenssillä. Mainitse lähteenä ”Väkikivien juurilla” ja sivun osoite. Koko aineiston voi ladata <a href="{{ root }}download/stones.sqlite">SQLite-tietokantana</a> tai <a href="{{ root }}download/csv.zip">CSV-taulukoina</a>, ja tiedot ovat saatavilla myös <a href="{{ root }}api/v1/stones.json">JSON-muodossa</a>. Valokuvien omat lisenssit ovat niiden arkistoissa.</p>
-
-<h2>Korjaukset ja lisäykset</h2>
-<p>Tiedätkö väkikiven, jota ei ole listalla, tai löysitkö virheen? Jokaisen kiven sivulla on linkki korjausehdotukseen. Ehdotukset käsitellään <a href="{{ repo }}/issues">GitHubissa</a>.</p>
-{% else %}
-<h1>About</h1>
-<p><strong>Väkikivien juurilla</strong> ("at the roots of the lifting stones") gathers the Finnish lifting stones and the stone-lifting tradition. A lifting stone (<em lang="fi">väkikivi</em>, <em lang="sv">lyftsten</em>) is a heavy stone used to test strength: whether a confirmation-school boy was grown up, whether a suitor was fit to marry, or who was the strongest in the village on a Sunday.</p>
-
-<h2>Where the data comes from</h2>
-<p>The data is gathered by hand from sources: newspapers and periodicals (mostly the National Library's <a href="https://digi.kansalliskirjasto.fi/">Digi</a> service), books, archive photographs (<a href="https://www.finna.fi/">Finna</a>) and the researcher's own visits. Every fact points to its source and to the passage where it is stated. Excerpts are given in the original Finnish or Swedish, with an English translation.</p>
-
-<h2>How to read it</h2>
-<p>Every statement carries two labels:</p>
-<ul>
-  <li><strong>Kind of statement</strong>: <em>measured</em> (a measurement or a calculation from one), <em>documented</em> (stated as fact by the source), <em>local tradition</em> (oral history about real people and places), <em>legend</em> (implausible or supernatural) or <em>fiction</em>.</li>
-  <li><strong>Confidence</strong>: how sure we are of our own reading: <em>certain</em>, <em>probable</em> or <em>possible</em>.</li>
-</ul>
-<p>A stone's <strong>status</strong> says whether its existence has been checked on site.</p>
-
-<h2>Stones on private land</h2>
-<p>When a stone is on private land, its exact location is not published. On the map, in the API and in the downloads it is shown at the centre of its municipality or village. Please respect the landowners.</p>
-
-<h2>Use and citation</h2>
-<p>The data is free to use under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cite it as "Väkikivien juurilla" with the page address. The whole database can be downloaded as <a href="{{ root }}download/stones.sqlite">SQLite</a> or <a href="{{ root }}download/csv.zip">CSV tables</a>, and is also available as <a href="{{ root }}api/v1/stones.json">JSON</a>. Photographs keep the licences given by their archives.</p>
-
-<h2>Corrections and additions</h2>
-<p>Do you know a lifting stone that is missing, or did you find a mistake? Each stone's page has a link for suggesting a correction. Suggestions are handled on <a href="{{ repo }}/issues">GitHub</a>.</p>
-{% endif %}
+{% include 'about.' ~ lang ~ '.html' %}
 </article>
 {% endblock %}

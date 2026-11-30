@@ -13,11 +13,12 @@ data/
     2026-05-30-finstones_mun.geojson                 map points as placed by the researcher (TM35FIN)
     2026-05-30-map-stones.json                       the same points as the old map's stone list
 tools/
-  clean_sheet.py    original sheet -> cleaned sheet (every fix listed in the code and the changes tab)
-  import_sheet.py   cleaned sheet + 2026-05-30 map points -> data/csv/ (one-off bootstrap)
   build_db.py       data/csv/ -> build/stones.sqlite, and checks every reference
   build_site.py     build_db.py, then build/stones.sqlite -> _site/ (the website, see ../README.md)
   coords.py         TM35FIN <-> WGS84 conversion
+  archive/          the one-off scripts that made the first import (2026-11-27); not for re-running
+    clean_sheet.py    original sheet -> cleaned sheet (every fix listed in the code and the changes tab)
+    import_sheet.py   cleaned sheet + 2026-05-30 map points -> data/csv/
   digi_search.py    search digi.kansalliskirjasto.fi -> build/digi_candidates.csv
   add_digi_candidates.py  reviewed candidates (reviewed = add) -> new source + attestation rows
 ```
@@ -103,8 +104,8 @@ SELECT s.title, m.motif FROM story s JOIN story_motif m USING (story_id);
 ```
 
 From now on the CSVs are the master copy: add and fix data there and run
-`build_db.py` before committing. `import_sheet.py` refuses to overwrite them
-unless given `--force`.
+`build_db.py` before committing. It reports each problem with its file and line.
+`tools/archive/import_sheet.py` would overwrite them and is kept only as a record.
 
 ### Id conventions
 

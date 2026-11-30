@@ -29,11 +29,11 @@
         if (!s.point) return;
         var status = d['status' + s.status.charAt(0).toUpperCase() + s.status.slice(1)] || s.status;
         var place = [s.parish, s.municipality].filter(function (v, i, a) { return v && a.indexOf(v) === i; }).join(', ');
-        var html = '<h3><a href="' + esc(root + s.url[lang]) + '">' + esc(s.name) + '</a></h3>' +
+        var html = '<h3><a href="' + esc(root + s.pages[lang]) + '">' + esc(s.name) + '</a></h3>' +
           '<p>' + esc(place) + ' · ' + esc(s.type) + ' · ' + esc(status) + '</p>' +
           (s.weights.length ? '<p>' + s.weights.map(esc).join('; ') + '</p>' : '') +
           (s.private ? '<p><em>' + esc(d.private) + '</em></p>' : '') +
-          '<p><a href="' + esc(root + s.url[lang]) + '">' + esc(d.open) + ' →</a></p>';
+          '<p><a href="' + esc(root + s.pages[lang]) + '">' + esc(d.open) + ' →</a></p>';
         L.marker([s.point.lat, s.point.lon], { icon: icon(s.private), title: s.name })
           .addTo(map).bindPopup(html, { maxWidth: 300 });
         bounds.push([s.point.lat, s.point.lon]);

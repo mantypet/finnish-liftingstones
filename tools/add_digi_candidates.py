@@ -25,12 +25,13 @@ import sys
 import unicodedata
 from pathlib import Path
 
+from digi_search import KIND  # Digi URL path per material type, shared with the search script
+
 ROOT = Path(__file__).resolve().parent.parent
 CSV_DIR = ROOT / "data" / "csv"
 YES = {"add", "yes", "y", "x"}
 TYPE = {"NEWSPAPER": "newspaper", "JOURNAL": "periodical", "BOOK": "book"}
 LANG = {"fin": "fi", "swe": "sv"}
-KIND = {"NEWSPAPER": "sanomalehti", "JOURNAL": "aikakausi"}
 
 
 def read_rows(path):
