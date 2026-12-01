@@ -30,6 +30,9 @@
 {% endif %}
 </div>
 {% if s.note %}<p class="note"><strong>{{ t('f_note') }}:</strong> {{ s.note }}</p>{% endif %}
+{# A longer text about the stone, if content/<language>/stones/<id>.md exists #}
+{% set body = text('stones/' ~ s.id) %}
+{% if body %}<div class="prose"{% if body.lang != lang %} lang="{{ body.lang }}"{% endif %}>{{ body.html }}</div>{% endif %}
 
 {% if s.claims %}
 <h2>{{ t('h_facts') }}</h2>

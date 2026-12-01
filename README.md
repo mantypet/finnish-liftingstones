@@ -8,6 +8,7 @@ kivennostoperinne**, published at https://mantypet.github.io/finnish-liftingston
 data/      the database: CSV tables, schema and original source files (see data/README.md)
 tools/     Python scripts that check, build and export the database
 site/      website templates, translations (i18n.json), CSS, JavaScript
+content/   the longer texts of the website as Markdown (see content/README.md)
 ```
 
 ## Data
@@ -30,8 +31,10 @@ python tools/build_site.py              # checks the database, then writes _site
 python -m http.server -d _site 3000     # view it at http://localhost:3000/
 ```
 
-Interface words live in `site/i18n.json`, and the text of the about page in
-`site/templates/about.<language>.html`.
+Interface words live in `site/i18n.json`. The longer texts (front page
+opening, about page, and optional texts per stone and person) are Markdown
+files in `content/<language>/`; [content/README.md](content/README.md) explains
+how to write and publish them.
 
 **Private land.** Stones with `access = private` are published only at the
 centre point of their village or parish (`place.centre_easting`/

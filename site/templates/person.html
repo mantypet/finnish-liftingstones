@@ -6,6 +6,9 @@
 <h1>{{ p.name }}</h1>
 {% if p.birth_year or p.death_year %}<p>{{ t('f_years') }}: {{ 'n. ' if p.years_approx and lang == 'fi' else ('c. ' if p.years_approx else '') }}{{ p.birth_year or '' }}–{{ p.death_year or '' }}</p>{% endif %}
 {% if p.note %}<p class="note"><strong>{{ t('f_note') }}:</strong> {{ p.note }}</p>{% endif %}
+{# A longer text about the person, if content/<language>/people/<id>.md exists #}
+{% set body = text('people/' ~ p.id) %}
+{% if body %}<div class="prose"{% if body.lang != lang %} lang="{{ body.lang }}"{% endif %}>{{ body.html }}</div>{% endif %}
 <table class="list">
   <thead><tr><th>{{ t('col_role') }}</th><th></th><th>{{ t('col_statement') }}</th><th>{{ t('col_source') }}</th></tr></thead>
   <tbody>
