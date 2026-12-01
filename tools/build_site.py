@@ -26,6 +26,10 @@ stone is published with its parish and no point. After writing _site/ the build
 searches every published file for the real points and fails if it finds one
 (check_no_private_points).
 
+A stone whose current location has no point at all (the sources name only a
+parish, a village or a farm) is shown at the centre of its village or parish,
+with a marker of its own and the API field location_uncertain = true.
+
 URLs are built from the database ids only, so they stay the same when the site
 moves to its own domain or to a server. Links inside the site are relative. The
 few places that need a full address (canonical links, sitemap, the "site" field
@@ -103,31 +107,32 @@ def private_points(con) -> list[dict]:
     return out
 
 
+def public_place(places: dict, place_id):
+    """(place to show, whether it has a centre point). Never a farm or site."""
+    seen, fallback = set(), None
+    while place_id and place_id not in seen:
+        seen.add(place_id)
+        p = places.get(place_id)
+        if not p:
+            break
+        if p["kind"] in ("village", "parish"):
+            if p["centre_easting"] is not None:
+                return p, True
+            fallback = p  # ends as the topmost village or parish
+        place_id = p["parent_id"]
+    return fallback, False
+
+
 def generalise_private_locations(con) -> None:
     """Replace the points of private stones with their village or parish centre, in place."""
     places = {p["place_id"]: p for p in rows(con, "SELECT * FROM place")}
-
-    def public_place(place_id):
-        """(place to show, whether it has a centre point). Never a farm or site."""
-        seen, fallback = set(), None
-        while place_id and place_id not in seen:
-            seen.add(place_id)
-            p = places.get(place_id)
-            if not p:
-                break
-            if p["kind"] in ("village", "parish"):
-                if p["centre_easting"] is not None:
-                    return p, True
-                fallback = p  # ends as the topmost village or parish
-            place_id = p["parent_id"]
-        return fallback, False
 
     # Rows with a point lose it and their farm or site name; rows that only describe
     # an earlier place (a museum in 1930, say) stay as they are.
     no_centre = set()
     for loc in rows(con, "SELECT l.* FROM location l JOIN stone s USING (stone_id) "
                          "WHERE " + HIDDEN + " AND l.easting IS NOT NULL"):
-        p, has_centre = public_place(loc["place_id"])
+        p, has_centre = public_place(places, loc["place_id"])
         if not has_centre:
             no_centre.add(loc["stone_id"])
         con.execute(
@@ -139,6 +144,32 @@ def generalise_private_locations(con) -> None:
     if no_centre:
         print("note: private or undecided stones published without a point, because no village or parish above them has "
               "centre_easting/centre_northing in place.csv: " + ", ".join(sorted(no_centre)))
+
+
+def place_uncertain_locations(con) -> dict[str, str]:
+    """Stones whose current location has no point of its own get the centre of their village or
+    parish, so that they are on the map with a marker of their own. Returns {stone_id: place_id of
+    that centre}. The location's own place (a farm or a site) is kept, except for stones whose
+    point is hidden, which never show more than a village or parish."""
+    places = {p["place_id"]: p for p in rows(con, "SELECT * FROM place")}
+    hidden = {r["stone_id"] for r in rows(con, "SELECT stone_id FROM stone s WHERE " + HIDDEN)}
+    out, no_centre = {}, set()
+    for loc in rows(con, "SELECT * FROM location WHERE is_current = 1 AND easting IS NULL"):
+        p, has_centre = public_place(places, loc["place_id"])
+        if not has_centre:
+            no_centre.add(loc["stone_id"])
+            continue
+        out[loc["stone_id"]] = p["place_id"]
+        con.execute("UPDATE location SET easting = ?, northing = ?, point_marks = 'place_centre', precision_m = NULL"
+                    + (", place_id = ?, description = NULL" if loc["stone_id"] in hidden else "")
+                    + " WHERE location_id = ?",
+                    (p["centre_easting"], p["centre_northing"])
+                    + ((p["place_id"],) if loc["stone_id"] in hidden else ()) + (loc["location_id"],))
+    con.commit()
+    if no_centre:
+        print("note: stones with no point and no village or parish centre above them, left off the map: "
+              + ", ".join(sorted(no_centre)))
+    return out
 
 
 def check_no_private_points(points: list[dict]) -> list[str]:
@@ -214,8 +245,9 @@ def excerpt(a: dict) -> dict:
     return {"original": orig, "original_language": lang, "en": a["excerpt_en"]}
 
 
-def load(con, had_point: set[str]) -> dict:
-    """had_point: ids of the private or undecided stones that have a real point."""
+def load(con, had_point: set[str], uncertain: dict[str, str]) -> dict:
+    """had_point: ids of the private or undecided stones that have a real point.
+    uncertain: stones with no point of their own, shown at a place centre {stone_id: place_id}."""
     sources = {s["source_id"]: s for s in rows(con, "SELECT * FROM source")}
     places = {p["place_id"]: p for p in rows(con, "SELECT * FROM place")}
     people = {p["person_id"]: p for p in rows(con, "SELECT * FROM person")}
@@ -266,13 +298,19 @@ def load(con, had_point: set[str]) -> dict:
         private = s["access"] == "private"
         # hidden: there is a real point that is not published; a place centre is shown instead
         hidden = private or (s["access"] is None and sid in had_point)
+        # location_uncertain: no point of its own is known; the map shows its village or parish centre
+        location_uncertain = sid in uncertain
         loc = con.execute("SELECT * FROM location WHERE stone_id = ? AND is_current = 1", (sid,)).fetchone()
         point = None
         if loc and loc["easting"] is not None:
             lat, lon = tm35fin_to_wgs84(loc["easting"], loc["northing"])
             point = {"lat": lat, "lon": lon, "easting": int(loc["easting"]), "northing": int(loc["northing"]),
-                     "marks": loc["point_marks"], "precision": "place_centre" if hidden else "point"}
-        centre_place = place_name(loc["place_id"]) if hidden and loc else None
+                     "marks": loc["point_marks"],
+                     "precision": "place_centre" if hidden or location_uncertain else "point"}
+        if location_uncertain:
+            centre_place = place_name(uncertain[sid])
+        else:
+            centre_place = place_name(loc["place_id"]) if hidden and loc else None
 
         history = []
         for h in rows(con, "SELECT * FROM location WHERE stone_id = ? AND is_current = 0 "
@@ -331,7 +369,8 @@ def load(con, had_point: set[str]) -> dict:
             "record_confidence": s["record_confidence"], "note": s["note"],
             "parish": v["parish"], "municipality": v["municipality"],
             "place": place_name(loc["place_id"]) if loc else None,
-            "point": point, "private": private, "point_hidden": hidden, "centre_place": centre_place,
+            "point": point, "private": private, "point_hidden": hidden and not location_uncertain,
+            "location_uncertain": location_uncertain, "centre_place": centre_place,
             "history": history, "claims": claims, "people": persons, "stories": stone_stories,
             "customs": stone_customs, "media": media, "attestations": stone_atts,
             "n_sources": len({a["source"]["id"] for a in stone_atts}),
@@ -612,6 +651,7 @@ def build_api(data: dict, generated: str) -> None:
     summary = [{"id": s["id"], "name": s["name"], "type": s["type"], "status": s["status"],
                 "parish": s["parish"], "municipality": s["municipality"], "place": s["place"],
                 "point": s["point"], "private": s["private"], "point_hidden": s["point_hidden"],
+                "location_uncertain": s["location_uncertain"], "centre_place": s["centre_place"],
                 "n_sources": s["n_sources"],
                 "weights": [c["value"] for c in s["claims"] if c["field"] == "weight"],
                 "pages": pages("stone", s["id"])} for s in data["stones"]]
@@ -631,7 +671,8 @@ def build_downloads(con) -> None:
     readme = ("Väkikivien juurilla - Suomen väkikivet ja kivennostoperinne\n"
               f"Source: {REPO}\nLicence: CC BY 4.0, {LICENCE['url']}\n"
               "Locations of stones on private land, and of stones whose access is not yet known, are replaced\n"
-              "by the centre of their village or parish.\n")
+              "by the centre of their village or parish. So are the locations of stones whose exact place is\n"
+              "not known (location.point_marks = 'place_centre').\n")
     with zipfile.ZipFile(out / "csv.zip", "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("README.txt", readme)
         for table in build_db.TABLES:
@@ -660,9 +701,10 @@ def main() -> int:
     con.row_factory = sqlite3.Row
     real_points = private_points(con)
     generalise_private_locations(con)
+    uncertain = place_uncertain_locations(con)
 
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    data = load(con, {p["stone_id"] for p in real_points})
+    data = load(con, {p["stone_id"] for p in real_points}, uncertain)
     content = load_content(data)
     pages, site_links = build_pages(data, i18n, content, generated)
     build_sitemap(pages, generated)

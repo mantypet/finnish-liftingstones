@@ -19,6 +19,8 @@ Kiven **tila** kertoo, onko kiven olemassaolo tarkistettu paikan päällä.
 
 Jos kivi on yksityismaalla, sen tarkkaa sijaintia ei julkaista. Kartalla, rajapinnassa ja ladattavissa aineistoissa kivi näkyy kunnan tai kylän keskipisteessä. Samoin näytetään kivet, joista ei vielä tiedetä, ovatko ne yksityismaalla. Kunnioitathan maanomistajia.
 
+Osasta kivistä lähteet kertovat vain pitäjän, kylän tai talon. Nekin näytetään kartalla kylän tai pitäjän keskipisteessä, mutta omalla merkillään (vaalea yhtenäinen rengas), jotta ne erottuvat kivistä, joiden tarkka paikka tiedetään mutta jätetään julkaisematta (katkoviivarengas).
+
 ## Käyttö ja lainaaminen
 
 Aineisto on vapaasti käytettävissä [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fi) -lisenssillä. Mainitse lähteenä ”Väkikivien juurilla” ja sivun osoite. Koko aineiston voi ladata [SQLite-tietokantana](/download/stones.sqlite) tai [CSV-taulukoina](/download/csv.zip), ja tiedot ovat saatavilla myös [JSON-muodossa](/api/v1/stones.json). Valokuvien omat lisenssit ovat niiden arkistoissa.

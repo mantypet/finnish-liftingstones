@@ -11,10 +11,15 @@
 </section>
 <div id="map" class="map-large"
      data-api="{{ root }}api/v1/stones.json" data-root="{{ root }}" data-lang="{{ lang }}"
-     data-private="{{ t('map_private') }}" data-undecided="{{ t('map_undecided') }}" data-open="{{ t('map_open_stone') }}"
+     data-private="{{ t('map_private') }}" data-undecided="{{ t('map_undecided') }}" data-uncertain="{{ t('map_uncertain', parish='{parish}') }}" data-open="{{ t('map_open_stone') }}"
      data-status-confirmed="{{ tv('stone_status', 'confirmed') }}" data-status-unconfirmed="{{ tv('stone_status', 'unconfirmed') }}"
      data-status-unknown="{{ tv('stone_status', 'unknown') }}" data-status-lost="{{ tv('stone_status', 'lost') }}"></div>
-<p class="muted">{{ t('home_no_point', n=n_no_point) }} <a href="{{ u('stones') }}">{{ t('nav_stones') }} →</a></p>
+<ul class="map-legend">
+  <li><span class="stone-dot"></span>{{ t('legend_point') }}</li>
+  <li><span class="stone-dot private"></span>{{ t('legend_hidden') }}</li>
+  <li><span class="stone-dot uncertain"></span>{{ t('legend_uncertain') }}</li>
+</ul>
+{% if n_no_point %}<p class="muted">{{ t('home_no_point', n=n_no_point) }} <a href="{{ u('stones') }}">{{ t('nav_stones') }} →</a></p>{% endif %}
 {% endblock %}
 {% block scripts %}
 <script src="{{ asset('leaflet/leaflet.js') }}"></script>

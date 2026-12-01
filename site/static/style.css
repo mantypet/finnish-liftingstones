@@ -98,6 +98,11 @@ table { border-collapse: collapse; width: 100%; }
 /* map markers and popups */
 .stone-dot { width: 16px; height: 16px; border-radius: 50%; background: #a3411f; border: 2.5px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.5); }
 .stone-dot.private { background: rgba(255,255,255,.35); border: 2px dashed #a3411f; width: 24px; height: 24px; box-shadow: none; }
+.stone-dot.uncertain { background: rgba(255,255,255,.35); border: 2px solid rgba(163,65,31,.45); width: 24px; height: 24px; box-shadow: none; }
+.map-legend { list-style: none; margin: 0.6rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-size: 0.9rem; }
+.map-legend li { display: flex; align-items: center; gap: 0.5rem; }
+.map-legend .stone-dot { flex: none; }
+.map-legend .stone-dot:not(.private):not(.uncertain) { margin: 0 4px; }
 /* Tone the background map down a little so the ochre markers stand out. */
 .leaflet-tile-pane { filter: grayscale(0.55); }
 .leaflet-popup-content { font: 14px/1.4 system-ui, sans-serif; }

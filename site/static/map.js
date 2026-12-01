@@ -7,9 +7,11 @@
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(map);
   }
-  function icon(isPrivate) {
-    var size = isPrivate ? 24 : 16;
-    return L.divIcon({ className: '', html: '<div class="stone-dot' + (isPrivate ? ' private' : '') + '"></div>',
+  // kind: 'point' (own point), 'private' (hidden point, place centre shown) or 'uncertain'
+  // (no point of its own is known, place centre shown)
+  function icon(kind) {
+    var size = kind === 'point' ? 16 : 24;
+    return L.divIcon({ className: '', html: '<div class="stone-dot' + (kind === 'point' ? '' : ' ' + kind) + '"></div>',
       iconSize: [size, size], iconAnchor: [size / 2, size / 2], popupAnchor: [0, -size / 2] });
   }
   function esc(v) {
@@ -27,7 +29,7 @@
       var bounds = [], shared = {}, placed = {};
       // Several stones can share one place centre: spread them in a small ring so each can be opened.
       data.stones.forEach(function (s) {
-        if (s.point && s.point_hidden) shared[s.point.lat + ',' + s.point.lon] = (shared[s.point.lat + ',' + s.point.lon] || 0) + 1;
+        if (s.point && s.point.precision === 'place_centre') shared[s.point.lat + ',' + s.point.lon] = (shared[s.point.lat + ',' + s.point.lon] || 0) + 1;
       });
       data.stones.forEach(function (s) {
         if (!s.point) return;
@@ -41,9 +43,11 @@
         var html = '<h3><a href="' + esc(root + s.pages[lang]) + '">' + esc(s.name) + '</a></h3>' +
           '<p>' + esc(place) + ' · ' + esc(s.type) + ' · ' + esc(status) + '</p>' +
           (s.weights.length ? '<p>' + s.weights.map(esc).join('; ') + '</p>' : '') +
-          (s.point_hidden ? '<p><em>' + esc(s.private ? d.private : d.undecided) + '</em></p>' : '') +
+          (s.location_uncertain ? '<p><em>' + esc(d.uncertain.replace('{parish}', s.parish || s.centre_place || '')) + '</em></p>' :
+           s.point_hidden ? '<p><em>' + esc(s.private ? d.private : d.undecided) + '</em></p>' : '') +
           '<p><a href="' + esc(root + s.pages[lang]) + '">' + esc(d.open) + ' →</a></p>';
-        L.marker([lat, lon], { icon: icon(s.point_hidden), title: s.name })
+        var kind = s.location_uncertain ? 'uncertain' : s.point_hidden ? 'private' : 'point';
+        L.marker([lat, lon], { icon: icon(kind), title: s.name })
           .addTo(map).bindPopup(html, { maxWidth: 300 });
         bounds.push([lat, lon]);
       });
@@ -54,9 +58,9 @@
   var small = document.getElementById('stone-map');
   if (small) {
     var lat = parseFloat(small.dataset.lat), lon = parseFloat(small.dataset.lon);
-    var isPrivate = small.dataset.private === '1';
-    var m = L.map(small, { scrollWheelZoom: false }).setView([lat, lon], isPrivate ? 9 : 12);
+    var kind = small.dataset.kind || 'point';
+    var m = L.map(small, { scrollWheelZoom: false }).setView([lat, lon], kind === 'point' ? 12 : 9);
     tiles(m);
-    L.marker([lat, lon], { icon: icon(isPrivate) }).addTo(m);
+    L.marker([lat, lon], { icon: icon(kind) }).addTo(m);
   }
 })();
