@@ -1,7 +1,7 @@
 stone_id,preferred_name,stone_type,status,condition,access,sheet_context,record_confidence,source_id,note
 ahtari1,Siltalan Kustavin väkikivi,väkikivi,unknown,,museum,,certain,sheet20260109,
 alaveteli1,Tomasasstäinä,skriftskolsten,unknown,,museum,skriftskolsten,certain,sheet20260109,"Preferred name as printed in Budkavlen 1929; the sheet spelled it 'Tomasassstäina'. Presumed to be kept at the Alaveteli local heritage house and museum (Alaveteli kotiseututalo ja museo), which is open to the public; not yet confirmed on site (researcher, 2026-12-01; source kronoby_museot)."
-alavus1,Tohnisen äijän kivi,väkikivi,unknown,,,,certain,map20260530,On the map but not yet in the sources sheet. Suomen Urheilulehti 1914 says Tohni rolled a stone onto the wall of Kyrö church; the map places the stone in Alavus. Check which.
+alavus1,Tohnisen äijän kivi,väkikivi,confirmed,,public,,certain,map20260530,"On the map but not yet in the sources sheet. Suomen Urheilulehti 1914 says Tohni rolled a stone onto the wall of Kyrö church; Vaasa 1913 puts this stone at Tohninmäki, Töysä. Confirmed 2026-12-01: the stone is a public sight on the slope of Tohninmäki in Tohni village, with information boards (researcher; source loytoretket05032015). Point from OpenStreetMap."
 haapavesi1,Ukko Ritolan väkikivi,väkikivi,unknown,,private,,certain,sheet20260109,
 haapavesi2,Väliahon Heikin väkikivi (porrasoja),väkikivi,unconfirmed,,,local,certain,sheet20260109,
 haapavesi3,Mieluskylän seurantalon väkikivi,väkikivi,unconfirmed,,public,local,certain,sheet20260109,
@@ -12,7 +12,7 @@ kangasniemi2,Otto Aatunpojan väkikivi,väkikivi,unconfirmed,,private,,certain,s
 kangasniemi3,Antti Nousiaisen väkikivi,väkikivi,unknown,,,,certain,sheet20260109,
 korsnas1,Södra Björköstenet,lyftsten,unknown,,,,certain,map20260530,On the map but not yet in the sources sheet.
 munsala1,Ungkarlstenen,skriftskolsten,unknown,,public,skriftskolsten,certain,sheet20260109,
-munsala2,Stubbåkers grisen,lyftsten,confirmed,,,karlaprov?,certain,sheet20260109,Sheet context 'karlaprov?' was uncertain; type set to what the sources call it.
+munsala2,Stubbåkers grisen,lyftsten,confirmed,,public,karlaprov?,certain,sheet20260109,"Sheet context 'karlaprov?' was uncertain; type set to what the sources call it. Location known and public (researcher, 2026-12-01): at Kantlax byagård, the old village school by the water, which has a small fishing museum. The village-hall page does not itself mention the stone."
 mustasaari1,Karperö lyftsten,lyftsten,unconfirmed,,public,,certain,map20260530,"On the map but not in the sources sheet. Sources added from issue #9 (2026-11-30): Fransholm 1986 via liftingstones.org, and Swedish Wikipedia."
 oravainen1,Skriftskolsten 1 (name?),skriftskolsten,unknown,,public,skriftskolsten,certain,sheet20260109,
 perho1,Porasen tuvan väkikivi,väkikivi,confirmed,damaged,private,local,certain,sheet20260109,"Perho likely has two stones: this one (Poranen) and Jylhän naisten väkikivi, now perho2."
