@@ -1,25 +1,25 @@
 place_id,name,name_alt,kind,parent_id,municipality_fi,municipality_sv,municipality_code,centre_easting,centre_northing,note
 ahtari,Ähtäri,Etseri,parish,,Ähtäri,Etseri,989,,,
-haapavesi,Haapavesi,,parish,,Haapavesi,Haapavesi,071,420477,7113357,"Centre point = church village, approximate (entered 2026-11-30, check on a map)."
+haapavesi,Haapavesi,,parish,,Haapavesi,Haapavesi,071,420635,7113161,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
 haapajarvi,Haapajärvi,,parish,,Haapajärvi,Haapajärvi,069,,,
-kangasniemi,Kangasniemi,,parish,,Kangasniemi,Kangasniemi,213,481295,6873118,"Centre point = church village, approximate (entered 2026-11-30, check on a map)."
-perho,Perho,,parish,,Perho,Perho,584,370146,7012348,"Centre point = church village, approximate (entered 2026-11-30, check on a map)."
+kangasniemi,Kangasniemi,,parish,,Kangasniemi,Kangasniemi,213,481391,6873227,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
+perho,Perho,,parish,,Perho,Perho,584,369966,7012159,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
 kyyjarvi,Kyyjärvi,,parish,,Kyyjärvi,Kyyjärvi,256,,,
 sonkajarvi,Sonkajärvi,,parish,,Sonkajärvi,Sonkajärvi,762,,,
-sysma,Sysmä,,parish,,Sysmä,Sysmä,781,429911,6819189,"Centre point = church village, approximate (entered 2026-11-30, check on a map)."
+sysma,Sysmä,,parish,,Sysmä,Sysmä,781,429208,6818824,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
 hartola,Hartola,Gustav Adolfs,parish,,Hartola,Gustav Adolfs,081,,,
-nedervetil,Nedervetil,Alaveteli,parish,,Kruunupyy,Kronoby,288,316355,7071998,"Centre point = church village, approximate (entered 2026-11-30, check on a map)."
-terjarv,Terjärv,Teerijärvi,parish,,Kruunupyy,Kronoby,288,325958,7051302,"Centre point = church village, approximate (entered 2026-11-30, check on a map)."
-munsala,Munsala,,parish,,Uusikaarlepyy,Nykarleby,893,272415,7044294,"Centre point = church village, approximate (entered 2026-11-30, check on a map)."
+nedervetil,Nedervetil,Alaveteli,parish,,Kruunupyy,Kronoby,288,318721,7069347,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
+terjarv,Terjärv,Teerijärvi,parish,,Kruunupyy,Kronoby,288,326366,7051255,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
+munsala,Munsala,,parish,,Uusikaarlepyy,Nykarleby,893,272473,7044336,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
 oravais,Oravais,Oravainen,parish,,Vöyri,Vörå,946,,,
 pedersore,Pedersöre,Pedersören,parish,,Pietarsaari,Jakobstad,598,,,
-nykarleby,Nykarleby,Uusikaarlepyy,parish,,Uusikaarlepyy,Nykarleby,893,,,
-jomala,Jomala,,parish,,Jomala,Jomala,170,108974,6689362,"Centre point = church village, approximate (entered 2026-11-30, check on a map)."
-sibbo,Sibbo,Sipoo,parish,,Sipoo,Sibbo,753,404502,6694653,"Centre point = church village, approximate (entered 2026-11-30, check on a map)."
+nykarleby,Nykarleby,Uusikaarlepyy,parish,,Uusikaarlepyy,Nykarleby,893,277601,7051599,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
+jomala,Jomala,,parish,,Jomala,Jomala,170,109021,6689585,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
+sibbo,Sibbo,Sipoo,parish,,Sipoo,Sibbo,753,403709,6693742,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
 hyrynsalmi,Hyrynsalmi,,parish,,Hyrynsalmi,Hyrynsalmi,105,,,
 korsholm,Korsholm,Mustasaari,parish,,Mustasaari,Korsholm,499,,,
-korsnas,Korsnäs,,parish,,Korsnäs,Korsnäs,280,203588,6975028,"Centre point = church village, approximate (entered 2026-11-30, check on a map)."
-alavus,Alavus,Alavo,parish,,Alavus,Alavo,010,326278,6944019,"Centre point = church village, approximate (entered 2026-11-30, check on a map)."
+korsnas,Korsnäs,,parish,,Korsnäs,Korsnäs,280,203550,6975188,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
+alavus,Alavus,Alavo,parish,,Alavus,Alavo,010,326475,6944298,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
 isokyro,Kyrö (Isokyrö),Storkyro,parish,,Isokyrö,Storkyro,152,,,
 klockarbacken,Klockarbacken,,village,nedervetil,,,,,,
 masabacka,Måsabacka,,farm,nedervetil,,,,,,
@@ -44,18 +44,18 @@ nostokiven_kallio,"Nostokiven kallio, Kaijanmäki",,site,sonkajarvi,,,,,,Named a
 istula,Istula,,farm,haapajarvi,,,,,,
 itahamen_museo,Itä-Hämeen museo,,museum,hartola,,,,,,
 kyro_church,Kyrö church,,church,isokyro,,,,,,
-kumlinge,Kumlinge,,parish,,Kumlinge,Kumlinge,295,,,
-enklinge,Enklinge,,village,kumlinge,,,,,,
-saarijarvi,Saarijärvi,,parish,,Saarijärvi,Saarijärvi,729,,,
+kumlinge,Kumlinge,,parish,,Kumlinge,Kumlinge,295,155894,6697499,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
+enklinge,Enklinge,,village,kumlinge,,,,156226,6705998,"Centre point = the village, from OpenStreetMap (checked 2026-12-01)."
+saarijarvi,Saarijärvi,,parish,,Saarijärvi,Saarijärvi,729,411262,6953915,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
 toysa,Töysä,,parish,alavus,Alavus,Alavo,,,,Chapel of Alavus until 1865; municipality 1865-2013.
 tohninmaki,Tohninmäki,,village,toysa,Alavus,Alavo,,,,
-kittila,Kittilä,,parish,,Kittilä,Kittilä,,,,
+kittila,Kittilä,,parish,,Kittilä,Kittilä,,410450,7507197,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
 tuimalankentta,"Tuimalankenttä, Pirttilahti, Molkojärvi",,site,kittila,Kittilä,,,,,South-west shore of Molkojärvi.
 jutas,Jutas,,village,nykarleby,Uusikaarlepyy,Nykarleby,,,,
-impilahti,Impilahti,Impilaks,parish,,,,,,,Ceded to the Soviet Union in 1944; now in Russia (Karelia).
+impilahti,Impilahti,Impilaks,parish,,,,,719883,6844597,"Ceded to the Soviet Union in 1944; now in Russia (Karelia). Centre point = Impilahti village, from OpenStreetMap (checked 2026-12-01)."
 huunukka,Huunukka,,village,impilahti,,,,,,
-hietama,Hietama,,village,saarijarvi,,,,,,Belonged to Saarijärvi until about 1909 (Sisä-Suomi 1938); present municipality not checked.
-nurmes,Nurmes,,parish,,Nurmes,Nurmes,,,,
+hietama,Hietama,,village,saarijarvi,,,,427453,6941517,"Belonged to Saarijärvi until about 1909 (Sisä-Suomi 1938); OpenStreetMap places it in Äänekoski today. Centre point = the village, from OpenStreetMap (checked 2026-12-01)."
+nurmes,Nurmes,,parish,,Nurmes,Nurmes,,606148,7048129,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
 tyrvanto,Tyrväntö,,parish,,Hattula,Hattula,,,,Merged into Hattula in 1971.
 piippola,Piippola,,parish,,Siikalatva,Siikalatva,,,,
 leskela,Leskelä,,village,piippola,Siikalatva,,,,,
