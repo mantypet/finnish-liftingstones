@@ -1,10 +1,10 @@
 # Tietoa
 
-**Väkikivien juurilla** kokoaa yhteen suomalaiset väkikivet ja kivennostoperinteen. Väkikivi on raskas kivi, jonka nostamalla on koeteltu voimaa: rippikoulupoikien aikuisuutta, sulhasen kelpoisuutta tai pyhäpäivän kilpailuissa kylän vahvinta.
+**Väkikivien juurilla** kokoaa yhteen suomalaisia väkikiviä ja kivennostoperinnettä. Väkikiven nosto on kansanomainen urheiluleikki ja keskeinen osa suomalaisessa kansankulttuurissa esiintyviä voima- ja nostokokeita. Voimien mittaamiseen on käytetty kiviä luultavasti jo esihistoriallisista ajoista, mutta Suomen verrattain nuoren kirjoitetun historian vuoksi vanhimmat viitteet löytyvät 1700-luvulta. Suomalainen väkikiviperinne on rikasta ja paikallisesti vaihtelevaa. Väkikiviä nostamalla on koeteltu mm. rippikoulupoikien aikuisuutta, sulhasen kelpoisuutta tai työn ohessa kuin pyhäpäivän kilpailuissakin kylän vahvinta.
 
 ## Mistä tiedot ovat
 
-Tiedot on koottu käsin lähteistä: sanomalehdistä ja aikakauslehdistä (enimmäkseen Kansalliskirjaston [Digi-palvelusta](https://digi.kansalliskirjasto.fi/)), kirjoista, arkistojen valokuvista ([Finna](https://www.finna.fi/)) ja tutkijan omista käynneistä. Jokainen tieto viittaa lähteeseensä ja siihen kohtaan, jossa se mainitaan. Alkuperäiset otteet ovat suomeksi tai ruotsiksi, ja niihin on liitetty englanninkielinen käännös.
+Tietoja kootaan käsin lähteistä: sanomalehdistä ja aikakauslehdistä (enimmäkseen Kansalliskirjaston [Digi-palvelusta](https://digi.kansalliskirjasto.fi/)), kirjoista, arkistojen valokuvista ([Finna](https://www.finna.fi/)) ja tutkijan omista käynneistä. Jokainen tieto viittaa lähteeseensä ja siihen kohtaan, jossa se mainitaan. Alkuperäiset otteet ovat suomeksi tai ruotsiksi, ja niihin on liitetty englanninkielinen käännös.
 
 ## Miten tietoja luetaan
 
