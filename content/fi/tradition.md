@@ -54,8 +54,6 @@ Samassa yhteydessä Stejskal luettelee painin, sormikoukun vedon, kärrynpyörä
 
 Paulaharju kirjoittaa Perhosta, että ”monesti vielä naisetkin olivat kiven nostossa miesten kanssa kilpasilla”, ja nimeää Jylhän naiset ja Rotmon tyttäret. [Marjaana Jylhä](henkilo:marjaana_jylha) muistetaan nimeltä väkikiven nostajana ([Jylhän naisten väkikivi](kivi:perho2)). Rannikolta naisista on aineistossa vain Sulvan kellon maininta.
 
-Lähteet eivät riitä väittämään, että kivennosto olisi ollut poikkeuksellisen tasa-arvoista. Ne riittävät sanomaan, että naisia oli mukana enemmän kuin historiankirjoitus on antanut ymmärtää.
-
 ## Miten kiveä nostettiin
 
 - **Irti maasta** kahdella kädellä on tavallisin koe. Vaativampia ovat nosto polvien korkeudelle, syliin, rinnalle tai olkapäälle, kiven nostaminen pystyyn ja sen kantaminen: Munsalassa [Stubbåkers grisen](kivi:munsala2) piti kantaa peltosaran poikki.
