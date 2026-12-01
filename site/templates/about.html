@@ -1,8 +1,9 @@
 {% extends "base.html" %}
 {% block title %}{{ t('about_title') }} · {{ t('site_title') }}{% endblock %}
 {% block content %}
-{# The text of this page is one file per language: about.<lang>.html #}
-<article class="prose">
-{% include 'about.' ~ lang ~ '.html' %}
+{# The text of this page is content/<language>/about.md #}
+{% set body = text('about') %}
+<article class="prose"{% if body.lang != lang %} lang="{{ body.lang }}"{% endif %}>
+{{ body.html }}
 </article>
 {% endblock %}

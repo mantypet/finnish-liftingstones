@@ -11,6 +11,7 @@ GitHub Pages (.github/workflows/pages.yml). Nothing in _site/ is committed.
 What it writes:
 
     fi/..., en/...          one page per stone, source and person, in Finnish and English
+                            (the longer texts on them are the Markdown files in content/)
     api/v1/*.json           the same data as JSON: stones.json, sources.json, people.json and one
                             file per record (stones/<id>.json, sources/<id>.json, people/<id>.json)
     download/               stones.sqlite and csv.zip, with private locations generalised
@@ -51,12 +52,14 @@ from coords import tm35fin_to_wgs84
 
 try:
     import jinja2
+    import markdown
     import markupsafe
 except ImportError:
-    sys.exit("build_site.py needs Jinja2: pip install -r tools/requirements-site.txt")
+    sys.exit("build_site.py needs Jinja2 and Markdown: pip install -r tools/requirements-site.txt")
 
 ROOT = build_db.ROOT
 SITE_SRC = ROOT / "site"
+CONTENT = ROOT / "content"
 OUT = ROOT / "_site"
 LANGS = ("fi", "en")
 REPO = "https://github.com/mantypet/finnish-liftingstones"
@@ -368,6 +371,60 @@ def load(con, had_point: set[str]) -> dict:
     return {"stones": stones, "people": persons_out, "sources": sources_out, "stone_names": stone_names}
 
 
+# --- written content ----------------------------------------------------------
+#
+# content/<language>/home.md, about.md         text of the front page and the about page
+# content/<language>/stones/<stone_id>.md      a longer text shown on that stone's page (optional)
+# content/<language>/people/<person_id>.md     the same for a person (optional)
+#
+# Finnish is the first language: a text that has no file in another language is shown there
+# in Finnish. content/README.md explains the writing side.
+
+CONTENT_PAGES = ("home", "about")
+CONTENT_RECORDS = {"stones": "stone", "people": "person"}  # folder -> kind of page
+# Words that start a link to a record, in any language: [Tomas](henkilo:tomas_masabacka)
+LINK_WORDS = {words[kind]: kind for words in PATHS.values() for kind in ("stone", "source", "person")}
+LINK_RE = re.compile(r'\b(href|src)="([^"]*)"')
+
+
+def load_content(data: dict) -> dict:
+    """Read content/ into {language: {"home": html, "stones/<id>": html, ...}} and check it.
+
+    Stops the build on a file that would never be shown (a misspelt name or id, a missing
+    Finnish page) and on a link to a record that does not exist.
+    """
+    ids = {"stones": {s["id"] for s in data["stones"]}, "people": {p["id"] for p in data["people"]},
+           "sources": {s["id"] for s in data["sources"]}}
+    id_sets = {"stone": ids["stones"], "person": ids["people"], "source": ids["sources"]}
+    out: dict[str, dict[str, str]] = {}
+    errors = []
+    for path in sorted(CONTENT.glob("*/**/*.md")):
+        rel = path.relative_to(CONTENT)
+        lang, key = rel.parts[0], "/".join(rel.parts[1:])[:-3]
+        folder, _, ident = key.rpartition("/")
+        where = f"content/{rel.as_posix()}"
+        if not re.fullmatch(r"[a-z]{2}", lang):
+            errors.append(f"{where}: the first folder must be a language such as fi, en or sv")
+        elif not folder and key not in CONTENT_PAGES:
+            errors.append(f"{where}: no page uses this file; the pages are " + ", ".join(CONTENT_PAGES))
+        elif folder and folder not in CONTENT_RECORDS:
+            errors.append(f"{where}: unknown folder; the folders are " + ", ".join(CONTENT_RECORDS))
+        elif folder and ident not in ids[folder]:
+            errors.append(f"{where}: no record with the id '{ident}' in data/csv")
+        else:
+            html = markdown.markdown(path.read_text(encoding="utf-8-sig"), extensions=["extra", "sane_lists"],
+                                     output_format="html")
+            for _, target in LINK_RE.findall(html):
+                word, _, ident = target.partition(":")
+                if word in LINK_WORDS and ident not in id_sets[LINK_WORDS[word]]:
+                    errors.append(f"{where}: the link {target} points to an id that is not in data/csv")
+            out.setdefault(lang, {})[key] = html
+    errors += [f"content/fi/{page}.md is missing" for page in CONTENT_PAGES if page not in out.get("fi", {})]
+    if errors:
+        sys.exit("content/ has errors:\n  " + "\n  ".join(errors))
+    return out
+
+
 # --- output -----------------------------------------------------------------
 
 def load_i18n() -> dict:
@@ -404,12 +461,14 @@ def write_json(rel: str, obj, generated: str) -> None:
     write(OUT / rel, json.dumps(body, ensure_ascii=False, indent=1) + "\n")
 
 
-def build_pages(data: dict, i18n: dict, generated: str) -> list[str]:
-    """Write every page. Returns their site-relative paths."""
+def build_pages(data: dict, i18n: dict, content: dict, generated: str) -> tuple[list[str], list[tuple[str, str]]]:
+    """Write every page. Returns their site-relative paths, and the links from written
+    content into the site as (page, target) for check_content_links."""
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(SITE_SRC / "templates"),
                              autoescape=True, trim_blocks=True, lstrip_blocks=True,
                              undefined=jinja2.StrictUndefined)
     written = []
+    site_links = []
     digest = hashlib.sha256()
     for f in sorted((SITE_SRC / "static").rglob("*")):
         if f.is_file():
@@ -452,8 +511,30 @@ def build_pages(data: dict, i18n: dict, generated: str) -> list[str]:
                     f'<svg class="ico" width="18" height="18" aria-hidden="true" focusable="false">'
                     f'<use href="{asset("icons.svg")}#{name}"/></svg>')
 
+            def text(key):
+                """The written text for this page from content/, or None: {"html", "lang"}.
+                Falls back to Finnish. Links are made to work from this page: '/x' is the
+                site's own file x, 'kivi:perho1' the page of that stone in this language."""
+                src_lang = lang if key in content.get(lang, {}) else "fi"
+                html = content.get(src_lang, {}).get(key)
+                if html is None:
+                    return None
+
+                def fix(m):
+                    target = m.group(2)
+                    word, _, record = target.partition(":")
+                    if word in LINK_WORDS:
+                        target = u(LINK_WORDS[word], record)
+                    elif target.startswith("/") and not target.startswith("//"):
+                        site_links.append((rel, target))
+                        target = root + target[1:]
+                    return f'{m.group(1)}="{target}"'
+
+                return {"html": markupsafe.Markup(LINK_RE.sub(fix, html)), "lang": src_lang}
+
             html = env.get_template(template).render(
                 lang=lang, root=root, t=t, tv=tv, u=u, d=d, icon=icon, asset=asset, kind=kind, repo=REPO, generated=generated,
+                text=text,
                 twins=[(l, i18n["lang_name"][l], root + page_path(l, kind, ident)) for l in other],
                 canonical=SITE_URL + rel,
                 alternates=[(l, SITE_URL + page_path(l, kind, ident)) for l in LANGS],
@@ -477,7 +558,17 @@ def build_pages(data: dict, i18n: dict, generated: str) -> list[str]:
     # The root sends visitors to the Finnish site first.
     write(OUT / "index.html", env.get_template("root.html").render(target="fi/", canonical=SITE_URL + "fi/"))
     write(OUT / "404.html", env.get_template("404.html").render(t_fi=i18n, generated=generated))
-    return written
+    return written, site_links
+
+
+def check_content_links(site_links: list[tuple[str, str]]) -> list[str]:
+    """Links like [x](/download/csv.zip) in content/ must point at something the build wrote."""
+    bad = set()
+    for page, target in site_links:
+        path = OUT / re.split(r"[?#]", target[1:])[0]
+        if not (path.is_file() or (path / "index.html").is_file()):
+            bad.add(f"{target} (on {page})")
+    return sorted(bad)
 
 
 def build_sitemap(pages: list[str], generated: str) -> None:
@@ -550,7 +641,8 @@ def main() -> int:
 
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     data = load(con, {p["stone_id"] for p in real_points})
-    pages = build_pages(data, i18n, generated)
+    content = load_content(data)
+    pages, site_links = build_pages(data, i18n, content, generated)
     build_sitemap(pages, generated)
     build_api(data, generated)
     con.row_factory = None
@@ -558,6 +650,14 @@ def main() -> int:
     con.close()
     shutil.copytree(SITE_SRC / "static", OUT / "static")
     write(OUT / ".nojekyll", "")
+
+    broken = check_content_links(site_links)
+    if broken:
+        shutil.rmtree(OUT)
+        print("\ncontent/ links to pages or files that are not on the site:", file=sys.stderr)
+        for b in broken:
+            print("  " + b, file=sys.stderr)
+        return 1
 
     leaks = check_no_private_points(real_points)
     if leaks:

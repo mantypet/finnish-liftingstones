@@ -4,7 +4,9 @@
 {% endblock %}
 {% block content %}
 <section class="intro">
-  <p class="lead">{{ t('home_lead') }}</p>
+  {# The opening text is content/<language>/home.md #}
+  {% set body = text('home') %}
+  <div class="lead"{% if body.lang != lang %} lang="{{ body.lang }}"{% endif %}>{{ body.html }}</div>
   <p class="counts">{{ t('home_counts', stones=n_stones, sources=n_sources, people=n_people) }}</p>
 </section>
 <div id="map" class="map-large"

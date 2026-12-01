@@ -1,0 +1,1 @@
+Lifting stones (väkikivet) are heavy stones that villagers lifted to test their strength. This database gathers the Finnish lifting stones and the sources that tell of them: newspaper articles, books, photographs and oral tradition.

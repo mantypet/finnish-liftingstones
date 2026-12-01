@@ -1,0 +1,1 @@
+Väkikivet ovat raskaita kiviä, joita nostamalla kylän miehet ja naiset ovat mitanneet voimiaan. Tähän tietokantaan on koottu suomalaiset väkikivet ja niistä kertovat lähteet: sanomalehtiartikkelit, kirjat, valokuvat ja perimätieto.

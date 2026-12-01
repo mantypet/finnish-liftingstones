@@ -11,7 +11,6 @@
   "nav_sources": {"fi": "Lähteet", "en": "Sources"},
   "nav_about": {"fi": "Tietoa", "en": "About"},
 
-  "home_lead": {"fi": "Väkikivet ovat raskaita kiviä, joita nostamalla kylän miehet ja naiset ovat mitanneet voimiaan. Tähän tietokantaan on koottu suomalaiset väkikivet ja niistä kertovat lähteet: sanomalehtiartikkelit, kirjat, valokuvat ja perimätieto.", "en": "Lifting stones (väkikivet) are heavy stones that villagers lifted to test their strength. This database gathers the Finnish lifting stones and the sources that tell of them: newspaper articles, books, photographs and oral tradition."},
   "home_counts": {"fi": "{stones} kiveä, {sources} lähdettä, {people} henkilöä", "en": "{stones} stones, {sources} sources, {people} people"},
   "home_no_point": {"fi": "{n} kiven sijaintia ei tunneta, joten ne puuttuvat kartalta. Ne löytyvät kaikki kivilistasta.", "en": "{n} stones have no known location and are not on the map. All of them are in the stone list."},
   "map_undecided": {"fi": "Ei vielä tiedetä, onko kivi yksityismaalla: kartalla näytetään vain kunnan tai kylän keskipiste.", "en": "Not yet known whether this is on private land: the map shows only the centre of the municipality or village."},
