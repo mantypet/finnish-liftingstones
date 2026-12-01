@@ -1,5 +1,5 @@
 location_id,stone_id,place_id,valid_from,valid_to,description,easting,northing,point_marks,precision_m,point_imprecise,is_current,source_id,confidence,note
-ahtari1-sheet,ahtari1,ahtari,,,,350641,6939458,localheritagemuseum,,1,1,sheet20260109,certain,
+ahtari1-sheet,ahtari1,ahtari,,,,350641,6939458,localheritagemuseum,,1,1,sheet20260109,certain,The local heritage museum point is an educated guess (researcher, 2026-12-01); location not precise.
 haapavesi1-sheet,haapavesi1,haapavesi,,,,418953,7109125,house,,1,1,sheet20260109,certain,
 haapavesi2-sheet,haapavesi2,haapavesi,,,,407861,7116727,landmark,,1,1,sheet20260109,certain,
 haapavesi3-sheet,haapavesi3,haapavesi,,,,412092,7116182,communityhall,,1,1,sheet20260109,certain,
