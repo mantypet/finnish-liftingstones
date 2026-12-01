@@ -28,7 +28,7 @@
       <a href="{{ u('stones') }}"{% if kind in ('stones', 'stone') %} aria-current="page"{% endif %}>{{ icon('stone') }}{{ t('nav_stones') }}</a>
       <a href="{{ u('people') }}"{% if kind in ('people', 'person') %} aria-current="page"{% endif %}>{{ icon('people') }}{{ t('nav_people') }}</a>
       <a href="{{ u('sources') }}"{% if kind in ('sources', 'source') %} aria-current="page"{% endif %}>{{ icon('source') }}{{ t('nav_sources') }}</a>
-      <a href="{{ u('tradition') }}"{% if kind == 'tradition' %} aria-current="page"{% endif %}>{{ t('nav_tradition') }}</a>
+      <a href="{{ u('tradition') }}"{% if kind == 'tradition' %} aria-current="page"{% endif %}>{{ icon('legend') }}{{ t('nav_tradition') }}</a>
       <a href="{{ u('about') }}"{% if kind == 'about' %} aria-current="page"{% endif %}>{{ t('nav_about') }}</a>
       {% for l, name, href in twins %}<a class="lang" href="{{ href }}" hreflang="{{ l }}" lang="{{ l }}">{{ name }}</a>{% endfor %}
     </nav>
