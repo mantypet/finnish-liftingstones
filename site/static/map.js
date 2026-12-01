@@ -23,7 +23,7 @@
   var big = document.getElementById('map');
   if (big) {
     var d = big.dataset, lang = d.lang, root = d.root;
-    var map = L.map(big, { scrollWheelZoom: false }).setView([64.5, 26.0], 5);
+    var map = L.map(big).setView([64.5, 26.0], 5);
     tiles(map);
     fetch(d.api).then(function (r) { return r.json(); }).then(function (data) {
       var bounds = [], shared = {}, placed = {};
@@ -59,7 +59,7 @@
   if (small) {
     var lat = parseFloat(small.dataset.lat), lon = parseFloat(small.dataset.lon);
     var kind = small.dataset.kind || 'point';
-    var m = L.map(small, { scrollWheelZoom: false }).setView([lat, lon], kind === 'point' ? 12 : 9);
+    var m = L.map(small).setView([lat, lon], kind === 'point' ? 12 : 9);
     tiles(m);
     L.marker([lat, lon], { icon: icon(kind) }).addTo(m);
   }
