@@ -1,11 +1,11 @@
 place_id,name,name_alt,kind,parent_id,municipality_fi,municipality_sv,municipality_code,centre_easting,centre_northing,note
-ahtari,Ähtäri,Etseri,parish,,Ähtäri,Etseri,989,,,
+ahtari,Ähtäri,Etseri,parish,,Ähtäri,Etseri,989,350641,6939824,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
 haapavesi,Haapavesi,,parish,,Haapavesi,Haapavesi,071,420635,7113161,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
 haapajarvi,Haapajärvi,,parish,,Haapajärvi,Haapajärvi,069,,,
 kangasniemi,Kangasniemi,,parish,,Kangasniemi,Kangasniemi,213,481391,6873227,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
 perho,Perho,,parish,,Perho,Perho,584,369966,7012159,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
 kyyjarvi,Kyyjärvi,,parish,,Kyyjärvi,Kyyjärvi,256,,,
-sonkajarvi,Sonkajärvi,,parish,,Sonkajärvi,Sonkajärvi,762,,,
+sonkajarvi,Sonkajärvi,,parish,,Sonkajärvi,Sonkajärvi,762,525779,7060523,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
 sysma,Sysmä,,parish,,Sysmä,Sysmä,781,429208,6818824,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."
 hartola,Hartola,Gustav Adolfs,parish,,Hartola,Gustav Adolfs,081,,,
 nedervetil,Nedervetil,Alaveteli,parish,,Kruunupyy,Kronoby,288,318721,7069347,"Centre point = parish church, from OpenStreetMap (checked 2026-12-01)."

@@ -192,6 +192,8 @@ CREATE TABLE location (
     northing        INTEGER,
     point_marks     TEXT,              -- what the point is: stone, church, museum, house ...
     precision_m     INTEGER,
+    point_imprecise INTEGER CHECK (point_imprecise IN (0,1)),  -- 1: the point is not the stone's
+                                       -- own place; the site shows the village or parish centre
     is_current      INTEGER NOT NULL DEFAULT 0 CHECK (is_current IN (0,1)),
     source_id       TEXT NOT NULL REFERENCES source(source_id),
     confidence      TEXT NOT NULL DEFAULT 'certain'

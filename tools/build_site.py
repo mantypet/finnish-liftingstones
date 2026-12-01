@@ -27,8 +27,10 @@ searches every published file for the real points and fails if it finds one
 (check_no_private_points).
 
 A stone whose current location has no point at all (the sources name only a
-parish, a village or a farm) is shown at the centre of its village or parish,
-with a marker of its own and the API field location_uncertain = true.
+parish, a village or a farm), or whose point is marked imprecise
+(location.point_imprecise = 1), is shown at the centre of its village or parish,
+with a marker of its own and the API field location_uncertain = true. An imprecise
+point is not published either, and the build checks for it like a private one.
 
 URLs are built from the database ids only, so they stay the same when the site
 moves to its own domain or to a server. Links inside the site are relative. The
@@ -99,9 +101,18 @@ HIDDEN = "(s.access IS NULL OR s.access = 'private')"
 
 def private_points(con) -> list[dict]:
     """The real points of private stones, read before they are generalised."""
+    return _points(con, HIDDEN + " AND l.easting IS NOT NULL")
+
+
+def imprecise_points(con) -> list[dict]:
+    """The imprecise points of the other stones, which are not published either."""
+    return _points(con, "NOT " + HIDDEN + " AND l.is_current = 1 AND l.point_imprecise = 1 AND l.easting IS NOT NULL")
+
+
+def _points(con, where: str) -> list[dict]:
     out = []
     for r in rows(con, "SELECT l.stone_id, l.location_id, l.easting, l.northing FROM location l "
-                       "JOIN stone s USING (stone_id) WHERE " + HIDDEN + " AND l.easting IS NOT NULL"):
+                       "JOIN stone s USING (stone_id) WHERE " + where):
         lat, lon = tm35fin_to_wgs84(r["easting"], r["northing"])
         out.append({**r, "lat": lat, "lon": lon})
     return out
@@ -147,14 +158,16 @@ def generalise_private_locations(con) -> None:
 
 
 def place_uncertain_locations(con) -> dict[str, str]:
-    """Stones whose current location has no point of its own get the centre of their village or
-    parish, so that they are on the map with a marker of their own. Returns {stone_id: place_id of
+    """Stones whose current location has no point of its own, or a point marked imprecise, get the
+    centre of their village or parish, so that they are on the map with a marker of their own. Returns {stone_id: place_id of
     that centre}. The location's own place (a farm or a site) is kept, except for stones whose
     point is hidden, which never show more than a village or parish."""
     places = {p["place_id"]: p for p in rows(con, "SELECT * FROM place")}
     hidden = {r["stone_id"] for r in rows(con, "SELECT stone_id FROM stone s WHERE " + HIDDEN)}
     out, no_centre = {}, set()
-    for loc in rows(con, "SELECT * FROM location WHERE is_current = 1 AND easting IS NULL"):
+    # A hidden stone's point is already a place centre here; an imprecise one still has its own point.
+    for loc in rows(con, "SELECT * FROM location WHERE is_current = 1 "
+                         "AND (easting IS NULL OR point_imprecise = 1)"):
         p, has_centre = public_place(places, loc["place_id"])
         if not has_centre:
             no_centre.add(loc["stone_id"])
@@ -165,9 +178,13 @@ def place_uncertain_locations(con) -> dict[str, str]:
                     + " WHERE location_id = ?",
                     (p["centre_easting"], p["centre_northing"])
                     + ((p["place_id"],) if loc["stone_id"] in hidden else ()) + (loc["location_id"],))
+    # An imprecise point with no centre above it is dropped, not published.
+    con.execute("UPDATE location SET easting = NULL, northing = NULL, point_marks = NULL, precision_m = NULL "
+                "WHERE point_imprecise = 1 AND point_marks IS NOT 'place_centre'")
     con.commit()
     if no_centre:
-        print("note: stones with no point and no village or parish centre above them, left off the map: "
+        print("note: stones with no point (or an imprecise one) and no village or parish centre above them, "
+              "left off the map: "
               + ", ".join(sorted(no_centre)))
     return out
 
@@ -210,7 +227,7 @@ def check_no_private_points(points: list[dict]) -> list[str]:
             grid = has(text, f"{pt['easting']}", f"{pt['northing']}")
             geo = has(text, f"{pt['lat']:.6f}"[:-3], f"{pt['lon']:.6f}"[:-3])
             if grid or geo:
-                leaks.append(f"{rel}: the real point of private stone {pt['stone_id']} ({pt['location_id']})")
+                leaks.append(f"{rel}: the unpublished point of stone {pt['stone_id']} ({pt['location_id']})")
     return leaks
 
 
@@ -700,6 +717,7 @@ def main() -> int:
     src.close()
     con.row_factory = sqlite3.Row
     real_points = private_points(con)
+    imprecise = imprecise_points(con)
     generalise_private_locations(con)
     uncertain = place_uncertain_locations(con)
 
@@ -723,7 +741,7 @@ def main() -> int:
             print("  " + b, file=sys.stderr)
         return 1
 
-    leaks = check_no_private_points(real_points)
+    leaks = check_no_private_points(real_points + imprecise)
     if leaks:
         shutil.rmtree(OUT)  # nothing half-safe is left to deploy
         print(f"\n{len(leaks)} privacy error(s), _site/ removed:", file=sys.stderr)
@@ -731,7 +749,8 @@ def main() -> int:
             print("  " + leak, file=sys.stderr)
         return 1
     print(f"wrote {OUT.relative_to(ROOT)}/: {len(pages)} pages, {len(data['stones'])} stones; "
-          f"no real point of the {len({p['stone_id'] for p in real_points})} private or undecided stones found in it")
+          f"no real point of the {len({p['stone_id'] for p in real_points})} private or undecided stones "
+          f"and no imprecise point of the {len({p['stone_id'] for p in imprecise})} other stones found in it")
     return 0
 
 

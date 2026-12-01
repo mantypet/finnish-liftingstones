@@ -19,7 +19,7 @@ Kiven **tila** kertoo, onko kiven olemassaolo tarkistettu paikan päällä.
 
 Jos kivi on yksityismaalla, sen tarkkaa sijaintia ei julkaista. Kartalla, rajapinnassa ja ladattavissa aineistoissa kivi näkyy kunnan tai kylän keskipisteessä. Samoin näytetään kivet, joista ei vielä tiedetä, ovatko ne yksityismaalla. Kunnioitathan maanomistajia.
 
-Osasta kivistä lähteet kertovat vain pitäjän, kylän tai talon. Nekin näytetään kartalla kylän tai pitäjän keskipisteessä, mutta omalla merkillään (vaalea yhtenäinen rengas), jotta ne erottuvat kivistä, joiden tarkka paikka tiedetään mutta jätetään julkaisematta (katkoviivarengas).
+Osasta kivistä lähteet kertovat vain pitäjän, kylän tai talon, ja osan kivien tallennettu paikka on epätarkka. Nekin näytetään kartalla kylän tai pitäjän keskipisteessä, mutta omalla merkillään (vaalea yhtenäinen rengas), jotta ne erottuvat kivistä, joiden tarkka paikka tiedetään mutta jätetään julkaisematta (katkoviivarengas).
 
 ## Käyttö ja lainaaminen
 

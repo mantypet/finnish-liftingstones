@@ -60,6 +60,9 @@ Facts about a stone itself are `claim` rows (weight, dimensions, shape,
 marking, dating ...). Where a stone is or was is in `location` (stones move:
 Tomas' stone was carried, Mattilan mummu went to a museum). Names in every
 spelling are in `stone_name`. Photos and figures are in `media`.
+A current location whose point is known to be imprecise has
+`point_imprecise = 1`: the point stays in the data, but the site shows the
+stone at its village or parish centre as "location not precise".
 
 ### Provenance
 
