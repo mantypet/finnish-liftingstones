@@ -76,9 +76,11 @@ LICENCE = {"name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/
 # Path words per language. Changing one breaks shared links: add a redirect instead.
 PATHS = {
     "fi": {"home": "", "stones": "kivet", "stone": "kivi", "sources": "lahteet", "source": "lahde",
-           "people": "henkilot", "person": "henkilo", "about": "tietoa", "analysis": "lahdeanalyysi"},
+           "people": "henkilot", "person": "henkilo", "about": "tietoa", "analysis": "lahdeanalyysi",
+           "tradition": "perinne"},
     "en": {"home": "", "stones": "stones", "stone": "stone", "sources": "sources", "source": "source",
-           "people": "people", "person": "person", "about": "about", "analysis": "source-analysis"},
+           "people": "people", "person": "person", "about": "about", "analysis": "source-analysis",
+           "tradition": "tradition"},
 }
 MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -294,6 +296,7 @@ def load(con, had_point: set[str], uncertain: dict[str, str]) -> dict:
         return {"id": a["attestation_id"], "source": src_ref(a["source_id"], a["attestation_id"]),
                 "source_type": s["source_type"], "stone_id": a["stone_id"],
                 "mentioned_name": a["mentioned_name"], "confidence": a["confidence"],
+                "derived_from": a["derived_from"] and src_ref(atts[a["derived_from"]]["source_id"], a["derived_from"]),
                 "note": a["note"], **excerpt(a)}
 
     def place_name(place_id):
@@ -382,7 +385,8 @@ def load(con, had_point: set[str], uncertain: dict[str, str]) -> dict:
 
         stones.append({
             "id": sid, "name": s["preferred_name"], "other_names": names, "type": s["stone_type"],
-            "status": s["status"], "condition": s["condition"], "access": s["access"],
+            "status": s["status"], "status_checked": s["status_checked"],
+            "condition": s["condition"], "access": s["access"],
             "record_confidence": s["record_confidence"], "note": s["note"],
             "parish": v["parish"], "municipality": v["municipality"],
             "place": place_name(loc["place_id"]) if loc else None,
@@ -444,6 +448,7 @@ def load(con, had_point: set[str], uncertain: dict[str, str]) -> dict:
 #
 # content/<language>/home.md, about.md         text of the front page and the about page
 # content/<language>/source-analysis.md        the source analysis page
+# content/<language>/tradition.md              the page on the tradition
 # content/<language>/stones/<stone_id>.md      a longer text shown on that stone's page (optional)
 # content/<language>/people/<person_id>.md     the same for a person (optional)
 #
@@ -452,7 +457,7 @@ def load(con, had_point: set[str], uncertain: dict[str, str]) -> dict:
 # (the source analysis exists only in English). content/README.md explains the writing side.
 
 CONTENT_PAGES = ("home", "about")           # must exist in Finnish
-CONTENT_PAGE_KINDS = {"source-analysis": "analysis"}  # other pages: file name -> kind of page
+CONTENT_PAGE_KINDS = {"source-analysis": "analysis", "tradition": "tradition"}  # other pages: file name -> kind of page
 CONTENT_RECORDS = {"stones": "stone", "people": "person"}  # folder -> kind of page
 # Words that start a link to a record, in any language: [Tomas](henkilo:tomas_masabacka)
 LINK_WORDS = {words[kind]: kind for words in PATHS.values() for kind in ("stone", "source", "person")}

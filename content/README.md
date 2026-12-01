@@ -7,6 +7,7 @@ build turns them into pages, so you never edit HTML.
 | --- | --- |
 | `fi/home.md` | Opening text of the front page, above the map |
 | `fi/about.md` | The whole *Tietoa* page |
+| `fi/tradition.md` | The *Perinne* / *Tradition* page: what the sources say about the custom |
 | `en/source-analysis.md` | The *Lähdeanalyysi* / *Source analysis* page, a working report kept in English |
 | `fi/stones/<stone_id>.md` | A longer text on that stone's page, e.g. `fi/stones/perho1.md` |
 | `fi/people/<person_id>.md` | A longer text on that person's page |

@@ -9,6 +9,7 @@
   "nav_stones": {"fi": "Kivet", "en": "Stones"},
   "nav_people": {"fi": "Henkilöt", "en": "People"},
   "nav_sources": {"fi": "Lähteet", "en": "Sources"},
+  "nav_tradition": {"fi": "Perinne", "en": "Tradition"},
   "nav_about": {"fi": "Tietoa", "en": "About"},
 
   "home_counts": {"fi": "{stones} kiveä, {sources} lähdettä, {people} henkilöä", "en": "{stones} stones, {sources} sources, {people} people"},
@@ -57,6 +58,8 @@
   "f_published": {"fi": "Julkaistu", "en": "Published"},
   "f_language": {"fi": "Kieli", "en": "Language"},
   "f_link": {"fi": "Linkki", "en": "Link"},
+  "derived_from": {"fi": "Toistaa aiempaa lähdettä:", "en": "Repeats an earlier source:"},
+  "status_checked": {"fi": "tarkistettu", "en": "checked"},
   "f_reprint_of": {"fi": "Uusintapainos lähteestä", "en": "Reprint of"},
   "f_page": {"fi": "s.", "en": "p."},
   "f_years": {"fi": "Elinvuodet", "en": "Years"},
@@ -104,6 +107,7 @@
 
   "about_title": {"fi": "Tietoa", "en": "About"},
   "analysis_title": {"fi": "Lähdeanalyysi", "en": "Source analysis"},
+  "tradition_title": {"fi": "Väkikiviperinne", "en": "The tradition"},
   "text_only_in.en": {"fi": "Tämä teksti on toistaiseksi vain englanniksi.", "en": "This text is in English."},
   "text_only_in.fi": {"fi": "Tämä teksti on suomeksi.", "en": "This text is so far only in Finnish."},
 
@@ -210,6 +214,7 @@
   "lift.to the chest": {"fi": "rinnalle", "en": "to the chest"},
   "lift.into the arms": {"fi": "syliin", "en": "into the arms"},
   "lift.upright": {"fi": "pystyyn", "en": "upright"},
+  "lift.to the shoulder": {"fi": "olalle", "en": "to the shoulder"},
   "lift.shoulder and throw": {"fi": "olalle ja heitto", "en": "shoulder and throw"},
   "lift.over a fence": {"fi": "aidan yli", "en": "over a fence"},
   "lift.carry": {"fi": "kanto", "en": "carry"},

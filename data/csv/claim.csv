@@ -7,7 +7,7 @@ c0005,budkavlen01011929:alaveteli1,alaveteli1,carry_distance,carried by Tomas fr
 c0006,budkavlen01011929:alaveteli1,alaveteli1,use,lifted every year by confirmation-school boys; only a couple a year manage it (1929),,,,reported,documented,certain,
 c0007,stejskal1954:alaveteli1,alaveteli1,weight,about 92 kg,92,,kg,reported,documented,certain,Probably taken from Budkavlen 1929.
 c0008,stejskal1954:alaveteli1,alaveteli1,handling,very hard to get a grip on,,,,reported,documented,certain,
-c0009,stejskal1954:alaveteli1,alaveteli1,dating,"in use a couple of hundred years, by hearsay (1954)",,,,traditional,local_tradition,certain,
+c0009,stejskal1954:alaveteli1,alaveteli1,dating,"in use a couple of hundred years, by hearsay (1954)",,,,traditional,local_tradition,certain,"Not supported by Stejskal's own source: Budkavlen 1929 says only that the oldest villagers knew the stone from before their time, and that Tomas, who carried it there, was born c. 1800. That puts the stone at its place from about 1820-1850 (inference)."
 c0010,stejskal1954:alaveteli1,alaveteli1,carry_distance,about 3/4 km from near the church to its present place,0.75,,km,traditional,local_tradition,certain,
 c0011,stejskal1954:alaveteli1,alaveteli1,location,"in Klockarbacken, Nedervetil church village, beside the road",,,,reported,documented,certain,
 c0012,stejskal1954:teerijarvi1,teerijarvi1,weight,between 150 and 200 kg,150,200,kg,reported,documented,certain,
@@ -21,7 +21,7 @@ c0019,hulden1952:munsala2,munsala2,weight,139 kg,139,,kg,reported,documented,cer
 c0020,hulden1952:munsala2,munsala2,shape,"elongated and smooth, the size of a pig (hence the name)",,,,reported,documented,certain,
 c0021,hulden1952:munsala2,munsala2,location,"Stubbåker, a field in Kantlax, Munsala",,,,reported,documented,probable,Huldén places the carrying test in Stubbåker; Stejskal says 'in Kantlax in Munsala'.
 c0022,stejskal1954:munsala2,munsala2,weight,139 kg,139,,kg,reported,documented,certain,"Cites SNF 40-41, i.e. Huldén 1952."
-c0023,stejskal1954:oravainen1,oravainen1,location,beside the church wall in Oravais,,,,reported,documented,certain,
+c0023,stejskal1954:oravainen1,oravainen1,location,beside the churchyard wall (kyrkomuren) in Oravais,,,,reported,documented,certain,"'Kyrkomuren' read as the stone wall round the churchyard, which the Heritage Agency's description of Oravais church mentions; not the wall of the church building (our reading, 2026-12-01)."
 c0024,stejskal1954:pietarsaari1,pietarsaari1,location,behind the bell tower at Pedersöre church,,,,reported,documented,certain,
 c0025,stejskal1954:uusikaarlepyy1,uusikaarlepyy1,location,"town-hall yard (rådstugugården), Nykarleby",,,,reported,documented,certain,
 c0026,stejskal1954:uusikaarlepyy1,uusikaarlepyy1,dating,there before the turn of the century (before c. 1900),,,,reported,documented,certain,
@@ -77,3 +77,12 @@ c0075,sibbo_sibbesgarden_byggnader:sipoo1,sipoo1,use,Sibbo strongmen tried to re
 c0076,loytoretket05032015:alavus1,alavus1,location,"on the slope of Tohninmäki in Tohni village, Töysä; information boards on site (Tohninmäentie 490)",,,,,documented,certain,
 c0077,kantlax_byagard:munsala2,munsala2,location,"at Kantlax byagård (the old village school, by the water), Kantlax, Munsala; publicly accessible",,,,,documented,probable,Location as given by the researcher (2026-12-01); the page describes the village hall but not the stone.
 c0078,museiportal_terjarv_hembygdsgard:teerijarvi1,teerijarvi1,location,"at Terjärv hembygdsgård (local heritage museum) by Heimsjön, about Strandallén 12, Terjärv, Kronoby; grounds open to visitors",,,,,documented,probable,Location as given by the researcher (2026-12-01); the page describes the museum but not the stone.
+c0079,researcher_notes_munsala2:munsala2,munsala2,dating,"dug out of a field strip on Stubbåkern when iron ploughs came into use, perhaps soon after 1900",,,,traditional,local_tradition,certain,
+c0080,researcher_notes_munsala2:munsala2,munsala2,use,lifted by the village's bachelors at the roadside and later in the yard of the village shop; whether anyone managed to carry it is not known,,,,traditional,local_tradition,certain,Huldén 1952 gives carrying it across a field strip as the test.
+c0081,researcher_notes_munsala2:munsala2,munsala2,shape,"shaped like a pig's head, hence the name",,,,,local_tradition,certain,"Huldén 1952 explains the name by its oblong form, smooth surface and pig-like size."
+c0082,researcher_notes_munsala2:munsala2,munsala2,fate,"hidden under a corner of a henhouse in the early 1940s, because older people feared someone would injure himself lifting it; out of sight until about 1970",,,,traditional,local_tradition,certain,
+c0083,researcher_notes_munsala2:munsala2,munsala2,fate,"put back by Stubbåkersvägen about 1970 when the henhouse was pulled down, and moved to Kantlax byagård in 2019 as a monument",,,,traditional,local_tradition,certain,
+c0084,kahtapuoltajokea2016:haapavesi3,haapavesi3,shape,a small piece of drill-stone (porakivi),,,,,local_tradition,certain,"Probably a leftover block with a drill hole; small, so the difficulty was the grip (our reading)."
+c0085,kahtapuoltajokea2016:haapavesi3,haapavesi3,location,kept at the community hall (seurantalo) of Mieluskylä,,,,reported,local_tradition,certain,Which society's hall is not said.
+c0086,kahtapuoltajokea2016:haapavesi2,haapavesi2,shape,a large boulder raised onto a base built of small stones,,,,reported,local_tradition,certain,
+c0087,kahtapuoltajokea2016:haapavesi2,haapavesi2,location,"somewhere along the porrasoja ditch, Mieluskylä",,,,reported,local_tradition,certain,
