@@ -4,7 +4,7 @@
 
 ## Mistä tiedot ovat
 
-Tietoja kootaan käsin lähteistä: sanomalehdistä ja aikakauslehdistä (enimmäkseen Kansalliskirjaston [Digi-palvelusta](https://digi.kansalliskirjasto.fi/)), kirjoista, arkistojen valokuvista ([Finna](https://www.finna.fi/)) ja tutkijan omista käynneistä. Jokainen tieto viittaa lähteeseensä ja siihen kohtaan, jossa se mainitaan. Alkuperäiset otteet ovat suomeksi tai ruotsiksi, ja niihin on liitetty englanninkielinen käännös.
+Tietoja kootaan käsin lähteistä: sanomalehdistä ja aikakauslehdistä (enimmäkseen Kansalliskirjaston [Digi-palvelusta](https://digi.kansalliskirjasto.fi/)), kirjoista, arkistojen valokuvista ([Finna](https://www.finna.fi/)) ja tutkijan omista käynneistä. Jokainen tieto viittaa lähteeseensä ja siihen kohtaan, jossa se mainitaan. Alkuperäiset otteet ovat suomeksi tai ruotsiksi, ja niihin on liitetty englanninkielinen käännös. Ensimmäisten lähteiden ristiinluku on koottu [lähdeanalyysiin](/fi/lahdeanalyysi/) (englanniksi).
 
 ## Miten tietoja luetaan
 

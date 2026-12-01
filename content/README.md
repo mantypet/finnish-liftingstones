@@ -7,6 +7,7 @@ build turns them into pages, so you never edit HTML.
 | --- | --- |
 | `fi/home.md` | Opening text of the front page, above the map |
 | `fi/about.md` | The whole *Tietoa* page |
+| `en/source-analysis.md` | The *Lähdeanalyysi* / *Source analysis* page, a working report kept in English |
 | `fi/stones/<stone_id>.md` | A longer text on that stone's page, e.g. `fi/stones/perho1.md` |
 | `fi/people/<person_id>.md` | A longer text on that person's page |
 
@@ -24,6 +25,10 @@ Each language has its own folder with the same file names: `fi/`, `en/`, and
 later `sv/`. Finnish comes first. If a text has no file in another language,
 that language shows the Finnish text, so you can write in Finnish and translate
 later, or not at all.
+
+The source analysis is the one text written in English only. Until it has a
+Finnish file (`fi/source-analysis.md`), the Finnish site shows the English text
+with a note saying so.
 
 ## How to edit
 

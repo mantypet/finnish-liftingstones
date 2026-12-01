@@ -558,7 +558,7 @@ def main():
                             pub_date="2026-05-30", date_precision="day", url="data/sources/2026-05-30-map-stones.json",
                             note="Coordinates placed by the researcher for the web map; original GeoJSON in data/sources/2026-05-30-finstones_mun.geojson.")
     sources[REPORT_SRC] = dict(source_id=REPORT_SRC, source_type="analysis", title="Finnish lifting stones: source analysis",
-                               pub_date="2026-11-27", date_precision="day", url="https://claude.ai/artifact/7BbyoeSodsiXPLsMRpkVrp",
+                               pub_date="2026-11-27", date_precision="day", url="content/en/source-analysis.md",
                                note="Cross-reading of the sheet and ten excerpts. Basis for the reprint links and the Perho split.")
 
     # ---- stones ----
