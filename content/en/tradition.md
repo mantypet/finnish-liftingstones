@@ -54,8 +54,6 @@ In the same passage Stejskal lists wrestling, finger-hook pulling, lifting a car
 
 Paulaharju writes of Perho that "often even women competed with men in lifting the stone", and names the women of Jylhä and the daughters of Rotmo. [Marjaana Jylhä](person:marjaana_jylha) is remembered by name as a lifter ([Jylhän naisten väkikivi](stone:perho2)). From the coast the only mention of women in the material is the bell at Solf.
 
-The sources are not enough to claim that stone lifting was exceptionally equal. They are enough to say that more women took part than history-writing has let on.
-
 ## How the stone was lifted
 
 - **Off the ground** with both hands is the commonest test. Harder ones are lifting to the knees, into the arms, to the chest or to the shoulder, raising the stone upright, and carrying it: in Munsala [Stubbåkers grisen](stone:munsala2) was to be carried across a field strip.
