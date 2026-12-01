@@ -121,3 +121,13 @@ l0119,person,nilsfafa,carried,stone,sipoo1,sibbo_sibbesgarden_byggnader:sipoo1,l
 l0120,person,nilsfafa,lived_at,place,gasterby,sibbo_sibbesgarden_byggnader:sipoo1,documented,certain,Nilsas farm.
 l0121,custom,road_carry_gesterby,practised_at,stone,sipoo1,sibbo_sibbesgarden_byggnader:sipoo1,documented,certain,
 l0122,person,tohni,eponym_of,stone,alavus1,loytoretket05032015:alavus1,local_tradition,certain,"Remembered as a giant with the strength of ten men, the village's first inhabitant."
+l0123,custom,hall_contest_mieluskyla,practised_at,stone,haapavesi3,kahtapuoltajokea2016:haapavesi3,local_tradition,certain,
+l0124,custom,added_stone_mieluskyla,practised_at,stone,haapavesi3,kahtapuoltajokea2016:haapavesi3,local_tradition,certain,
+l0125,custom,newcomer_test_mieluskyla,practised_at,stone,haapavesi2,kahtapuoltajokea2016:haapavesi2,local_tradition,certain,
+l0126,person,valiahon_heikki,lifted,stone,haapavesi3,kahtapuoltajokea2016:haapavesi3,local_tradition,certain,With a head-sized stone laid on top.
+l0127,person,valiahon_heikki,owned,stone,haapavesi2,kahtapuoltajokea2016:haapavesi2,local_tradition,certain,
+l0128,person,valiahon_heikki,lived_at,place,mieluskyla,kahtapuoltajokea2016:haapavesi3,local_tradition,certain,
+l0129,custom,chest_lift_sibbo,practised_in,place,sibbo,stejskal1954:context,documented,certain,
+l0130,custom,bell_lift_solf,practised_in,place,solf_church,ekrem2020:context,documented,certain,
+l0131,custom,clapper_kronoby,practised_in,place,kronoby_belfry,ekrem2020:context,documented,certain,
+l0132,custom,spire_climb_pedersore,practised_in,place,pedersore_church,ekrem2020:context,documented,certain,

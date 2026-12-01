@@ -64,6 +64,9 @@ DEFAULT_TERMS = [
     "kivennosto",          # 148 / 436  mostly sport news after ~1920
     '"kiven nosto"',       # 214 / 807
     "voimakivi",           # 3 / 157
+    "rippikoulukivi",       # not yet run (added 2026-12-01)
+    "koetuskivi",           # not yet run
+    "väkikivennosto",       # not yet run; the form Pyrkijä 1914 uses
     # Swedish: plain Swedish words are cut to a short stem (lyftsten -> lyft),
     # so after the first few relevant pages they are noise; * forms are exact.
     "lyftsten",            # 802, only the top hits are relevant
@@ -74,6 +77,8 @@ DEFAULT_TERMS = [
     "kraftsten*",          # 27, mostly the old remedy "kraftstenar" (crab's eyes): weak
     "skriftskolsten*",
     "ungkarlssten*",
+    "junttansten*",         # not yet run
+    "karlaprov*",           # not yet run; the wider set of confirmation-time tests
 ]
 
 # A hit is "strong" when a word the search matched looks like a lifting-stone
