@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ t(kind ~ '_title') }} · {{ t('site_title') }}{% endblock %}
+{% block content %}
+{# The text of this page is content/<language>/<page>.md #}
+{% set body = text(page) %}
+{% if body.lang != lang %}<p class="note">{{ t('text_only_in.' ~ body.lang) }}</p>{% endif %}
+<article class="prose prose-wide"{% if body.lang != lang %} lang="{{ body.lang }}"{% endif %}>
+{{ body.html }}
+</article>
+{% endblock %}

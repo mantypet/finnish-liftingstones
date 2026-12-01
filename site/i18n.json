@@ -97,6 +97,9 @@
   "not_found_text": {"fi": "Tätä sivua ei ole. Kokeile kivilistaa.", "en": "This page does not exist. Try the stone list."},
 
   "about_title": {"fi": "Tietoa", "en": "About"},
+  "analysis_title": {"fi": "Lähdeanalyysi", "en": "Source analysis"},
+  "text_only_in.en": {"fi": "Tämä teksti on toistaiseksi vain englanniksi.", "en": "This text is in English."},
+  "text_only_in.fi": {"fi": "Tämä teksti on suomeksi.", "en": "This text is so far only in Finnish."},
 
   "stone_status.confirmed": {"fi": "Tarkistettu", "en": "Confirmed"},
   "stone_status.unconfirmed": {"fi": "Tarkistamatta", "en": "Unconfirmed"},

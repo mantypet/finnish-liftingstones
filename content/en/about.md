@@ -4,7 +4,7 @@
 
 ## Where the data comes from
 
-The data is gathered by hand from sources: newspapers and periodicals (mostly the National Library's [Digi](https://digi.kansalliskirjasto.fi/) service), books, archive photographs ([Finna](https://www.finna.fi/)) and the researcher's own visits. Every fact points to its source and to the passage where it is stated. Excerpts are given in the original Finnish or Swedish, with an English translation.
+The data is gathered by hand from sources: newspapers and periodicals (mostly the National Library's [Digi](https://digi.kansalliskirjasto.fi/) service), books, archive photographs ([Finna](https://www.finna.fi/)) and the researcher's own visits. Every fact points to its source and to the passage where it is stated. Excerpts are given in the original Finnish or Swedish, with an English translation. A cross-reading of the first sources is written up in the [source analysis](/en/source-analysis/).
 
 ## How to read it
 

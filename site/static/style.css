@@ -87,6 +87,13 @@ table { border-collapse: collapse; width: 100%; }
 .plain li { margin-bottom: 0.5rem; }
 .suggest { margin-top: 2rem; }
 .prose { max-width: 44rem; }
+/* long texts with tables (the source analysis): wide tables scroll sideways inside the page */
+.prose-wide { max-width: 72rem; }
+.prose li, .prose p { overflow-wrap: anywhere; }
+.prose-wide > :not(table) { max-width: 44rem; }
+.prose table { display: block; overflow-x: auto; font-size: 0.92rem; margin: 1rem 0 1.5rem; }
+.prose th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 2px solid var(--line); padding: 0.4rem 0.8rem 0.4rem 0; }
+.prose td { border-bottom: 1px solid var(--line); padding: 0.45rem 0.8rem 0.45rem 0; vertical-align: top; min-width: 7rem; }
 
 /* map markers and popups */
 .stone-dot { width: 16px; height: 16px; border-radius: 50%; background: #a3411f; border: 2.5px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.5); }

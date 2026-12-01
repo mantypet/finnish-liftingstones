@@ -9,7 +9,8 @@
   {% if s.author %}<tr><th>{{ t('f_author') }}</th><td>{{ s.author }}</td></tr>{% endif %}
   {% if s.date %}<tr><th>{{ t('f_published') }}</th><td>{{ d(s.date, s.date_precision) }}{% if s.date_note %}<br><span class="note small">{{ s.date_note }}</span>{% endif %}</td></tr>{% endif %}
   {% if s.language %}<tr><th>{{ t('f_language') }}</th><td>{{ tv('language', s.language) }}</td></tr>{% endif %}
-  {% if s.url %}<tr><th>{{ t('f_link') }}</th><td><a href="{{ s.url }}" rel="noopener">{{ s.url|truncate(70) }}</a></td></tr>{% endif %}
+  {% if s.site_page %}<tr><th>{{ t('f_link') }}</th><td><a href="{{ u(s.site_page) }}">{{ t(s.site_page ~ '_title') }}</a></td></tr>
+  {% elif s.url %}<tr><th>{{ t('f_link') }}</th><td><a href="{{ s.url }}" rel="noopener">{{ s.url|truncate(70) }}</a></td></tr>{% endif %}
   {% if s.reprint_of %}<tr><th>{{ t('f_reprint_of') }}</th><td><a href="{{ u('source', s.reprint_of) }}">{{ s.reprint_of }}</a></td></tr>{% endif %}
 </table>
 {% if s.note %}<p class="note"><strong>{{ t('f_note') }}:</strong> {{ s.note }}</p>{% endif %}

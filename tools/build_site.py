@@ -70,9 +70,9 @@ LICENCE = {"name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/
 # Path words per language. Changing one breaks shared links: add a redirect instead.
 PATHS = {
     "fi": {"home": "", "stones": "kivet", "stone": "kivi", "sources": "lahteet", "source": "lahde",
-           "people": "henkilot", "person": "henkilo", "about": "tietoa"},
+           "people": "henkilot", "person": "henkilo", "about": "tietoa", "analysis": "lahdeanalyysi"},
     "en": {"home": "", "stones": "stones", "stone": "stone", "sources": "sources", "source": "source",
-           "people": "people", "person": "person", "about": "about"},
+           "people": "people", "person": "person", "about": "about", "analysis": "source-analysis"},
 }
 MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -183,9 +183,20 @@ def check_no_private_points(points: list[dict]) -> list[str]:
     return leaks
 
 
+def content_page(url: str | None) -> str | None:
+    """The kind of page a source URL stands for when it names one of the site's own texts,
+    e.g. 'content/en/source-analysis.md' -> 'analysis'. None for every other URL."""
+    m = re.fullmatch(r"content/[a-z]{2}/([\w-]+)\.md", url or "")
+    return CONTENT_PAGE_KINDS.get(m.group(1)) if m else None
+
+
 def abs_url(url: str | None) -> str | None:
-    """Source URLs that point into this repo (data/sources/...) become GitHub links."""
+    """Source URLs that point into this repo become full addresses: a text of the site
+    (content/en/source-analysis.md) its page, anything else (data/sources/...) a GitHub link."""
     if url and not url.startswith(("http://", "https://")):
+        kind = content_page(url)
+        if kind:
+            return SITE_URL + page_path(url.split("/")[1], kind)
         return f"{REPO}/blob/master/{url}"
     return url
 
@@ -226,7 +237,8 @@ def load(con, had_point: set[str]) -> dict:
         a = atts.get(attestation_id) if attestation_id else None
         return {"id": source_id, "label": source_label(s), "date": s["pub_date"],
                 "date_precision": s["date_precision"], "page": a and a["page"],
-                "url": abs_url((a and a["url"]) or s["url"])}
+                "url": abs_url((a and a["url"]) or s["url"]),
+                "site_page": None if a and a["url"] else content_page(s["url"])}
 
     def att_view(a):
         s = sources[a["source_id"]]
@@ -359,7 +371,8 @@ def load(con, had_point: set[str]) -> dict:
         sources_out.append({"id": s["source_id"], "label": source_label(s), "type": s["source_type"],
                             "title": s["title"], "author": s["author"], "date": s["pub_date"],
                             "date_precision": s["date_precision"], "date_note": s["date_note"],
-                            "url": abs_url(s["url"]), "language": s["language"], "reprint_of": s["reprint_of"],
+                            "url": abs_url(s["url"]), "site_page": content_page(s["url"]),
+                            "language": s["language"], "reprint_of": s["reprint_of"],
                             "note": s["note"], "stones": sorted({a["stone_id"] for a in sa if a["stone_id"]}),
                             "media": [{"kind": m["kind"], "url": m["url"], "year": m["year"],
                                        "photographer": m["photographer"], "licence": m["licence"],
@@ -374,13 +387,16 @@ def load(con, had_point: set[str]) -> dict:
 # --- written content ----------------------------------------------------------
 #
 # content/<language>/home.md, about.md         text of the front page and the about page
+# content/<language>/source-analysis.md        the source analysis page
 # content/<language>/stones/<stone_id>.md      a longer text shown on that stone's page (optional)
 # content/<language>/people/<person_id>.md     the same for a person (optional)
 #
 # Finnish is the first language: a text that has no file in another language is shown there
-# in Finnish. content/README.md explains the writing side.
+# in Finnish. A text that has no Finnish file is shown in the first language that has it
+# (the source analysis exists only in English). content/README.md explains the writing side.
 
-CONTENT_PAGES = ("home", "about")
+CONTENT_PAGES = ("home", "about")           # must exist in Finnish
+CONTENT_PAGE_KINDS = {"source-analysis": "analysis"}  # other pages: file name -> kind of page
 CONTENT_RECORDS = {"stones": "stone", "people": "person"}  # folder -> kind of page
 # Words that start a link to a record, in any language: [Tomas](henkilo:tomas_masabacka)
 LINK_WORDS = {words[kind]: kind for words in PATHS.values() for kind in ("stone", "source", "person")}
@@ -405,8 +421,9 @@ def load_content(data: dict) -> dict:
         where = f"content/{rel.as_posix()}"
         if not re.fullmatch(r"[a-z]{2}", lang):
             errors.append(f"{where}: the first folder must be a language such as fi, en or sv")
-        elif not folder and key not in CONTENT_PAGES:
-            errors.append(f"{where}: no page uses this file; the pages are " + ", ".join(CONTENT_PAGES))
+        elif not folder and key not in CONTENT_PAGES and key not in CONTENT_PAGE_KINDS:
+            errors.append(f"{where}: no page uses this file; the pages are "
+                          + ", ".join((*CONTENT_PAGES, *CONTENT_PAGE_KINDS)))
         elif folder and folder not in CONTENT_RECORDS:
             errors.append(f"{where}: unknown folder; the folders are " + ", ".join(CONTENT_RECORDS))
         elif folder and ident not in ids[folder]:
@@ -420,6 +437,8 @@ def load_content(data: dict) -> dict:
                     errors.append(f"{where}: the link {target} points to an id that is not in data/csv")
             out.setdefault(lang, {})[key] = html
     errors += [f"content/fi/{page}.md is missing" for page in CONTENT_PAGES if page not in out.get("fi", {})]
+    errors += [f"content/<language>/{page}.md is missing" for page in CONTENT_PAGE_KINDS
+               if not any(page in texts for texts in out.values())]
     if errors:
         sys.exit("content/ has errors:\n  " + "\n  ".join(errors))
     return out
@@ -513,9 +532,10 @@ def build_pages(data: dict, i18n: dict, content: dict, generated: str) -> tuple[
 
             def text(key):
                 """The written text for this page from content/, or None: {"html", "lang"}.
-                Falls back to Finnish. Links are made to work from this page: '/x' is the
-                site's own file x, 'kivi:perho1' the page of that stone in this language."""
-                src_lang = lang if key in content.get(lang, {}) else "fi"
+                Falls back to Finnish, then to any language that has it. Links are made to
+                work from this page: '/x' is the site's own file x, 'kivi:perho1' the page
+                of that stone in this language."""
+                src_lang = next((l for l in (lang, "fi", *sorted(content)) if key in content.get(l, {})), "fi")
                 html = content.get(src_lang, {}).get(key)
                 if html is None:
                     return None
@@ -548,6 +568,8 @@ def build_pages(data: dict, i18n: dict, content: dict, generated: str) -> tuple[
         render("sources.html", "sources", sources=data["sources"])
         render("people.html", "people", people=data["people"])
         render("about.html", "about")
+        for page, page_kind in CONTENT_PAGE_KINDS.items():
+            render("page.html", page_kind, page=page)
         for s in data["stones"]:
             render("stone.html", "stone", s["id"], s=s)
         for s in data["sources"]:
