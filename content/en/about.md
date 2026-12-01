@@ -19,6 +19,8 @@ A stone's **status** says whether its existence has been checked on site.
 
 When a stone is on private land, its exact location is not published. On the map, in the API and in the downloads it is shown at the centre of its municipality or village. Stones for which it is not yet known whether they are on private land are shown the same way. Please respect the landowners.
 
+For some stones the sources name only a parish, a village or a farm. These are also shown at the centre of the village or parish, but with a marker of their own (a faded solid ring), so that they can be told apart from stones whose exact place is known but not published (a dashed ring).
+
 ## Use and citation
 
 The data is free to use under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cite it as "Väkikivien juurilla" with the page address. The whole database can be downloaded as [SQLite](/download/stones.sqlite) or [CSV tables](/download/csv.zip), and is also available as [JSON](/api/v1/stones.json). Photographs keep the licences given by their archives.

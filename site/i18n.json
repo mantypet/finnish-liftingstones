@@ -12,6 +12,10 @@
   "nav_about": {"fi": "Tietoa", "en": "About"},
 
   "home_counts": {"fi": "{stones} kiveä, {sources} lähdettä, {people} henkilöä", "en": "{stones} stones, {sources} sources, {people} people"},
+  "map_uncertain": {"fi": "Sijainti tarkentumaton, pitäjä: {parish}. Kartalla näytetään kylän tai pitäjän keskipiste.", "en": "Location not precise, parish: {parish}. The map shows the centre of the village or parish."},
+  "legend_point": {"fi": "Tunnettu sijainti", "en": "Known location"},
+  "legend_hidden": {"fi": "Yksityismaalla tai pääsy selvittämättä: kylän tai pitäjän keskipiste", "en": "On private land or access not yet known: centre of the village or parish"},
+  "legend_uncertain": {"fi": "Sijainti tarkentumaton: kylän tai pitäjän keskipiste", "en": "Location not precise: centre of the village or parish"},
   "home_no_point": {"fi": "{n} kiven sijaintia ei tunneta, joten ne puuttuvat kartalta. Ne löytyvät kaikki kivilistasta.", "en": "{n} stones have no known location and are not on the map. All of them are in the stone list."},
   "map_undecided": {"fi": "Ei vielä tiedetä, onko kivi yksityismaalla: kartalla näytetään vain kunnan tai kylän keskipiste.", "en": "Not yet known whether this is on private land: the map shows only the centre of the municipality or village."},
   "map_private": {"fi": "Yksityismaalla: kartalla näytetään vain kunnan tai kylän keskipiste.", "en": "On private land: the map shows only the centre of the municipality or village."},
@@ -61,6 +65,8 @@
   "loc_private_none": {"fi": "Kivi on yksityismaalla. Tarkkaa sijaintia ei julkaista.", "en": "The stone is on private land. Its exact location is not published."},
   "loc_undecided": {"fi": "Ei vielä tiedetä, onko kivi yksityismaalla. Tarkkaa sijaintia ei julkaista ennen kuin asia on selvitetty; kartalla näkyy paikan {place} keskipiste.", "en": "It is not yet known whether the stone is on private land. Its exact location is not published until that is settled; the map shows the centre of {place}."},
   "loc_undecided_none": {"fi": "Ei vielä tiedetä, onko kivi yksityismaalla. Tarkkaa sijaintia ei julkaista ennen kuin asia on selvitetty.", "en": "It is not yet known whether the stone is on private land. Its exact location is not published until that is settled."},
+  "loc_uncertain": {"fi": "Sijainti tarkentumaton, pitäjä: {parish}. Lähteet eivät kerro kiven tarkkaa paikkaa; kartan merkki on kylän tai pitäjän keskipisteessä ({place}).", "en": "Location not precise, parish: {parish}. The sources do not give the stone's exact place; the marker is at the centre of the village or parish ({place})."},
+  "loc_uncertain_short": {"fi": "sijainti tarkentumaton", "en": "location not precise"},
   "loc_unknown": {"fi": "Sijaintia ei tunneta.", "en": "Location not known."},
   "loc_point_marks": {"fi": "Piste merkitsee: {what}", "en": "The point marks: {what}"},
 

@@ -16,7 +16,8 @@
   {% if s.condition %}<tr><th>{{ t('f_condition') }}</th><td>{{ s.condition }}</td></tr>{% endif %}
   <tr><th>{{ t('f_place') }}</th><td>{{ s.parish or '' }}{% if s.municipality and s.municipality != s.parish %} ({{ s.municipality }}){% endif %}{% if s.place and s.place != s.parish %}<br>{{ s.place }}{% endif %}</td></tr>
   <tr><th>{{ t('f_location') }}</th><td>
-    {% if s.private %}{% if s.point %}{{ t('loc_private', place=s.centre_place) }}{% else %}{{ t('loc_private_none') }}{% endif %}
+    {% if s.location_uncertain %}{{ t('loc_uncertain', parish=s.parish or s.centre_place, place=s.centre_place) }}{% if s.private %}<br>{{ t('loc_private_none') }}{% endif %}
+    {% elif s.private %}{% if s.point %}{{ t('loc_private', place=s.centre_place) }}{% else %}{{ t('loc_private_none') }}{% endif %}
     {% elif s.point_hidden and s.point %}{{ t('loc_undecided', place=s.centre_place) }}
     {% elif s.point_hidden %}{{ t('loc_undecided_none') }}
     {% elif s.point %}{% if s.point.marks %}{{ t('loc_point_marks', what=tv('point_marks', s.point.marks)) }}<br>{% endif %}
@@ -26,7 +27,7 @@
   {% if s.record_confidence != 'certain' %}<tr><th>{{ t('f_record') }}</th><td>{{ tv('confidence', s.record_confidence) }}</td></tr>{% endif %}
 </table>
 {% if s.point %}
-<div id="stone-map" class="map-small" data-lat="{{ s.point.lat }}" data-lon="{{ s.point.lon }}" data-private="{{ 1 if s.point_hidden else 0 }}"></div>
+<div id="stone-map" class="map-small" data-lat="{{ s.point.lat }}" data-lon="{{ s.point.lon }}" data-kind="{{ 'uncertain' if s.location_uncertain else ('private' if s.point_hidden else 'point') }}"></div>
 {% endif %}
 </div>
 {% if s.note %}<p class="note"><strong>{{ t('f_note') }}:</strong> {{ s.note }}</p>{% endif %}
