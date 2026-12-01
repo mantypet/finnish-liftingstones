@@ -1,5 +1,6 @@
 // Maps for Väkikivien juurilla. The big map reads the stone list from the
-// JSON API (api/v1/stones.json); a stone page shows one point.
+// JSON API (api/v1/stones.json, with the build time as ?v= so a browser that saved
+// an older list does not show it beside newer pages); a stone page shows one point.
 (function () {
   function tiles(map) {
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
