@@ -12,7 +12,7 @@
 <table class="facts">
   {% if s.other_names %}<tr><th>{{ t('f_other_names') }}</th><td>{% for n in s.other_names %}<span{% if n.language in ('fi', 'sv') %} lang="{{ n.language }}"{% endif %}>{{ n.name }}</span>{% if not loop.last %}, {% endif %}{% endfor %}</td></tr>{% endif %}
   <tr><th>{{ t('f_type') }}</th><td>{{ tv('stone_type', s.type) }}</td></tr>
-  <tr><th>{{ t('f_status') }}</th><td>{{ tv('stone_status', s.status) }}</td></tr>
+  <tr><th>{{ t('f_status') }}</th><td>{{ tv('stone_status', s.status) }}{% if s.status_checked %} <span class="muted small">({{ t('status_checked') }} {{ d(s.status_checked) }})</span>{% endif %}</td></tr>
   {% if s.condition %}<tr><th>{{ t('f_condition') }}</th><td>{{ s.condition }}</td></tr>{% endif %}
   <tr><th>{{ t('f_place') }}</th><td>{{ s.parish or '' }}{% if s.municipality and s.municipality != s.parish %} ({{ s.municipality }}){% endif %}{% if s.place and s.place != s.parish %}<br>{{ s.place }}{% endif %}</td></tr>
   <tr><th>{{ t('f_location') }}</th><td>

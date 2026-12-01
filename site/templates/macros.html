@@ -27,6 +27,7 @@
     {% if a.original %}<blockquote lang="{{ a.original_language }}">{{ a.original }}</blockquote>{% endif %}
     {% if a.en %}<details><summary>{{ t('excerpt_translation') }}</summary><blockquote lang="en">{{ a.en }}</blockquote></details>{% endif %}
   {% endif %}
+  {% if a.derived_from %}<p class="note">{{ t('derived_from') }} {{ src(a.derived_from) }}</p>{% endif %}
   {% if a.note %}<p class="note">{{ a.note }}</p>{% endif %}
 </article>
 {% endmacro %}

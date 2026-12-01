@@ -64,6 +64,9 @@ CREATE TABLE attestation (
     confidence      TEXT NOT NULL DEFAULT 'certain'
                     CHECK (confidence IN ('certain','probable','possible')),
                     -- how sure we are the passage is about this stone
+    derived_from    TEXT REFERENCES attestation(attestation_id),
+                    -- the earlier passage this one copies or closely repeats, when a later
+                    -- author took the fact from an earlier one: a copy, not a second witness
     note            TEXT
 );
 
@@ -91,6 +94,8 @@ CREATE TABLE stone (
                         'väkikivi','lyftsten','skriftskolsten','junttasten','other')),
     status          TEXT NOT NULL CHECK (status IN ('confirmed','unconfirmed','unknown','lost')),
                     -- does it still exist: confirmed = checked by the researcher
+    status_checked  TEXT,              -- YYYY-MM-DD the researcher last confirmed this status
+                                       -- (the day it was stated, which may be later than the visit)
     condition       TEXT,
     access          TEXT CHECK (access IN ('public','private','museum')),
     sheet_context   TEXT,              -- raw `context` value from the sheet
@@ -145,7 +150,7 @@ CREATE TABLE custom (
                         'manhood test')),
     lift_style      TEXT CHECK (lift_style IN (
                         'off the ground','to the knees','to the chest','into the arms','upright',
-                        'shoulder and throw','over a fence','carry')),
+                        'to the shoulder','shoulder and throw','over a fence','carry')),
     description     TEXT,
     note            TEXT
 );
@@ -291,6 +296,10 @@ SELECT s.stone_id, s.preferred_name, s.stone_type, s.status, s.record_confidence
          WHERE c.stone_id = s.stone_id AND c.field = 'weight') AS weights,
        (SELECT count(DISTINCT a.source_id) FROM attestation a
          WHERE a.stone_id = s.stone_id) AS n_sources,
+       -- sources that speak for themselves: not a reprint and not a passage copied from another
+       (SELECT count(DISTINCT a.source_id) FROM attestation a JOIN source src USING (source_id)
+         WHERE a.stone_id = s.stone_id AND a.derived_from IS NULL
+           AND src.reprint_of IS NULL) AS n_independent_sources,
        (SELECT count(*) FROM link k WHERE (k.to_type = 'stone' AND k.to_id = s.stone_id)
                                       OR (k.from_type = 'stone' AND k.from_id = s.stone_id)) AS n_links
 FROM stone s

@@ -94,6 +94,17 @@ def main() -> int:
         "person with no sourced link":
             "SELECT person_id FROM person WHERE person_id NOT IN "
             "(SELECT from_id FROM link WHERE from_type='person' UNION SELECT to_id FROM link WHERE to_type='person')",
+        "stone whose only evidence is fiction (fiction shows the custom, not a stone)":
+            "SELECT s.stone_id FROM stone s WHERE "
+            "(SELECT count(*) FROM claim c WHERE c.stone_id = s.stone_id) + "
+            "(SELECT count(*) FROM link k WHERE (k.to_type='stone' AND k.to_id = s.stone_id) "
+            " OR (k.from_type='stone' AND k.from_id = s.stone_id)) > 0 "
+            "AND NOT EXISTS (SELECT 1 FROM claim c WHERE c.stone_id = s.stone_id AND c.status <> 'fiction') "
+            "AND NOT EXISTS (SELECT 1 FROM link k WHERE ((k.to_type='stone' AND k.to_id = s.stone_id) "
+            " OR (k.from_type='stone' AND k.from_id = s.stone_id)) AND k.status <> 'fiction')",
+        "passage derived from itself or from a passage in the same source":
+            "SELECT a.attestation_id FROM attestation a JOIN attestation b ON b.attestation_id = a.derived_from "
+            "WHERE a.source_id = b.source_id",
         "stone with more than one current location":
             "SELECT stone_id FROM location WHERE is_current=1 GROUP BY stone_id HAVING count(*) > 1",
         "location with only one of easting and northing":
@@ -114,6 +125,10 @@ def main() -> int:
         for col, value in (("pub_date", pub_date), ("accessed", accessed)):
             if value is not None and not is_date(value):
                 errors.append(f"source {source_id}: {col} '{value}' is not a real YYYY-MM-DD date")
+
+    for stone_id, checked in con.execute("SELECT stone_id, status_checked FROM stone WHERE status_checked IS NOT NULL"):
+        if not is_date(checked):
+            errors.append(f"stone {stone_id}: status_checked '{checked}' is not a real YYYY-MM-DD date")
 
     warn_sql = {
         "stones with no access value (shown at their parish centre until set to public, private or museum)":

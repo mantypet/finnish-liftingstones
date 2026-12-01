@@ -294,6 +294,7 @@ def load(con, had_point: set[str], uncertain: dict[str, str]) -> dict:
         return {"id": a["attestation_id"], "source": src_ref(a["source_id"], a["attestation_id"]),
                 "source_type": s["source_type"], "stone_id": a["stone_id"],
                 "mentioned_name": a["mentioned_name"], "confidence": a["confidence"],
+                "derived_from": a["derived_from"] and src_ref(atts[a["derived_from"]]["source_id"], a["derived_from"]),
                 "note": a["note"], **excerpt(a)}
 
     def place_name(place_id):
@@ -382,7 +383,8 @@ def load(con, had_point: set[str], uncertain: dict[str, str]) -> dict:
 
         stones.append({
             "id": sid, "name": s["preferred_name"], "other_names": names, "type": s["stone_type"],
-            "status": s["status"], "condition": s["condition"], "access": s["access"],
+            "status": s["status"], "status_checked": s["status_checked"],
+            "condition": s["condition"], "access": s["access"],
             "record_confidence": s["record_confidence"], "note": s["note"],
             "parish": v["parish"], "municipality": v["municipality"],
             "place": place_name(loc["place_id"]) if loc else None,

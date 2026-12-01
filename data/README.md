@@ -73,6 +73,14 @@ stone at its village or parish centre as "location not precise".
   name and stone record points to a source. Nothing is stored without one.
 - Reprints point to the original with `source.reprint_of`, so a fact with two
   citations is not mistaken for two independent witnesses.
+- A passage that copies an earlier passage points to it with
+  `attestation.derived_from` (Stejskal 1954 repeats Budkavlen 1929 on Tomas'
+  stone). The stone page says so, and `v_stone.n_independent_sources` leaves
+  reprints and copies out of the count.
+- `stone.status_checked` is the day the researcher last confirmed the stone's
+  status. A book saying a stone "is" somewhere is not a sighting.
+- The build fails if a stone's only evidence is fiction: fiction can show the
+  custom, not a stone.
 
 The sheet and the map are sources too (`sheet20260109`, `map20260530`): the
 stone status, condition and coordinates come from the researcher's own work.
