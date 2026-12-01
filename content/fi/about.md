@@ -1,21 +1,31 @@
 # Tietoa
 
-**Väkikivien juurilla** kokoaa yhteen suomalaisia väkikiviä ja kivennostoperinnettä. Väkikiven nosto on kansanomainen urheiluleikki ja keskeinen osa suomalaisessa kansankulttuurissa esiintyviä voima- ja nostokokeita. Voimien mittaamiseen on käytetty kiviä luultavasti jo esihistoriallisista ajoista, mutta Suomen verrattain nuoren kirjoitetun historian vuoksi vanhimmat viitteet löytyvät 1700-luvulta. Suomalainen väkikiviperinne on rikasta ja paikallisesti vaihtelevaa. Väkikiviä nostamalla on koeteltu mm. rippikoulupoikien aikuisuutta, sulhasen kelpoisuutta tai työn ohessa kuin pyhäpäivän kilpailuissakin kylän vahvinta. Väkikivennosto ei ollut pelkästään miesten laji: Perhossa naiset kilpailivat kivennostossa miesten kanssa, ja Jylhän Marjaanan kaltaiset naiset muistettiin nimeltä "väkikiven nostajina" pitäjän kuuluisimpien voimailijiden rinnalla.
+**Väkikivien juurilla** kokoaa yhteen suomalaisia väkikiviä ja kivennostoperinnettä. Väkikiven nosto on kansanomaisena urheiluleikkinä keskeinen osa suomalaista kansankulttuuria ja siinä esiintyviä voima- ja nostokokeita. Voimien mittaamiseen on käytetty kiviä luultavasti jo esihistoriallisista ajoista, mutta Suomen verrattain nuoren kirjoitetun historian vuoksi vanhimmat tallennetut viitteet ajoittuvat 1700-luvulle.
 
-## Mistä tiedot ovat
+Suomalainen väkikiviperinne on rikasta ja paikallisesti vaihtelevaa. Väkikiviä nostamalla on koeteltu mm. rippikoulupoikien aikuisuutta, sulhasen kelpoisuutta tai työn ohessa kuin pyhäpäivän kilpailuissakin kylän vahvinta. Väkikivennosto ei ollut pelkästään miesten laji: Perhossa naiset kilpailivat kivennostossa miesten kanssa, ja Jylhän Marjaanan kaltaiset naiset muistettiin nimeltä "väkikiven nostajina" pitäjän kuuluisimpien voimailijiden rinnalla.
 
-Tietoja kootaan käsin lähteistä: sanomalehdistä ja aikakauslehdistä (enimmäkseen Kansalliskirjaston [Digi-palvelusta](https://digi.kansalliskirjasto.fi/)), kirjoista, arkistojen valokuvista ([Finna](https://www.finna.fi/)) ja tutkijan omista käynneistä. Jokainen tieto viittaa lähteeseensä ja siihen kohtaan, jossa se mainitaan. Alkuperäiset otteet ovat suomeksi tai ruotsiksi, ja niihin on liitetty englanninkielinen käännös. Ensimmäisten lähteiden ristiinluku on koottu [lähdeanalyysiin](/fi/lahdeanalyysi/) (englanniksi).
+## Tiedonkeruu ja -hallinta
 
-## Miten tietoja luetaan
+Tiedonkeruuprojekti alkoi syksyllä 2025. Valtaosa kerätyistä lähteistä perustuu [Kansalliskirjaston digitoituihin aineistoihin](https://digi.kansalliskirjasto.fi/), kuten sanoma- ja aikakauslehdet ja kirjat sekä arkistojen valokuvat ([Finna](https://www.finna.fi/)). 
 
-Jokaisella väitteellä on kaksi merkintää:
+Tietoja on täydennetty niin kotiseutumuseoiden kuin aktiivisten paikallisyhteisöjen kyselyillä ja haastatteluilla. Jokainen tietue viittaa lähteeseensä, ristiviitteet huomioiden. Alkuperäiset otteet ovat suomeksi tai ruotsiksi, ja niihin on liitetty tekoälyavusteinen englanninkielinen käännös.
+
+Ensimmäisten lähteiden ristiinluku on koottu [lähdeanalyysiin](/fi/lahdeanalyysi/) (englanniksi).
+
+## Tietueiden tulkinta
+
+Väkikivien historiaa on tallentunut kohtalaisesti, mutta systemaattisia tutkimusta on vähän. Tietueisiin on pyritty liittämään arvio lähteiden luotettavuudesta.
+
+Jokaisella väkikiveä tai siihen liittyvää perinnettä koskevalla historiallisella väitteellä on kaksi merkintää:
 
 - **Luonne** kertoo, millainen väite on: *mitattu* (mittaus tai siitä laskettu), *dokumentoitu* (lähde esittää sen tosiasiana), *paikallinen perimätieto* (suullinen tieto todellisista ihmisistä ja paikoista), *taru* (epätodennäköinen tai yliluonnollinen) tai *kaunokirjallisuutta*.
 - **Varmuus** kertoo, kuinka varmoja olemme omasta tulkinnastamme: *varma*, *todennäköinen* tai *mahdollinen*.
 
-Kiven **tila** kertoo, onko kiven olemassaolo tarkistettu paikan päällä.
+- Väkikiven **tila** kertoo, onko kiven olemassaolo vahvistettu paikan päällä.
 
 ## Yksityismaalla olevat kivet
+
+Ensisijainen tavoite on varmistaa, että suomalainen väkikiviperinne tallennetaan ja mahdollisesti paikallistetut kivet ovat turvassa ja niistä pidetään huolta. Osa kivistä ovat yksityismaalla ja niihin liittyy tietoa perheistä ja suvuista. Yksityisyyden suojaa kunnioitetaan.
 
 Jos kivi on yksityismaalla, sen tarkkaa sijaintia ei julkaista. Kartalla, rajapinnassa ja ladattavissa aineistoissa kivi näkyy kunnan tai kylän keskipisteessä. Samoin näytetään kivet, joista ei vielä tiedetä, ovatko ne yksityismaalla. Kunnioitathan maanomistajia.
 
