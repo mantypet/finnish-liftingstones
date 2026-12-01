@@ -116,3 +116,7 @@ l0114,story,nauris_oskari_proposal,features,person,nauris_oskari,emuseokaunisleh
 l0115,story,nauris_oskari_proposal,set_in,place,peltola_vaisala,emuseokaunislehto_talli:hyrynsalmi1-2,local_tradition,certain,
 l0116,custom,stone_carry_contest_kaunislehto,practised_at,stone,hyrynsalmi1,vikholm_email:hyrynsalmi1-2,documented,certain,
 l0117,custom,stone_carry_contest_kaunislehto,practised_in,place,kaunislehto_museum,vikholm_email:hyrynsalmi1-2,documented,certain,
+l0118,person,nilsfafa,eponym_of,stone,sipoo1,sibbo_sibbesgarden_byggnader:sipoo1,documented,certain,
+l0119,person,nilsfafa,carried,stone,sipoo1,sibbo_sibbesgarden_byggnader:sipoo1,local_tradition,certain,"Across Boxvägen, in his youth."
+l0120,person,nilsfafa,lived_at,place,gasterby,sibbo_sibbesgarden_byggnader:sipoo1,documented,certain,Nilsas farm.
+l0121,custom,road_carry_gesterby,practised_at,stone,sipoo1,sibbo_sibbesgarden_byggnader:sipoo1,documented,certain,

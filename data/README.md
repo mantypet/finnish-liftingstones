@@ -119,7 +119,7 @@ From now on the CSVs are the master copy: add and fix data there and run
 - 109 sources added on 2026-11-29 from a Digi search were read in full the same day: 23 false hits were dropped, the Digi copy of *Suomenselän vieriltä* was merged into `paulaharju01011930`, and the rest carry real excerpts. Most are general context; 17 pages are linked to stones, people or customs.
 - Four sources have an id and a date that disagree (`source.date_note`); check them on digi.kansalliskirjasto.fi.
 - Kotiliesi 15.8.1929: the URL points to page 14, the excerpt says page 12.
-- `sipoo1` Nilsfafas lyftån: Stejskal writes "Gästerby, Si."; read as Sibbo (the map agrees), not Sideby.
+- `sipoo1` Nilsfafas lyftån: Stejskal writes "Gästerby, Si."; read as Sibbo, not Sideby. Confirmed 2026-12-01: the stone is at the Sibbesgården museum in Gesterby, Sipoo (Sibbo hembygdsförening). When it was moved there from Boxvägen is not known.
 - `alavus1` Tohnisen äijän kivi: the 1914 text tells of Kyrö church, but Vaasa 9.1.1913 puts the stone itself at Tohninmäki, Töysä (then part of Alavus), so the map is right. No coordinates for Tohninmäki yet.
 - Four map stones (`korsnas1`, `teerijarvi2`, and the sheet's `haapavesi2`, `haapavesi3`) have no source passage yet.
 - `hyrynsalmi1` Nauris-Oskarin väkikivi (issue #11, 2026-11-30): the museum gives 116.6 kg, Kainuun museo's 2023 blog 113 kg. The eMuseo page needs JavaScript, so its text is the researcher's copy. Päivi Kemppainen's photos (sent by email, free to use) and Paulaharju's photo of Nauris-Oskari in *Hyrynsalmen historia* (1988) are not added yet. No coordinates for Peltola or Naurisaho.
