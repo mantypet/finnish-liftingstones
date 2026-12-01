@@ -1,6 +1,6 @@
 stone_id,preferred_name,stone_type,status,condition,access,sheet_context,record_confidence,source_id,note
 ahtari1,Siltalan Kustavin väkikivi,väkikivi,unknown,,museum,,certain,sheet20260109,
-alaveteli1,Tomasasstäinä,skriftskolsten,unknown,,,skriftskolsten,certain,sheet20260109,Preferred name as printed in Budkavlen 1929; the sheet spelled it 'Tomasassstäina'.
+alaveteli1,Tomasasstäinä,skriftskolsten,unknown,,museum,skriftskolsten,certain,sheet20260109,"Preferred name as printed in Budkavlen 1929; the sheet spelled it 'Tomasassstäina'. Presumed to be kept at the Alaveteli local heritage house and museum (Alaveteli kotiseututalo ja museo), which is open to the public; not yet confirmed on site (researcher, 2026-12-01; source kronoby_museot)."
 alavus1,Tohnisen äijän kivi,väkikivi,unknown,,,,certain,map20260530,On the map but not yet in the sources sheet. Suomen Urheilulehti 1914 says Tohni rolled a stone onto the wall of Kyrö church; the map places the stone in Alavus. Check which.
 haapavesi1,Ukko Ritolan väkikivi,väkikivi,unknown,,private,,certain,sheet20260109,
 haapavesi2,Väliahon Heikin väkikivi (porrasoja),väkikivi,unconfirmed,,,local,certain,sheet20260109,
