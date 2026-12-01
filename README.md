@@ -55,3 +55,5 @@ the `SITE_URL` environment variable in the workflow, or change the default in
 ## Licence
 
 The data is licensed CC BY 4.0, see [data/LICENSE.md](data/LICENSE.md).
+
+<!-- Test change for checking the branch ruleset on master. Safe to discard. -->
