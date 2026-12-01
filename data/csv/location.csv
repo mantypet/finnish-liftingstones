@@ -14,7 +14,7 @@ munsala1-sheet,munsala1,munsala_church,,,,272472,7044336,church,,,0,sheet2026010
 oravainen1-sheet,oravainen1,oravais_church,,,,268547,7026851,church,,,0,sheet20260109,certain,
 pietarsaari1-sheet,pietarsaari1,pedersore_church,,,,287327,7066717,church,,,0,sheet20260109,certain,
 uusikaarlepyy1-sheet,uusikaarlepyy1,nykarleby_townhall,,,,277608,7051521,townhall,,,0,sheet20260109,certain,
-munsala2-sheet,munsala2,kantlax,,,,265258,7040295,localheritagemuseum,,,0,sheet20260109,certain,
+munsala2-sheet,munsala2,kantlax_byagard,,,Kantlax byagård,265258,7040295,localheritagemuseum,,0,1,sheet20260109,probable,"Current since 2026-12-01: the researcher says the stone is at Kantlax byagård, and this sheet point (marked as a local heritage museum) lies about 160 m from the shore, matching the page's 'by the water'. OpenStreetMap does not name the village hall, so the building could not be matched exactly."
 hyrynsalmi1-map,hyrynsalmi1,hyrynsalmi,,,,565571,7167265,,,,1,map20260530,certain,
 alaveteli1-map,alaveteli1,klockarbacken,,,,319342,7068699,,,,1,map20260530,certain,Preferred over the sheet point because the map is newer (guess).
 teerijarvi1-map,teerijarvi1,terjarv,,,,326563,7050819,,,,1,map20260530,certain,Preferred over the sheet point because the map is newer (guess).
@@ -23,13 +23,13 @@ pietarsaari1-map,pietarsaari1,pedersore_church,,,,287261,7066739,,,,1,map2026053
 teerijarvi2-map,teerijarvi2,terjarv,,,,326006,7050996,,,,1,map20260530,probable,Historic parish is a guess.
 uusikaarlepyy1-map,uusikaarlepyy1,nykarleby_townhall,,,,277515,7052720,,,1,1,map20260530,certain,Preferred over the sheet point because the map is newer (guess).
 munsala1-map,munsala1,munsala_church,,,,272354,7044358,,,,1,map20260530,certain,Preferred over the sheet point because the map is newer (guess).
-munsala2-map,munsala2,kantlax,,,,266005,7040941,,,,1,map20260530,certain,Preferred over the sheet point because the map is newer (guess).
+munsala2-map,munsala2,kantlax,,,,266005,7040941,,,,0,map20260530,certain,"Was preferred over the sheet point because the map is newer (guess). Replaced 2026-12-01 by the sheet point (about 990 m south-west): this point is about 1 km from the shore, by Skyttasintie, not at the village hall."
 mustasaari1-map,mustasaari1,korsholm,,,,233365,7014587,,,,1,map20260530,certain,
 korsnas1-map,korsnas1,korsnas,,,,196380,6971086,,,1,1,map20260530,certain,
 perho3-map,perho3,perho,,,,382076,7023994,,,1,1,map20260530,certain,
 perho1-map,perho1,poranen,,,,361503,7005778,,,,1,map20260530,certain,Preferred over the sheet point because the map is newer (guess).
 perho2-map,perho2,jylha,,,,376080,7008985,,,1,1,map20260530,certain,
-alavus1-map,alavus1,alavus,,,,336118,6956737,,,,1,map20260530,certain,
+alavus1-map,alavus1,alavus,,,,336118,6956737,,,,0,map20260530,certain,Replaced 2026-12-01 by the OpenStreetMap point (about 75 m west).
 sysma1-map,sysma1,sysma,,,,433933,6828480,,,,1,map20260530,certain,Moved by the researcher on 2026-05-30 (commit 'edit mattilan mummu location'). Preferred over the sheet point because the map is newer (guess).
 sipoo1-map,sipoo1,gasterby,,,,404498,6689831,,,,1,map20260530,certain,
 jomala1-map,jomala1,bjorsby,,,,110147,6693064,,,1,1,map20260530,certain,
@@ -40,7 +40,7 @@ uusikaarlepyy2-finlandssvenskafolkdiktning2sagner1928,uusikaarlepyy2,jutas,,,"By
 impilahti1-laatokka29061937,impilahti1,huunukka,,,"Jaatinen's field, Huunukka",,,,,,1,laatokka29061937,certain,No coordinates yet.
 hietama1-sisasuomi11061938,hietama1,hietama,,,"At Lepola, Hietama",,,,,,1,sisasuomi11061938,probable,No coordinates yet.
 nurmes1-uusisuometar11091888,nurmes1,nurmes,,,"Nurmes, folk festival ground (1888)",,,,,,1,uusisuometar11091888,certain,No coordinates yet.
-alavus1-vaasa09011913,alavus1,tohninmaki,,,"Edge of Tohninmäki, Töysä, by Tohni's old church road",,,,,,0,vaasa09011913,probable,No coordinates; the map point stays current.
+alavus1-vaasa09011913,alavus1,tohninmaki,,,"Edge of Tohninmäki, Töysä, by Tohni's old church road",,,,,,0,vaasa09011913,probable,No coordinates; see alavus1-osm.
 perho3-paulaharju01011930,perho3,salamajarvi_kalliosaari,,,"Kalliosaari near the outlet of the Sallauvenjoki, Salamajärvi, resting on smaller stones",,,,,,0,paulaharju01011930,probable,No coordinates; the map point stays current.
 pietarsaari1-jakobstadstidning15111946,pietarsaari1,pedersore_church,1946,,Court-house yard (tingshusgården) by Pedersöre church,,,,,,0,jakobstadstidning15111946,probable,Stejskal 1954 says behind the belfry; both by the church. No coordinates.
 mustasaari1-nysto,mustasaari1,karpero_nysto,1880s,1930s,"Yard of the Nysto farm, Karperö",,,,,,0,liftingstones25082025,probable,Arrival in the 1880s is local tradition (Evald Nygård). No coordinates.
@@ -53,3 +53,4 @@ kumlinge1-stenman1968,kumlinge1,enklinge,,,"Enklinge, Kumlinge",,,,,,1,stenman19
 saarijarvi1-sks1949koskela,saarijarvi1,saarijarvi,,,Saarijärvi; Joensuu not yet identified,,,,,,1,sks1949koskela,possible,"Proposed 2026-12-01, awaiting the researcher's approval: the recording was made in Saarijärvi; Joensuu (the strongman's home) is not yet placed."
 sipoo1-sibbesgarden,sipoo1,sibbesgarden,,,"Sibbesgården museum, in the middle of the yard",,,,,,0,sibbo_sibbesgarden_byggnader,certain,"The map point stays current: it is about 15 m from the museum's main building in OpenStreetMap (404484, 6689827), so it already marks the museum yard."
 sipoo1-boxvagen,sipoo1,gasterby,,,"By Boxvägen, Gesterby (original place)",,,,,,0,sibbo_sibbesgarden_byggnader,certain,No coordinates; the page does not say where on the road.
+alavus1-osm,alavus1,tohninmaki,,,"Slope of Tohninmäki, Tohni village, Töysä (by Tohninmäentie)",336044,6956741,stone,,0,1,loytoretket05032015,certain,"OpenStreetMap node 1461219020 'Tohnisen Äijän Kivi' (historic=stone), 62.704480, 23.794497 (checked 2026-12-01). About 75 m west of the 2026-05-30 map point and about 400 m south-west of the cross cairn."
