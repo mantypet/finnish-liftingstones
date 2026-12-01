@@ -76,9 +76,11 @@ LICENCE = {"name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/
 # Path words per language. Changing one breaks shared links: add a redirect instead.
 PATHS = {
     "fi": {"home": "", "stones": "kivet", "stone": "kivi", "sources": "lahteet", "source": "lahde",
-           "people": "henkilot", "person": "henkilo", "about": "tietoa", "analysis": "lahdeanalyysi"},
+           "people": "henkilot", "person": "henkilo", "about": "tietoa", "analysis": "lahdeanalyysi",
+           "tradition": "perinne"},
     "en": {"home": "", "stones": "stones", "stone": "stone", "sources": "sources", "source": "source",
-           "people": "people", "person": "person", "about": "about", "analysis": "source-analysis"},
+           "people": "people", "person": "person", "about": "about", "analysis": "source-analysis",
+           "tradition": "tradition"},
 }
 MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -446,6 +448,7 @@ def load(con, had_point: set[str], uncertain: dict[str, str]) -> dict:
 #
 # content/<language>/home.md, about.md         text of the front page and the about page
 # content/<language>/source-analysis.md        the source analysis page
+# content/<language>/tradition.md              the page on the tradition
 # content/<language>/stones/<stone_id>.md      a longer text shown on that stone's page (optional)
 # content/<language>/people/<person_id>.md     the same for a person (optional)
 #
@@ -454,7 +457,7 @@ def load(con, had_point: set[str], uncertain: dict[str, str]) -> dict:
 # (the source analysis exists only in English). content/README.md explains the writing side.
 
 CONTENT_PAGES = ("home", "about")           # must exist in Finnish
-CONTENT_PAGE_KINDS = {"source-analysis": "analysis"}  # other pages: file name -> kind of page
+CONTENT_PAGE_KINDS = {"source-analysis": "analysis", "tradition": "tradition"}  # other pages: file name -> kind of page
 CONTENT_RECORDS = {"stones": "stone", "people": "person"}  # folder -> kind of page
 # Words that start a link to a record, in any language: [Tomas](henkilo:tomas_masabacka)
 LINK_WORDS = {words[kind]: kind for words in PATHS.values() for kind in ("stone", "source", "person")}

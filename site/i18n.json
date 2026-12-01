@@ -9,6 +9,7 @@
   "nav_stones": {"fi": "Kivet", "en": "Stones"},
   "nav_people": {"fi": "Henkilöt", "en": "People"},
   "nav_sources": {"fi": "Lähteet", "en": "Sources"},
+  "nav_tradition": {"fi": "Perinne", "en": "Tradition"},
   "nav_about": {"fi": "Tietoa", "en": "About"},
 
   "home_counts": {"fi": "{stones} kiveä, {sources} lähdettä, {people} henkilöä", "en": "{stones} stones, {sources} sources, {people} people"},
@@ -106,6 +107,7 @@
 
   "about_title": {"fi": "Tietoa", "en": "About"},
   "analysis_title": {"fi": "Lähdeanalyysi", "en": "Source analysis"},
+  "tradition_title": {"fi": "Väkikiviperinne", "en": "The tradition"},
   "text_only_in.en": {"fi": "Tämä teksti on toistaiseksi vain englanniksi.", "en": "This text is in English."},
   "text_only_in.fi": {"fi": "Tämä teksti on suomeksi.", "en": "This text is so far only in Finnish."},
 
