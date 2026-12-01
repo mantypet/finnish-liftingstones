@@ -19,7 +19,7 @@ perho1,Porasen tuvan väkikivi,väkikivi,confirmed,damaged,private,local,certain
 perho2,Jylhän naisten väkikivi,väkikivi,unconfirmed,,private,local,probable,pohjolanhelleenit01012007,"Added: split from perho1. SKS archive and Pohjolan helleenit 2007 name a 'Jylhän naisten väkikivi' at the Jylhä farm, a different farm from Poranen. Coordinates from docs/stones.json (map, 2026-05-30)."
 perho3,Hiiden äijän väkikivi,väkikivi,unknown,,,,certain,map20260530,On the map but not yet in the sources sheet.
 pietarsaari1,Skriftskolsten 2 (name?),skriftskolsten,unknown,,public,skriftskolsten,certain,sheet20260109,
-sipoo1,Nilsfafas lyftån,lyftsten,unknown,,,lyftsten,certain,stejskal1954,"Added: Stejskal 1954 ('i Gästerby, Si.'). Gästerby is a village in Sibbo/Sipoo, and the map has this stone in Sipoo, so 'Si' read as Sibbo, not Sideby (probable). Coordinates from docs/stones.json (map, 2026-05-30)."
+sipoo1,Nilsfafas lyftån,lyftsten,unknown,,museum,lyftsten,certain,stejskal1954,"Added: Stejskal 1954 ('i Gästerby, Si.'). Gästerby is Gesterby in Sibbo/Sipoo; the stone is now in the middle of the yard at the Sibbesgården museum there, which is open to the public (researcher, 2026-12-01; source sibbo_sibbesgarden_byggnader). It originally lay by Boxvägen. Coordinates from docs/stones.json (map, 2026-05-30), which already mark the museum."
 sonkajarvi1,Ison Rönkön kivi,väkikivi,unknown,,public,,certain,sheet20260109,
 sysma1,Mattilan mummu,väkikivi,confirmed,,private,local,certain,sheet20260109,
 teerijarvi1,Risbackasten,lyftsten,confirmed,lost/damaged,,skriftskolsten?,certain,sheet20260109,Sheet context 'skriftskolsten?' was uncertain; type set to what the sources call it.
