@@ -1,6 +1,6 @@
 # Tietoa
 
-**Väkikivien juurilla** kokoaa yhteen suomalaisia väkikiviä ja kivennostoperinnettä. Väkikiven nosto on kansanomainen urheiluleikki ja keskeinen osa suomalaisessa kansankulttuurissa esiintyviä voima- ja nostokokeita. Voimien mittaamiseen on käytetty kiviä luultavasti jo esihistoriallisista ajoista, mutta Suomen verrattain nuoren kirjoitetun historian vuoksi vanhimmat viitteet löytyvät 1700-luvulta. Suomalainen väkikiviperinne on rikasta ja paikallisesti vaihtelevaa. Väkikiviä nostamalla on koeteltu mm. rippikoulupoikien aikuisuutta, sulhasen kelpoisuutta tai työn ohessa kuin pyhäpäivän kilpailuissakin kylän vahvinta.
+**Väkikivien juurilla** kokoaa yhteen suomalaisia väkikiviä ja kivennostoperinnettä. Väkikiven nosto on kansanomainen urheiluleikki ja keskeinen osa suomalaisessa kansankulttuurissa esiintyviä voima- ja nostokokeita. Voimien mittaamiseen on käytetty kiviä luultavasti jo esihistoriallisista ajoista, mutta Suomen verrattain nuoren kirjoitetun historian vuoksi vanhimmat viitteet löytyvät 1700-luvulta. Suomalainen väkikiviperinne on rikasta ja paikallisesti vaihtelevaa. Väkikiviä nostamalla on koeteltu mm. rippikoulupoikien aikuisuutta, sulhasen kelpoisuutta tai työn ohessa kuin pyhäpäivän kilpailuissakin kylän vahvinta. Väkikivennosto ei ollut pelkästään miesten laji: Perhossa naiset kilpailivat kivennostossa miesten kanssa, ja Jylhän Marjaanan kaltaiset naiset muistettiin nimeltä "väkikiven nostajina" pitäjän kuuluisimpien voimailijiden rinnalla.
 
 ## Mistä tiedot ovat
 
