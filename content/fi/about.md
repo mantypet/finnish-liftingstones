@@ -40,3 +40,5 @@ Aineisto on vapaasti käytettävissä [CC BY 4.0](https://creativecommons.org/li
 Tiedätkö väkikiven tai jotain uutta jostakin kivestä? [Ilmoita havaintoja väkikivestä](https://github.com/mantypet/finnish-liftingstones/issues/new?template=havainto.yml). Löysitkö virheen? Jokaisen kiven sivun alalaidassa on myös linkki korjausehdotukseen.
 
 Molemmat lomakkeet avautuvat GitHubissa, ja lähettämiseen tarvitaan ilmainen GitHub-tunnus. Ilmoitukset ovat julkisia, joten älä kirjoita niihin yksityismaalla olevan kiven tarkkaa sijaintia tai muiden ihmisten yhteystietoja. Kaikki ilmoitukset näkyvät [GitHubissa](https://github.com/mantypet/finnish-liftingstones/issues).
+
+Vinkkejä voi lähettää myös Instagramissa, [@thefinnosophersstones](https://www.instagram.com/thefinnosophersstones/), viestinä tai kommenttina, eikä siihen tarvita GitHub-tunnusta. Vinkit kirjataan GitHubiin julkisiksi havaintoilmoituksiksi ilman lähettäjän nimeä tai muita henkilötietoja.

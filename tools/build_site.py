@@ -69,6 +69,7 @@ CONTENT = ROOT / "content"
 OUT = ROOT / "_site"
 LANGS = ("fi", "en")
 REPO = "https://github.com/mantypet/finnish-liftingstones"
+INSTAGRAM = "https://www.instagram.com/thefinnosophersstones/"
 SITE_URL = os.environ.get("SITE_URL", "https://mantypet.github.io/finnish-liftingstones/").rstrip("/") + "/"
 API_VERSION = 1
 LICENCE = {"name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}
@@ -614,7 +615,7 @@ def build_pages(data: dict, i18n: dict, content: dict, generated: str) -> tuple[
                 return {"html": markupsafe.Markup(LINK_RE.sub(fix, html)), "lang": src_lang}
 
             html = env.get_template(template).render(
-                lang=lang, root=root, t=t, tv=tv, u=u, d=d, icon=icon, asset=asset, kind=kind, repo=REPO, generated=generated,
+                lang=lang, root=root, t=t, tv=tv, u=u, d=d, icon=icon, asset=asset, kind=kind, repo=REPO, instagram=INSTAGRAM, generated=generated,
                 text=text,
                 twins=[(l, i18n["lang_name"][l], root + page_path(l, kind, ident)) for l in other],
                 canonical=SITE_URL + rel,
