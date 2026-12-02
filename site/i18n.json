@@ -94,7 +94,9 @@
   "lift_style": {"fi": "Nostotapa", "en": "Lift"},
   "notes_in_english": {"fi": "Tutkijan huomiot ovat toistaiseksi englanniksi.", "en": ""},
 
-  "suggest": {"fi": "Ehdota korjausta tai lisäystä", "en": "Suggest a correction or addition"},
+  "suggest": {"fi": "Ehdota korjausta", "en": "Suggest a correction"},
+  "github_note_both": {"fi": "Lomakkeet avautuvat GitHubissa. Lähettämiseen tarvitaan ilmainen GitHub-tunnus, ja ilmoitukset ovat julkisia.", "en": "Both forms open on GitHub. Sending them needs a free GitHub account, and reports are public."},
+  "observe_stone": {"fi": "Ilmoita havainto tästä kivestä", "en": "Report an observation of this stone"},
   "report_new_ask": {"fi": "Tiedätkö väkikiven tai jotain uutta jostakin kivestä?", "en": "Do you know a lifting stone, or something new about one?"},
   "report_new": {"fi": "Ilmoita havaintoja väkikivestä", "en": "Report observations of a lifting stone"},
   "github_note": {"fi": "Lomake avautuu GitHubissa. Lähettämiseen tarvitaan ilmainen GitHub-tunnus, ja ilmoitukset ovat julkisia.", "en": "The form opens on GitHub. Sending it needs a free GitHub account, and reports are public."},
