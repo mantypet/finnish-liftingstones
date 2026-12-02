@@ -35,8 +35,8 @@ Osasta kivistä lähteet kertovat vain pitäjän, kylän tai talon, ja osan kivi
 
 Aineisto on vapaasti käytettävissä [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fi) -lisenssillä. Mainitse lähteenä ”Väkikivien juurilla” ja sivun osoite. Koko aineiston voi ladata [SQLite-tietokantana](/download/stones.sqlite) tai [CSV-taulukoina](/download/csv.zip), ja tiedot ovat saatavilla myös [JSON-muodossa](/api/v1/stones.json). Valokuvien omat lisenssit ovat niiden arkistoissa.
 
-## Korjaukset ja uudet kivet
+## Korjaukset ja havainnot
 
-Tiedätkö väkikiven, jota ei vielä ole täällä? [Ilmoita uusi väkikivi](https://github.com/mantypet/finnish-liftingstones/issues/new?template=havainto.yml). Löysitkö virheen tai tiedätkö lisää jostakin kivestä? Jokaisen kiven sivun alalaidassa on linkki korjausehdotukseen.
+Tiedätkö väkikiven tai jotain uutta jostakin kivestä? [Ilmoita havaintoja väkikivestä](https://github.com/mantypet/finnish-liftingstones/issues/new?template=havainto.yml). Löysitkö virheen? Jokaisen kiven sivun alalaidassa on myös linkki korjausehdotukseen.
 
 Molemmat lomakkeet avautuvat GitHubissa, ja lähettämiseen tarvitaan ilmainen GitHub-tunnus. Ilmoitukset ovat julkisia, joten älä kirjoita niihin yksityismaalla olevan kiven tarkkaa sijaintia tai muiden ihmisten yhteystietoja. Kaikki ilmoitukset näkyvät [GitHubissa](https://github.com/mantypet/finnish-liftingstones/issues).

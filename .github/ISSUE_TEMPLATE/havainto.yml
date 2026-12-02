@@ -1,7 +1,7 @@
-name: Uusi väkikivi / New lifting stone
-description: Ilmoita väkikivi, jota ei vielä ole sivustolla. Report a lifting stone that is not on the site yet.
-title: "Uusi kivi: "
-labels: ["data", "uusi kivi"]
+name: Havainto väkikivestä / Lifting stone observation
+description: Ilmoita väkikivi, jota ei vielä ole sivustolla, tai uutta tietoa jo listatusta kivestä. Report a lifting stone that is not on the site yet, or something new about one that is.
+title: "Havainto: "
+labels: ["data", "havainto"]
 body:
   - type: markdown
     attributes:
@@ -10,9 +10,14 @@ body:
         - yksityismaalla olevan kiven tarkkaa sijaintia, tilan nimeä tai ajo-ohjeita (kylä riittää)
         - muiden ihmisten yhteystietoja tai heidän viestejään ilman lupaa
 
-        Onko kivi jo sivustolla? Käytä silloin kiven sivun alalaidan linkkiä *Ehdota korjausta tai lisäystä*.
+        Onko kivi jo sivustolla? Kirjoita sen tunnus alle. Virheen korjaamiseen voit käyttää myös kiven sivun alalaidan linkkiä *Ehdota korjausta tai lisäystä*.
 
-        **This report is public and stays visible**, even if edited later. Please do not post the exact location of a stone on private land, farm names or directions (the village is enough), or other people's contact details or messages without their permission. If the stone is already on the site, use the link at the bottom of its page instead.
+        **This report is public and stays visible**, even if edited later. Please do not post the exact location of a stone on private land, farm names or directions (the village is enough), or other people's contact details or messages without their permission. If the stone is already on the site, give its id below. To fix a mistake you can also use the link at the bottom of the stone's page.
+  - type: input
+    id: stone
+    attributes:
+      label: Kiven tunnus / Stone id
+      description: Jos kivi on jo sivustolla, sen sivun osoitteen loppuosa, esim. perho1. Tyhjä, jos kivi on uusi. If the stone is already on the site, the end of its page address, e.g. perho1. Leave empty for a new stone.
   - type: input
     id: name
     attributes:
@@ -45,8 +50,8 @@ body:
   - type: textarea
     id: what
     attributes:
-      label: Mitä kivestä tiedetään? / What is known about the stone?
-      description: Esim. paino tai koko, kuka sitä nosti ja milloin, kertomuksia, onko kivi yhä paikallaan. For example its weight or size, who lifted it and when, stories, whether it is still there.
+      label: Havainto / Your observation
+      description: Mitä näit, kuulit tai luit kivestä? Esim. paino tai koko, kuka sitä nosti ja milloin, kertomuksia, onko kivi yhä paikallaan. What did you see, hear or read about the stone? For example its weight or size, who lifted it and when, stories, whether it is still there.
     validations:
       required: true
   - type: dropdown

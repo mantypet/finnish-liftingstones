@@ -25,8 +25,8 @@ For some stones the sources name only a parish, a village or a farm, and for som
 
 The data is free to use under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cite it as "Väkikivien juurilla" with the page address. The whole database can be downloaded as [SQLite](/download/stones.sqlite) or [CSV tables](/download/csv.zip), and is also available as [JSON](/api/v1/stones.json). Photographs keep the licences given by their archives.
 
-## Corrections and new stones
+## Corrections and observations
 
-Do you know a lifting stone that is not here yet? [Report a new lifting stone](https://github.com/mantypet/finnish-liftingstones/issues/new?template=havainto.yml). Did you find a mistake, or do you know more about a stone? Each stone's page has a link for suggesting a correction at the bottom.
+Do you know a lifting stone, or something new about one? [Report observations of a lifting stone](https://github.com/mantypet/finnish-liftingstones/issues/new?template=havainto.yml). Did you find a mistake? Each stone's page also has a link for suggesting a correction at the bottom.
 
 Both forms open on GitHub, and sending them needs a free GitHub account. Reports are public, so please do not include the exact location of a stone on private land or other people's contact details. All reports can be seen on [GitHub](https://github.com/mantypet/finnish-liftingstones/issues).
