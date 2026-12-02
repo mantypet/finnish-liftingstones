@@ -1,24 +1,35 @@
-name: Korjaus tai lisäys / Correction or addition
-description: Ehdota korjausta kiven tietoihin tai uutta kiveä. Suggest a correction to a stone or a new stone.
+name: Korjaus / Correction
+description: Korjaa virhe sivustolla jo olevan kiven tiedoissa. Fix a mistake in the details of a stone that is already on the site.
+title: "Korjaus: "
 labels: ["data"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **Ilmoitus on julkinen ja jää pysyvästi näkyviin**, myös jos sitä myöhemmin muokataan. Älä kirjoita:
+        - yksityismaalla olevan kiven tarkkaa sijaintia, tilan nimeä tai ajo-ohjeita
+        - muiden ihmisten yhteystietoja tai heidän viestejään ilman lupaa
+
+        Uusi kivi tai uutta tietoa kivestä? Käytä lomaketta *Havainto väkikivestä*.
+
+        **This report is public and stays visible**, even if edited later. Please do not post the exact location of a stone on private land, farm names or directions, or other people's contact details or messages without their permission. For a new stone or new information about a stone, use the form *Lifting stone observation*.
   - type: input
     id: stone
     attributes:
       label: Kiven tunnus / Stone id
-      description: Kiven sivun osoitteen loppuosa, esim. perho1. Tyhjä, jos kyseessä on uusi kivi. The end of the stone page's address, e.g. perho1. Leave empty for a new stone.
+      description: Kiven sivun osoitteen loppuosa, esim. perho1. The end of the stone page's address, e.g. perho1.
+    validations:
+      required: true
   - type: textarea
     id: what
     attributes:
-      label: Mikä pitäisi korjata tai lisätä? / What should change?
+      label: Mikä on väärin ja miten sen pitäisi olla? / What is wrong and what should it say?
     validations:
       required: true
   - type: textarea
     id: source
     attributes:
       label: Lähde / Source
-      description: Mistä tieto on peräisin? Linkki, kirja, lehti tai oma havainto. Where does this come from? A link, book, newspaper or your own visit.
-  - type: markdown
-    attributes:
-      value: |
-        Älä kirjoita yksityismaalla olevan kiven tarkkaa sijaintia julkisesti. Do not post the exact location of a stone on private land here.
+      description: Mistä oikea tieto on peräisin? Linkki, kirjan nimi ja sivu, lehden nimi ja päivämäärä, tai milloin kävit itse paikalla. Where does the correct information come from? A link, book title and page, newspaper name and date, or when you visited yourself.
+    validations:
+      required: true

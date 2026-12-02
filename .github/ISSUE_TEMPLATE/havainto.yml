@@ -10,9 +10,9 @@ body:
         - yksityismaalla olevan kiven tarkkaa sijaintia, tilan nimeä tai ajo-ohjeita (kylä riittää)
         - muiden ihmisten yhteystietoja tai heidän viestejään ilman lupaa
 
-        Onko kivi jo sivustolla? Kirjoita sen tunnus alle. Virheen korjaamiseen voit käyttää myös kiven sivun alalaidan linkkiä *Ehdota korjausta tai lisäystä*.
+        Onko kivi jo sivustolla? Kirjoita sen tunnus alle. Virheen korjaamiseen on oma lomake, joka aukeaa kiven sivun alalaidan linkistä *Ehdota korjausta*.
 
-        **This report is public and stays visible**, even if edited later. Please do not post the exact location of a stone on private land, farm names or directions (the village is enough), or other people's contact details or messages without their permission. If the stone is already on the site, give its id below. To fix a mistake you can also use the link at the bottom of the stone's page.
+        **This report is public and stays visible**, even if edited later. Please do not post the exact location of a stone on private land, farm names or directions (the village is enough), or other people's contact details or messages without their permission. If the stone is already on the site, give its id below. To fix a mistake, use the separate form behind the link *Suggest a correction* at the bottom of the stone's page.
   - type: input
     id: stone
     attributes:
