@@ -119,6 +119,7 @@
 
 <p class="suggest"><a href="{{ repo }}/issues/new?template=korjaus.yml&amp;title={{ ('Korjaus: ' ~ s.name ~ ' (' ~ s.id ~ ')')|urlencode }}&amp;stone={{ s.id|urlencode }}">{{ t('suggest') }}</a>
  · <a href="{{ root }}api/v1/stones/{{ s.id }}.json">JSON</a></p>
+<p class="muted small">{{ t('github_note') }}</p>
 {% endblock %}
 {% block scripts %}
 {% if s.point %}

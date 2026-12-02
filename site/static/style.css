@@ -86,6 +86,7 @@ table { border-collapse: collapse; width: 100%; }
 .plain { padding-left: 1.1rem; }
 .plain li { margin-bottom: 0.5rem; }
 .suggest { margin-top: 2rem; }
+.report-new { margin-top: 1.5rem; }
 .prose { max-width: 44rem; }
 /* long texts with tables (the source analysis): wide tables scroll sideways inside the page */
 .prose-wide { max-width: 72rem; }
