@@ -30,3 +30,5 @@ The data is free to use under [CC BY 4.0](https://creativecommons.org/licenses/b
 Do you know a lifting stone, or something new about one? [Report observations of a lifting stone](https://github.com/mantypet/finnish-liftingstones/issues/new?template=havainto.yml). Did you find a mistake? Each stone's page also has a link for suggesting a correction at the bottom.
 
 Both forms open on GitHub, and sending them needs a free GitHub account. Reports are public, so please do not include the exact location of a stone on private land or other people's contact details. All reports can be seen on [GitHub](https://github.com/mantypet/finnish-liftingstones/issues).
+
+Tips can also be sent on Instagram, [@thefinnosophersstones](https://www.instagram.com/thefinnosophersstones/), as a message or a comment, with no GitHub account needed. Tips are logged on GitHub as public observation reports, without the sender's name or other personal details.
