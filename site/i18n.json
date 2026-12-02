@@ -95,6 +95,9 @@
   "notes_in_english": {"fi": "Tutkijan huomiot ovat toistaiseksi englanniksi.", "en": ""},
 
   "suggest": {"fi": "Ehdota korjausta tai lisäystä", "en": "Suggest a correction or addition"},
+  "report_new_ask": {"fi": "Tiedätkö väkikiven, jota ei vielä ole täällä?", "en": "Do you know a lifting stone that is not here yet?"},
+  "report_new": {"fi": "Ilmoita uusi väkikivi", "en": "Report a new lifting stone"},
+  "github_note": {"fi": "Lomake avautuu GitHubissa. Lähettämiseen tarvitaan ilmainen GitHub-tunnus, ja ilmoitukset ovat julkisia.", "en": "The form opens on GitHub. Sending it needs a free GitHub account, and reports are public."},
   "download": {"fi": "Lataa aineisto", "en": "Download the data"},
   "download_sqlite": {"fi": "SQLite-tietokanta", "en": "SQLite database"},
   "download_csv": {"fi": "CSV-taulukot (zip)", "en": "CSV tables (zip)"},

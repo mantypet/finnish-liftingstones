@@ -20,5 +20,6 @@
   {% endfor %}
   </tbody>
 </table>
+<p class="report-new">{{ t('report_new_ask') }} <a href="{{ repo }}/issues/new?template=havainto.yml">{{ t('report_new') }}</a><br><span class="muted small">{{ t('github_note') }}</span></p>
 {% endblock %}
 {% block scripts %}<script src="{{ asset('list.js') }}"></script>{% endblock %}

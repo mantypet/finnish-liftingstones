@@ -20,6 +20,7 @@
   <li><span class="stone-dot uncertain"></span>{{ t('legend_uncertain') }}</li>
 </ul>
 {% if n_no_point %}<p class="muted">{{ t('home_no_point', n=n_no_point) }} <a href="{{ u('stones') }}">{{ t('nav_stones') }} →</a></p>{% endif %}
+<p class="report-new">{{ t('report_new_ask') }} <a href="{{ repo }}/issues/new?template=havainto.yml">{{ t('report_new') }}</a><br><span class="muted small">{{ t('github_note') }}</span></p>
 {% endblock %}
 {% block scripts %}
 <script src="{{ asset('leaflet/leaflet.js') }}"></script>

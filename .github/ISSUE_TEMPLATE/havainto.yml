@@ -1,0 +1,76 @@
+name: Uusi väkikivi / New lifting stone
+description: Ilmoita väkikivi, jota ei vielä ole sivustolla. Report a lifting stone that is not on the site yet.
+title: "Uusi kivi: "
+labels: ["data", "uusi kivi"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Ilmoitus on julkinen ja jää pysyvästi näkyviin**, myös jos sitä myöhemmin muokataan. Älä kirjoita:
+        - yksityismaalla olevan kiven tarkkaa sijaintia, tilan nimeä tai ajo-ohjeita (kylä riittää)
+        - muiden ihmisten yhteystietoja tai heidän viestejään ilman lupaa
+
+        Onko kivi jo sivustolla? Käytä silloin kiven sivun alalaidan linkkiä *Ehdota korjausta tai lisäystä*.
+
+        **This report is public and stays visible**, even if edited later. Please do not post the exact location of a stone on private land, farm names or directions (the village is enough), or other people's contact details or messages without their permission. If the stone is already on the site, use the link at the bottom of its page instead.
+  - type: input
+    id: name
+    attributes:
+      label: Kiven nimi / Name of the stone
+      description: Jos kivellä on nimi, esim. "Nauris-Oskarin väkikivi". Tyhjä, jos nimeä ei tiedetä. If the stone has a name. Leave empty if not known.
+  - type: input
+    id: place
+    attributes:
+      label: Kunta ja kylä / Municipality and village
+      description: Esim. "Hyrynsalmi, kirkonkylä". For example "Hyrynsalmi, kirkonkylä".
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: Missä kivi on? / Where is the stone?
+      options:
+        - Julkisella paikalla (kirkonmäki, tienvarsi, puisto) / In a public place (churchyard, roadside, park)
+        - Museossa tai kotiseutualueella / At a museum or local heritage site
+        - Yksityismaalla (pihalla, pellolla) / On private land (a yard, a field)
+        - Kivi on kadonnut tai sen paikkaa ei tiedetä / The stone is lost or its place is not known
+        - En tiedä / I don't know
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Sijainti tarkemmin / Location in more detail
+      description: Vain julkisella paikalla tai museossa olevista kivistä, esim. "kirkon pohjoispuolella portin vieressä". Yksityismaalla olevista kivistä jätä tyhjäksi. Only for stones in a public place or at a museum, e.g. "north of the church, next to the gate". Leave empty for a stone on private land.
+  - type: textarea
+    id: what
+    attributes:
+      label: Mitä kivestä tiedetään? / What is known about the stone?
+      description: Esim. paino tai koko, kuka sitä nosti ja milloin, kertomuksia, onko kivi yhä paikallaan. For example its weight or size, who lifted it and when, stories, whether it is still there.
+    validations:
+      required: true
+  - type: dropdown
+    id: source_kind
+    attributes:
+      label: Mistä tieto on peräisin? / Where does the information come from?
+      multiple: true
+      options:
+        - Kävin itse kiven luona / I have seen the stone myself
+        - Kuulin siitä joltakulta (muistitieto) / I heard about it from someone (oral tradition)
+        - Kirja tai artikkeli / A book or article
+        - Sanomalehti / A newspaper
+        - Arkisto tai museo / An archive or museum
+        - Verkkosivu / A web page
+        - Muu / Other
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Lähteen tiedot / Source details
+      description: Linkki, kirjan nimi ja sivu, lehden nimi ja päivämäärä, tai milloin kävit paikalla. Muistitiedosta kerro, keneltä ja milloin kuulit, mutta älä kirjoita yksityishenkilön nimeä ilman lupaa. A link, book title and page, newspaper name and date, or when you visited. For oral tradition, say when you heard it and from whom, but leave out a private person's name unless they agreed.
+  - type: textarea
+    id: photos
+    attributes:
+      label: Kuvat / Photos
+      description: Valinnainen. Vedä kuvat tähän. Kuvat ovat julkisia, joten lisää vain omia kuviasi tai kuvia, joiden jakamiseen on lupa. Optional. Drag photos here. Photos are public, so add only your own photos or ones you may share.
