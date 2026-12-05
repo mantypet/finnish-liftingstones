@@ -77,3 +77,6 @@ solf,Solf,Sulva,parish,,Mustasaari,Korsholm,499,,,
 solf_church,Solf church,Sulvan kirkko,church,solf,Mustasaari,Korsholm,499,,,Wooden church of 1783-1786.
 kronoby,Kronoby,Kruunupyy,parish,,Kruunupyy,Kronoby,288,,,
 kronoby_belfry,Kronoby belfry,Kruunupyyn kellotapuli,church,kronoby,Kruunupyy,Kronoby,288,,,Free-standing bell tower by Kronoby church.
+rantsila,Rantsila,,parish,,Siikalatva,Siikalatva,,,,Merged into Siikalatva in 2009.
+sipola_rantsila,Sipola,Sipolankylä,village,rantsila,Siikalatva,Siikalatva,,,,
+punkeri_church_site,Siika-Savon saarnahuoneen paikka (Punkerin kirkko),Site of the Siika-Savo preaching house (Punkeri church),site,sipola_rantsila,Siikalatva,Siikalatva,,443905,7141513,Protected heritage site on Punkerinkangas by highway 4 (register 682500012). Centre point = the church memorial stone as given in the register.

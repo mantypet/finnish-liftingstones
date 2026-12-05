@@ -131,3 +131,9 @@ l0129,custom,chest_lift_sibbo,practised_in,place,sibbo,stejskal1954:context,docu
 l0130,custom,bell_lift_solf,practised_in,place,solf_church,ekrem2020:context,documented,certain,
 l0131,custom,clapper_kronoby,practised_in,place,kronoby_belfry,ekrem2020:context,documented,certain,
 l0132,custom,spire_climb_pedersore,practised_in,place,pedersore_church,ekrem2020:context,documented,certain,
+l0133,person,heikki_kokkonen_varmoo,lifted,stone,rantsila1,rahikainen1958:rantsila1,local_tradition,certain,
+l0134,person,heikki_kokkonen_varmoo,eponym_of,stone,rantsila1,rahikainen1958:rantsila1,documented,certain,
+l0135,person,heikki_kokkonen_varmoo,lived_at,place,sipola_rantsila,rahikainen1958:context,documented,certain,From the 1860s until his death in 1904.
+l0136,story,varmoo_double_lift,about,stone,rantsila1,rahikainen1958:rantsila1,local_tradition,certain,
+l0137,story,varmoo_double_lift,features,person,heikki_kokkonen_varmoo,rahikainen1958:rantsila1,local_tradition,certain,
+l0138,story,varmoo_double_lift,set_in,place,sipola_rantsila,rahikainen1958:rantsila1,local_tradition,certain,Beside the Kurra road.
