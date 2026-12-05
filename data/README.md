@@ -139,3 +139,4 @@ From now on the CSVs are the master copy: add and fix data there and run
 - Åbo Akademi's 1984 questionnaire `Lyftstenar` (IF FR F1984/002) has about ten answers that may name more stones.
 - Where the sheet and the map give different coordinates, the map point is current (it is newer); the sheet point is kept.
 - New stones from the Digi pages (`kittila1`, `uusikaarlepyy2`, `impilahti1`, `hietama1`, `nurmes1`) have no coordinates. `nurmes1` has an impossible printed weight (47 leiviskä); `hietama1` needs today's municipality.
+- `rantsila1` Varmoon väkikivi (added 2026-12-05 from observation issue #42): the 1958 and 1980 Rantsila home district books were read from the researcher's photos; their title pages (editor, publisher) are not checked yet. Whether the stones still stand at the Punkeri church site, and whether the big one is the boulder that carries the 1935 church memorial plaque (the register's 'Varmsan kivi'), is not checked on site.
