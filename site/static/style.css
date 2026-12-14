@@ -52,6 +52,11 @@ nav a.lang { color: var(--muted); }
 .lead { font-size: 1.1rem; max-width: 46rem; }
 .counts { color: var(--muted); }
 .map-large { height: 62vh; min-height: 320px; border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0 0.5rem; }
+.map-large { position: relative; }
+.map-error { position: absolute; z-index: 1000; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 90%; padding: 1rem 1.25rem; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.15); text-align: center; }
+.map-error p { margin: 0.25rem 0; }
+.map-error a { color: var(--link); }
+.map-error button { font: inherit; margin-left: 0.75rem; padding: 0.3rem 0.8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--link); cursor: pointer; }
 .map-small { height: 260px; border: 1px solid var(--line); border-radius: 8px; }
 .stone-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
 @media (max-width: 720px) { .stone-top { grid-template-columns: minmax(0, 1fr); } }

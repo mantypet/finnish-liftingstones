@@ -397,6 +397,7 @@ def load(con, had_point: set[str], uncertain: dict[str, str]) -> dict:
                           "ORDER BY name", sid, s["preferred_name"])
         claim_rows = rows(con, "SELECT * FROM claim WHERE stone_id = ? ORDER BY field, claim_id", sid)
         claims = [{"field": c["field"], "value": c["value"], "withheld": c["value"] == WITHHELD,
+                   "value_num": c["value_num"], "value_num_max": c["value_num_max"], "unit": c["unit"],
                    "method": c["method"], "status": c["status"],
                    "confidence": c["confidence"], "note": c["note"],
                    "source": src_ref(atts[c["attestation_id"]]["source_id"], c["attestation_id"])}
@@ -619,6 +620,10 @@ def build_pages(data: dict, i18n: dict, content: dict, generated: str) -> tuple[
                 text = i18n[key][lang] if key in i18n else key
                 return text.format(**kw) if kw else text
 
+            def tvmap(prefix):
+                """All translations of one kind of data value, e.g. stone_type -> {value: label}."""
+                return {k.split(".", 1)[1]: v[lang] for k, v in i18n.items() if k.startswith(prefix + ".")}
+
             def tv(prefix, value):
                 """Translate a data value such as status.local_tradition; unknown values pass through."""
                 if value is None:
@@ -667,7 +672,7 @@ def build_pages(data: dict, i18n: dict, content: dict, generated: str) -> tuple[
                 return {"html": markupsafe.Markup(LINK_RE.sub(fix, html)), "lang": src_lang}
 
             html = env.get_template(template).render(
-                lang=lang, root=root, t=t, tv=tv, u=u, d=d, icon=icon, asset=asset, kind=kind, repo=REPO, instagram=INSTAGRAM, generated=generated,
+                lang=lang, root=root, t=t, tv=tv, tvmap=tvmap, u=u, d=d, icon=icon, asset=asset, kind=kind, repo=REPO, instagram=INSTAGRAM, generated=generated,
                 text=text,
                 twins=[(l, i18n["lang_name"][l], root + page_path(l, kind, ident)) for l in other],
                 canonical=SITE_URL + rel,
@@ -729,6 +734,7 @@ def build_api(data: dict, generated: str) -> None:
                 "location_uncertain": s["location_uncertain"], "centre_place": s["centre_place"],
                 "n_sources": s["n_sources"],
                 "weights": [c["value"] for c in s["claims"] if c["field"] == "weight"],
+                "weight_kg": weight_range([c for c in s["claims"] if c["field"] == "weight"]),
                 "pages": pages("stone", s["id"])} for s in data["stones"]]
     write_json("api/v1/stones.json", {"stones": summary}, generated)
     write_json("api/v1/sources.json", {"sources": [brief(s, "source") for s in data["sources"]]}, generated)
@@ -737,6 +743,21 @@ def build_api(data: dict, generated: str) -> None:
                               ("people", "person", "person")):
         for r in data[key]:
             write_json(f"api/v1/{key}/{r['id']}.json", {folder: {**r, "pages": pages(kind, r["id"])}}, generated)
+
+
+# A weight claim that is a plain value in kilograms: "116.6 kg", "about 92 kg", "between 150 and 200 kg".
+PLAIN_WEIGHT = re.compile(r"(?:about )?\d+(?:\.\d+)? kg|between \d+(?:\.\d+)? and \d+(?:\.\d+)? kg")
+
+
+def weight_range(claims: list[dict]) -> dict | None:
+    """The span of the weights the sources give, for the map popup: {"min", "max", "approx"} in kg.
+    None when there is no weight, or when one is not a plain value in kilograms (a pair of stones,
+    an old unit, a phrase), so that the popup shows the sources' own words instead."""
+    if not claims or not all(c["unit"] == "kg" and PLAIN_WEIGHT.fullmatch(c["value"] or "") for c in claims):
+        return None
+    return {"min": min(c["value_num"] for c in claims),
+            "max": max(c["value_num_max"] or c["value_num"] for c in claims),
+            "approx": any(c["value"].startswith("about") or c["method"] == "estimated" for c in claims)}
 
 
 def build_downloads(con) -> None:

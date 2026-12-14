@@ -23,10 +23,22 @@
 
   var big = document.getElementById('map');
   if (big) {
-    var d = big.dataset, lang = d.lang, root = d.root;
+    var d = big.dataset, lang = d.lang, root = d.root, types = JSON.parse(d.types || '{}');
+    var num = new Intl.NumberFormat(lang === 'fi' ? 'fi-FI' : 'en-GB', { maximumFractionDigits: 1 });
+    // The weights the sources give: one value or a span ("113–116,6 kg"), or, when a weight is not a
+    // plain value in kilograms, the sources' own words with repeats left out.
+    var weight = function (s) {
+      var w = s.weight_kg;
+      if (w) return d.weight + ' ' + (w.approx ? d.weightAbout + ' ' : '') + num.format(w.min) +
+        (w.max !== w.min ? '–' + num.format(w.max) : '') + ' kg';
+      return s.weights.filter(function (v, i, a) { return a.indexOf(v) === i; }).join('; ');
+    };
     var map = L.map(big).setView([64.5, 26.0], 5);
     tiles(map);
-    fetch(d.api).then(function (r) { return r.json(); }).then(function (data) {
+    fetch(d.api).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (data) {
       var bounds = [], shared = {}, placed = {};
       // Several stones can share one place centre: spread them in a small ring so each can be opened.
       data.stones.forEach(function (s) {
@@ -42,8 +54,8 @@
         var status = d['status' + s.status.charAt(0).toUpperCase() + s.status.slice(1)] || s.status;
         var place = [s.parish, s.municipality].filter(function (v, i, a) { return v && a.indexOf(v) === i; }).join(', ');
         var html = '<h3><a href="' + esc(root + s.pages[lang]) + '">' + esc(s.name) + '</a></h3>' +
-          '<p>' + esc(place) + ' · ' + esc(s.type) + ' · ' + esc(status) + '</p>' +
-          (s.weights.length ? '<p>' + s.weights.map(esc).join('; ') + '</p>' : '') +
+          '<p>' + esc(place) + ' · ' + esc(types[s.type] || s.type) + ' · ' + esc(status) + '</p>' +
+          (s.weights.length ? '<p>' + esc(weight(s)) + '</p>' : '') +
           (s.location_uncertain ? '<p><em>' + esc(d.uncertain.replace('{parish}', s.parish || s.centre_place || '')) + '</em></p>' :
            s.point_hidden ? '<p><em>' + esc(s.private ? d.private : d.undecided) + '</em></p>' : '') +
           '<p><a href="' + esc(root + s.pages[lang]) + '">' + esc(d.open) + ' →</a></p>';
@@ -53,7 +65,17 @@
         bounds.push([lat, lon]);
       });
       if (bounds.length) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 8 });
-    }).catch(function (e) { console.error('Could not load the stone list', e); });
+    }).catch(function (e) {
+      console.error('Could not load the stone list', e);
+      // Say so on the map, with the list as a way on and a button to try again.
+      var box = document.createElement('div');
+      box.className = 'map-error';
+      box.setAttribute('role', 'alert');
+      box.innerHTML = '<p>' + esc(d.error) + '</p><p><a href="' + esc(d.list) + '">' + esc(d.errorList) +
+        ' →</a> <button type="button">' + esc(d.errorRetry) + '</button></p>';
+      box.querySelector('button').addEventListener('click', function () { location.reload(); });
+      big.appendChild(box);
+    });
   }
 
   var small = document.getElementById('stone-map');
