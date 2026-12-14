@@ -120,6 +120,8 @@
   "stone_status.unconfirmed": {"fi": "Tarkistamatta", "en": "Unconfirmed"},
   "stone_status.unknown": {"fi": "Ei tietoa", "en": "Not checked"},
   "stone_status.lost": {"fi": "Kadonnut", "en": "Lost"},
+  "condition.damaged": {"fi": "vaurioitunut", "en": "damaged"},
+  "condition.lost/damaged": {"fi": "kadonnut tai vaurioitunut", "en": "lost or damaged"},
 
   "stone_type.väkikivi": {"fi": "väkikivi", "en": "väkikivi (lifting stone)"},
   "stone_type.lyftsten": {"fi": "lyftsten (nostokivi)", "en": "lyftsten (lifting stone)"},

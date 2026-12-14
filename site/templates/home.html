@@ -4,6 +4,7 @@
 {% endblock %}
 {% block content %}
 <section class="intro">
+  <h1>{{ t('site_subtitle') }}</h1>
   {# The opening text is content/<language>/home.md #}
   {% set body = text('home') %}
   <div class="lead"{% if body.lang != lang %} lang="{{ body.lang }}"{% endif %}>{{ body.html }}</div>
