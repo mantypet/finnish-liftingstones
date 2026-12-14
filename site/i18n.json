@@ -99,6 +99,7 @@
   "observe_stone": {"fi": "Ilmoita havainto tästä kivestä", "en": "Report an observation of this stone"},
   "report_new_ask": {"fi": "Tiedätkö väkikiven tai jotain uutta jostakin kivestä?", "en": "Do you know a lifting stone, or something new about one?"},
   "report_new": {"fi": "Ilmoita havaintoja väkikivestä", "en": "Report observations of a lifting stone"},
+  "instagram_ask": {"fi": "Ei GitHub-tunnusta? Lähetä vinkki Instagramissa:", "en": "No GitHub account? Send a tip on Instagram:"},
   "github_note": {"fi": "Lomake avautuu GitHubissa. Lähettämiseen tarvitaan ilmainen GitHub-tunnus, ja ilmoitukset ovat julkisia.", "en": "The form opens on GitHub. Sending it needs a free GitHub account, and reports are public."},
   "download": {"fi": "Lataa aineisto", "en": "Download the data"},
   "download_sqlite": {"fi": "SQLite-tietokanta", "en": "SQLite database"},
