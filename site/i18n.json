@@ -23,6 +23,11 @@
   "map_open_stone": {"fi": "Avaa kiven sivu", "en": "Open the stone's page"},
 
   "stones_title": {"fi": "Kivet", "en": "Stones"},
+  "filter_clear": {"fi": "Tyhjennä haku", "en": "Clear search"},
+  "stones_count": {"fi": "Näytetään {shown} / {total} kiveä", "en": "Showing {shown} of {total} stones"},
+  "stones_none": {"fi": "Hakua vastaavia kiviä ei löytynyt.", "en": "No stones match the search."},
+  "sources_count": {"fi": "Näytetään {shown} / {total} lähdettä", "en": "Showing {shown} of {total} sources"},
+  "sources_none": {"fi": "Hakua vastaavia lähteitä ei löytynyt.", "en": "No sources match the search."},
   "stones_filter": {"fi": "Suodata nimellä tai paikalla", "en": "Filter by name or place"},
   "people_title": {"fi": "Henkilöt", "en": "People"},
   "sources_title": {"fi": "Lähteet", "en": "Sources"},
