@@ -31,6 +31,16 @@ python tools/build_site.py              # checks the database, then writes _site
 python -m http.server -d _site 3000     # view it at http://localhost:3000/
 ```
 
+Browser smoke tests of the built site (map markers, popups, stone list
+search, language switch, downloads, phone width) run in GitHub Actions after
+every build, and a failure stops the deploy. To run them locally:
+
+```
+pip install -r tests/requirements.txt
+python -m playwright install --with-deps chromium
+pytest tests/
+```
+
 Interface words live in `site/i18n.json`. The longer texts (front page
 opening, about page, and optional texts per stone and person) are Markdown
 files in `content/<language>/`; [content/README.md](content/README.md) explains

@@ -1,0 +1,3 @@
+# Browser smoke tests (tests/test_site.py); the site itself needs tools/requirements-site.txt
+playwright==1.66.0
+pytest==9.2.0

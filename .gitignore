@@ -8,3 +8,4 @@ build/
 __pycache__/
 # built website (python tools/build_site.py)
 _site/
+.pytest_cache/
