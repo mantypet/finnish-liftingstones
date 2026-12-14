@@ -199,6 +199,9 @@ CREATE TABLE location (
     precision_m     INTEGER,
     point_imprecise INTEGER CHECK (point_imprecise IN (0,1)),  -- 1: the point is not the stone's
                                        -- own place; the site shows the village or parish centre
+    point_withheld  INTEGER CHECK (point_withheld IN (0,1)),  -- 1: the stone is on private land or its
+                                       -- access is unknown, so its exact point is kept in the private
+                                       -- repo finnish-liftingstones-private, not here (easting/northing empty)
     is_current      INTEGER NOT NULL DEFAULT 0 CHECK (is_current IN (0,1)),
     source_id       TEXT NOT NULL REFERENCES source(source_id),
     confidence      TEXT NOT NULL DEFAULT 'certain'
