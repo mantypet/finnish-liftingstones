@@ -20,6 +20,11 @@
   "home_no_point": {"fi": "{n} kiven sijaintia ei tunneta, joten ne puuttuvat kartalta. Ne löytyvät kaikki kivilistasta.", "en": "{n} stones have no known location and are not on the map. All of them are in the stone list."},
   "map_undecided": {"fi": "Ei vielä tiedetä, onko kivi yksityismaalla: kartalla näytetään vain kunnan tai kylän keskipiste.", "en": "Not yet known whether this is on private land: the map shows only the centre of the municipality or village."},
   "map_private": {"fi": "Yksityismaalla: kartalla näytetään vain kunnan tai kylän keskipiste.", "en": "On private land: the map shows only the centre of the municipality or village."},
+  "map_weight": {"fi": "Paino lähteiden mukaan:", "en": "Weight according to the sources:"},
+  "map_weight_about": {"fi": "n.", "en": "about"},
+  "map_error": {"fi": "Kivien tietoja ei saatu ladattua kartalle.", "en": "The stone data could not be loaded onto the map."},
+  "map_error_list": {"fi": "Katso kivet listana", "en": "See the stones as a list"},
+  "map_error_retry": {"fi": "Yritä uudelleen", "en": "Try again"},
   "map_open_stone": {"fi": "Avaa kiven sivu", "en": "Open the stone's page"},
 
   "stones_title": {"fi": "Kivet", "en": "Stones"},
