@@ -27,7 +27,7 @@ Jokaisella väkikiveä tai siihen liittyvää perinnettä koskevalla historialli
 
 Ensisijainen tavoite on varmistaa, että suomalainen väkikiviperinne tallennetaan ja mahdollisesti paikallistetut kivet ovat turvassa ja niistä pidetään huolta. Osa kivistä ovat yksityismaalla ja niihin liittyy tietoa perheistä ja suvuista. Yksityisyyden suojaa kunnioitetaan.
 
-Jos kivi on yksityismaalla, sen tarkkaa sijaintia ei julkaista. Kartalla, rajapinnassa ja ladattavissa aineistoissa kivi näkyy kunnan tai kylän keskipisteessä. Samoin näytetään kivet, joista ei vielä tiedetä, ovatko ne yksityismaalla. Kunnioitathan maanomistajia.
+Jos kivi on yksityismaalla, sen tarkkaa sijaintia ei julkaista. Kartalla, rajapinnassa ja ladattavissa aineistoissa kivi näkyy kunnan tai kylän keskipisteessä. Samoin näytetään kivet, joista ei vielä tiedetä, ovatko ne yksityismaalla. Näiden kivien paikkaa ei myöskään kuvailla sivuston omissa teksteissä tilan, etäisyyksien tai ilmansuuntien avulla. Lähteiden otteet näytetään sellaisinaan. Kunnioitathan maanomistajia.
 
 Osasta kivistä lähteet kertovat vain pitäjän, kylän tai talon, ja osan kivien tallennettu paikka on epätarkka. Nekin näytetään kartalla kylän tai pitäjän keskipisteessä, mutta omalla merkillään (vaalea yhtenäinen rengas), jotta ne erottuvat kivistä, joiden tarkka paikka tiedetään mutta jätetään julkaisematta (katkoviivarengas).
 

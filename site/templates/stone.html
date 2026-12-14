@@ -43,7 +43,7 @@
   {% for c in s.claims %}
     <tr>
       <td class="nowrap">{{ tv('field', c.field) }}</td>
-      <td>{{ c.value }}{% if c.method %} <span class="muted small">({{ tv('method', c.method) }})</span>{% endif %}{% if c.note %}<br><span class="note small">{{ c.note }}</span>{% endif %}</td>
+      <td>{% if c.withheld %}<span class="muted">{{ t('claim_withheld') }}</span>{% else %}{{ c.value }}{% if c.method %} <span class="muted small">({{ tv('method', c.method) }})</span>{% endif %}{% endif %}{% if c.note %}<br><span class="note small">{{ c.note }}</span>{% endif %}</td>
       <td>{{ badge('status', c.status) }}{% if c.confidence != 'certain' %} {{ badge('confidence', c.confidence) }}{% endif %}</td>
       <td class="small">{{ src(c.source) }}</td>
     </tr>
