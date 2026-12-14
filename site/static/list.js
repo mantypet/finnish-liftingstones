@@ -5,13 +5,26 @@
   var body = table.tBodies[0];
   var input = document.getElementById('filter');
   function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
-  if (input) {
-    input.addEventListener('input', function () {
-      var q = norm(input.value.trim());
-      Array.prototype.forEach.call(body.rows, function (row) {
-        row.hidden = q && norm(row.textContent).indexOf(q) === -1;
-      });
+  var status = document.getElementById('filter-status');
+  var clear = document.getElementById('filter-clear');
+  function filter() {
+    var q = norm(input.value.trim()), shown = 0;
+    Array.prototype.forEach.call(body.rows, function (row) {
+      row.hidden = !!q && norm(row.textContent).indexOf(q) === -1;
+      if (!row.hidden) shown++;
     });
+    if (clear) clear.hidden = !q;
+    if (status) {
+      // The count and the no-results message are read out by screen readers (role=status).
+      status.textContent = shown ? status.dataset.count.replace('{shown}', shown).replace('{total}', body.rows.length)
+                                 : status.dataset.none;
+      status.classList.toggle('none', !shown);
+    }
+  }
+  if (input) {
+    input.addEventListener('input', filter);
+    if (clear) clear.addEventListener('click', function () { input.value = ''; filter(); input.focus(); });
+    if (input.value) filter();  // a value the browser kept after going back
   }
   if (table.classList.contains('sortable')) {
     Array.prototype.forEach.call(table.tHead.rows[0].cells, function (th, col) {

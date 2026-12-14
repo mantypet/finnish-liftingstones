@@ -3,7 +3,12 @@
 {% block content %}
 <h1>{{ t('sources_title') }}</h1>
 <p>{{ t('sources_lead') }}</p>
-<input type="search" id="filter" class="filter" placeholder="{{ t('stones_filter') }}" aria-label="{{ t('stones_filter') }}">
+<div class="filter-bar">
+  <input type="search" id="filter" class="filter" placeholder="{{ t('stones_filter') }}" aria-label="{{ t('stones_filter') }}" aria-describedby="filter-status">
+  <button type="button" id="filter-clear" class="filter-clear" hidden>{{ t('filter_clear') }}</button>
+</div>
+<p id="filter-status" class="filter-status muted small" role="status" aria-live="polite"
+   data-count="{{ t('sources_count') }}" data-none="{{ t('sources_none') }}">{{ t('sources_count', shown=sources|length, total=sources|length) }}</p>
 <table class="list sortable" id="list">
   <thead><tr><th>{{ t('col_date') }}</th><th>{{ t('col_source') }}</th><th>{{ t('col_kind') }}</th><th>{{ t('col_stones') }}</th></tr></thead>
   <tbody>
