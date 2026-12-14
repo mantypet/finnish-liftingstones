@@ -44,6 +44,16 @@ with no `access` value is treated the same way until someone sets it to
 JSON file and download for the real points of those stones and fails if it
 finds one.
 
+The exact points of those stones are not in this repository either. Their
+location rows have empty coordinates and `point_withheld = 1`; the points are
+in the private repository `finnish-liftingstones-private` (its README says how
+to use it). With that repository cloned next to this one, `build_db.py` fills
+the points into the local `build/stones.sqlite` and fails if any of them
+appears in a file here. Without it the build works the same, and the site is
+identical. `build_db.py` also fails if a private or undecided stone has
+coordinates in `data/csv/location.csv`. Older commits of this repository still
+hold the points; history was not rewritten (decision of 2026-12-14).
+
 **JSON API** (`/api/v1/`): `stones.json`, `sources.json`, `people.json` and one
 file per record (`stones/<id>.json`, `sources/<id>.json`, `people/<id>.json`).
 In every record `pages` holds its pages on the site per language (relative to

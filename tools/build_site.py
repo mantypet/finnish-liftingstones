@@ -19,7 +19,10 @@ What it writes:
     sitemap.xml, robots.txt
 
 Privacy: a stone with access = 'private' never has its own point published,
-and neither does a stone whose access is empty (not yet known). Its point is replaced by the centre point of the nearest village or parish
+and neither does a stone whose access is empty (not yet known). Their exact
+points are not in this repository at all (location.point_withheld = 1, the
+points are in the private repository finnish-liftingstones-private, see
+build_db.py). Its point is replaced by the centre point of the nearest village or parish
 above it that has one (place.centre_easting/centre_northing), in the pages,
 the JSON and the downloads alike. If no place above it has a centre point, the
 stone is published with its parish and no point. After writing _site/ the build
@@ -141,11 +144,11 @@ def generalise_private_locations(con) -> None:
     """Replace the points of private stones with their village or parish centre, in place."""
     places = {p["place_id"]: p for p in rows(con, "SELECT * FROM place")}
 
-    # Rows with a point lose it and their farm or site name; rows that only describe
+    # Rows with a point (or a withheld one) get the centre instead and lose their farm or site name; rows that only describe
     # an earlier place (a museum in 1930, say) stay as they are.
     no_centre = set()
     for loc in rows(con, "SELECT l.* FROM location l JOIN stone s USING (stone_id) "
-                         "WHERE " + HIDDEN + " AND l.easting IS NOT NULL"):
+                         "WHERE " + HIDDEN + " AND (l.easting IS NOT NULL OR l.point_withheld = 1)"):
         p, has_centre = public_place(places, loc["place_id"])
         if not has_centre:
             no_centre.add(loc["stone_id"])
@@ -723,12 +726,15 @@ def main() -> int:
     src.close()
     con.row_factory = sqlite3.Row
     real_points = private_points(con)
+    # Hidden stones that have a point, here or (point_withheld) in the private repository.
+    had_point = {p["stone_id"] for p in real_points} | {r["stone_id"] for r in rows(
+        con, "SELECT l.stone_id FROM location l JOIN stone s USING (stone_id) WHERE " + HIDDEN + " AND l.point_withheld = 1")}
     imprecise = imprecise_points(con)
     generalise_private_locations(con)
     uncertain = place_uncertain_locations(con)
 
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    data = load(con, {p["stone_id"] for p in real_points}, uncertain)
+    data = load(con, had_point, uncertain)
     content = load_content(data)
     pages, site_links = build_pages(data, i18n, content, generated)
     build_sitemap(pages, generated)
@@ -755,8 +761,11 @@ def main() -> int:
             print("  " + leak, file=sys.stderr)
         return 1
     print(f"wrote {OUT.relative_to(ROOT)}/: {len(pages)} pages, {len(data['stones'])} stones; "
-          f"no real point of the {len({p['stone_id'] for p in real_points})} private or undecided stones "
-          f"and no imprecise point of the {len({p['stone_id'] for p in imprecise})} other stones found in it")
+          + (f"no real point of the {len({p['stone_id'] for p in real_points})} private or undecided stones and "
+             if real_points else
+             f"the points of the {len(had_point)} private or undecided stones are not in this repository, "
+             "so not searched for; ")
+          + f"no imprecise point of the {len({p['stone_id'] for p in imprecise})} other stones found in it")
     return 0
 
 
