@@ -160,6 +160,54 @@ def generalise_private_locations(con) -> None:
               "centre_easting/centre_northing in place.csv: " + ", ".join(sorted(no_centre)))
 
 
+# Stands in for a location claim of a hidden stone in the pages, the API and the downloads.
+WITHHELD = "(not published: the stone is on private land or its access is not known)"
+
+# Our own words that place a hidden stone more closely than its parish: distances, compass
+# directions, farms. The build fails if one turns up in a note or claim about such a stone.
+PLACE_WORDS = re.compile(
+    r"\b\d+(?:[.,]\d+)?\s?(?:m|km|metres?|meters?|metriä|kilometres?)\b"
+    # a compass word, unless it names a side of the stone itself ("75 cm on the east side")
+    r"|\b(?:(?:north|south)(?:-?(?:east|west))?|east|west|eastern|western|NE|NW|SE|SW)\b(?!\s+side)"
+    r"|\b(?:farms?|farmyards?|homesteads?|crofts?|smallholdings?|gård\w*|hemman\w*|torp\w*)\b", re.IGNORECASE)
+
+
+def withhold_place_text(con) -> None:
+    """For a hidden stone, publish no more of its place in words than on the map: every location
+    claim becomes WITHHELD, and every location row (past ones too) loses its description and is
+    moved up to its village or parish. Source excerpts are kept as printed."""
+    places = {p["place_id"]: p for p in rows(con, "SELECT * FROM place")}
+    con.execute("UPDATE claim SET value = ? WHERE field = 'location' AND stone_id IN "
+                "(SELECT stone_id FROM stone s WHERE " + HIDDEN + ")", (WITHHELD,))
+    for loc in rows(con, "SELECT l.location_id, l.place_id FROM location l JOIN stone s USING (stone_id) "
+                         "WHERE " + HIDDEN):
+        p, _ = public_place(places, loc["place_id"])
+        con.execute("UPDATE location SET description = NULL, place_id = ? WHERE location_id = ?",
+                    (p and p["place_id"], loc["location_id"]))
+    con.commit()
+
+
+def check_place_text(con) -> list[str]:
+    """Our own notes and claims about hidden stones that still place them (PLACE_WORDS)."""
+    hidden = "(SELECT stone_id FROM stone s WHERE " + HIDDEN + ")"
+    texts = [
+        ("stone note", f"SELECT stone_id, stone_id, note FROM stone WHERE stone_id IN {hidden}"),
+        ("claim", f"SELECT stone_id, claim_id, value || ' ' || coalesce(note, '') FROM claim "
+                  f"WHERE stone_id IN {hidden}"),
+        ("location note", f"SELECT stone_id, location_id, note FROM location WHERE stone_id IN {hidden}"),
+        ("passage note", f"SELECT stone_id, attestation_id, note FROM attestation WHERE stone_id IN {hidden}"),
+        ("link note", f"SELECT to_id, link_id, note FROM link WHERE to_type = 'stone' AND to_id IN {hidden}"),
+        ("media caption or note", f"SELECT stone_id, media_id, coalesce(caption, '') || ' ' || coalesce(note, '') "
+                                  f"FROM media WHERE stone_id IN {hidden}"),
+    ]
+    found = []
+    for label, sql in texts:
+        for stone_id, rid, text in con.execute(sql):
+            for m in PLACE_WORDS.finditer(text or ""):
+                found.append(f"{stone_id}: {label} {rid} says '{m.group(0)}'")
+    return found
+
+
 def place_uncertain_locations(con) -> dict[str, str]:
     """Stones whose current location has no point of its own, or a point marked imprecise, get the
     centre of their village or parish, so that they are on the map with a marker of their own. Returns {stone_id: place_id of
@@ -345,7 +393,8 @@ def load(con, had_point: set[str], uncertain: dict[str, str]) -> dict:
         names = rows(con, "SELECT DISTINCT name, language FROM stone_name WHERE stone_id = ? AND name <> ? "
                           "ORDER BY name", sid, s["preferred_name"])
         claim_rows = rows(con, "SELECT * FROM claim WHERE stone_id = ? ORDER BY field, claim_id", sid)
-        claims = [{"field": c["field"], "value": c["value"], "method": c["method"], "status": c["status"],
+        claims = [{"field": c["field"], "value": c["value"], "withheld": c["value"] == WITHHELD,
+                   "method": c["method"], "status": c["status"],
                    "confidence": c["confidence"], "note": c["note"],
                    "source": src_ref(atts[c["attestation_id"]]["source_id"], c["attestation_id"])}
                   for c in claim_rows]
@@ -726,6 +775,14 @@ def main() -> int:
     imprecise = imprecise_points(con)
     generalise_private_locations(con)
     uncertain = place_uncertain_locations(con)
+    withhold_place_text(con)
+    place_text = check_place_text(con)
+    if place_text:
+        print("\nnotes or claims that place a private or undecided stone more closely than its parish "
+              "(reword them in data/csv/, keep the detail in finnish-liftingstones-private):", file=sys.stderr)
+        for f in place_text:
+            print("  " + f, file=sys.stderr)
+        return 1
 
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     data = load(con, {p["stone_id"] for p in real_points}, uncertain)

@@ -42,7 +42,11 @@ centre point of their village or parish (`place.centre_easting`/
 with no `access` value is treated the same way until someone sets it to
 `public`, `private` or `museum`; the build lists those stones as a note. After writing `_site/` the build searches every page,
 JSON file and download for the real points of those stones and fails if it
-finds one.
+finds one. Their location claims and the descriptions of their past locations
+are not published in words either (shown as withheld, places moved up to the
+village or parish), and the build fails if a note or claim about such a stone
+gives a distance, a compass direction or a farm (`PLACE_WORDS` in
+`tools/build_site.py`). Source excerpts are published as printed.
 
 **JSON API** (`/api/v1/`): `stones.json`, `sources.json`, `people.json` and one
 file per record (`stones/<id>.json`, `sources/<id>.json`, `people/<id>.json`).
