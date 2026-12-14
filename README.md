@@ -42,7 +42,21 @@ centre point of their village or parish (`place.centre_easting`/
 with no `access` value is treated the same way until someone sets it to
 `public`, `private` or `museum`; the build lists those stones as a note. After writing `_site/` the build searches every page,
 JSON file and download for the real points of those stones and fails if it
-finds one.
+finds one. Their location claims and the descriptions of their past locations
+are not published in words either (shown as withheld, places moved up to the
+village or parish), and the build fails if a note or claim about such a stone
+gives a distance, a compass direction or a farm (`PLACE_WORDS` in
+`tools/build_site.py`). Source excerpts are published as printed.
+
+The exact points of those stones are not in this repository either. Their
+location rows have empty coordinates and `point_withheld = 1`; the points are
+in the private repository `finnish-liftingstones-private` (its README says how
+to use it). With that repository cloned next to this one, `build_db.py` fills
+the points into the local `build/stones.sqlite` and fails if any of them
+appears in a file here. Without it the build works the same, and the site is
+identical. `build_db.py` also fails if a private or undecided stone has
+coordinates in `data/csv/location.csv`. Older commits of this repository still
+hold the points; history was not rewritten (decision of 2026-12-14).
 
 **JSON API** (`/api/v1/`): `stones.json`, `sources.json`, `people.json` and one
 file per record (`stones/<id>.json`, `sources/<id>.json`, `people/<id>.json`).

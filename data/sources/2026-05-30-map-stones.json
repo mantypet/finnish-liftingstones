@@ -66,10 +66,10 @@
       "location": "Kruunupyy",
       "weight_kg": null,
       "historical": "",
-      "lat": 63.5443,
-      "lon": 23.4983,
-      "northing": 7050996,
-      "easting": 326006,
+      "lat": null,
+      "lon": null,
+      "northing": null,
+      "easting": null,
       "notes": ""
     },
     {
@@ -126,10 +126,10 @@
       "location": "Korsnäs",
       "weight_kg": null,
       "historical": "",
-      "lat": 62.7439,
-      "lon": 21.0516,
-      "northing": 6971086,
-      "easting": 196380,
+      "lat": null,
+      "lon": null,
+      "northing": null,
+      "easting": null,
       "notes": ""
     },
     {
@@ -138,10 +138,10 @@
       "location": "Perho",
       "weight_kg": null,
       "historical": "",
-      "lat": 63.3253,
-      "lon": 24.6453,
-      "northing": 7023994,
-      "easting": 382076,
+      "lat": null,
+      "lon": null,
+      "northing": null,
+      "easting": null,
       "notes": ""
     },
     {
@@ -150,10 +150,10 @@
       "location": "Perho",
       "weight_kg": null,
       "historical": "",
-      "lat": 63.1546,
-      "lon": 24.2506,
-      "northing": 7005778,
-      "easting": 361503,
+      "lat": null,
+      "lon": null,
+      "northing": null,
+      "easting": null,
       "notes": ""
     },
     {
@@ -162,10 +162,10 @@
       "location": "Perho",
       "weight_kg": null,
       "historical": "",
-      "lat": 63.1886,
-      "lon": 24.5372,
-      "northing": 7008985,
-      "easting": 376080,
+      "lat": null,
+      "lon": null,
+      "northing": null,
+      "easting": null,
       "notes": ""
     },
     {
@@ -210,10 +210,10 @@
       "location": "Jomala",
       "weight_kg": null,
       "historical": "",
-      "lat": 60.1871,
-      "lon": 19.9619,
-      "northing": 6693064,
-      "easting": 110147,
+      "lat": null,
+      "lon": null,
+      "northing": null,
+      "easting": null,
       "notes": ""
     }
   ]

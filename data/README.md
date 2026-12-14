@@ -63,6 +63,14 @@ spelling are in `stone_name`. Photos and figures are in `media`.
 A current location whose point is known to be imprecise has
 `point_imprecise = 1`: the point stays in the data, but the site shows the
 stone at its village or parish centre as "location not precise".
+A location of a stone on private land or with unknown access (`stone.access`
+`private` or empty) never has coordinates here: they are left empty, with
+`point_withheld = 1`, and the point is kept in the private repository
+`finnish-liftingstones-private` (`points.csv`). When such a stone becomes
+`public` or `museum`, copy its point back from there and clear
+`point_withheld`; `tools/build_db.py` fails until that is done. The raw files
+in `data/sources/` have those stones' coordinates blanked too; the originals
+are in the private repository.
 
 ### Provenance
 

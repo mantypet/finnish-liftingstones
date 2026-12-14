@@ -5,11 +5,22 @@
 Python standard library only. Fails (exit code 1) if any reference is broken,
 a value is outside its allowed list, a date or coordinate is impossible, or a
 record has no source. Each error names the file and line or the record.
+
+Exact points of stones on private land or with unknown access are not in this
+repository (location.point_withheld = 1). They are in the private repository
+finnish-liftingstones-private. If that is cloned next to this one, or its
+folder is given in the environment variable PRIVATE_DATA_DIR, its points.csv
+is filled into build/stones.sqlite, and every file in this repository is
+searched for those points: the build fails if one is found. Without it the
+database simply has no point for those locations.
 """
 from __future__ import annotations
 
 import csv
+import os
+import re
 import sqlite3
+import zipfile
 from datetime import date
 import sys
 from pathlib import Path
@@ -18,6 +29,12 @@ ROOT = Path(__file__).resolve().parents[1]
 CSV_DIR = ROOT / "data/csv"
 SCHEMA = ROOT / "data/schema.sql"
 DB = ROOT / "build/stones.sqlite"
+PRIVATE_DIR = Path(os.environ.get("PRIVATE_DATA_DIR") or ROOT.parent / "finnish-liftingstones-private")
+# Stones whose exact point is kept out of this repository (same rule as build_site.HIDDEN).
+HIDDEN = "(s.access IS NULL OR s.access = 'private')"
+# Where to look for withheld points that crept back in (build/ and _site/ are not in git).
+SCAN_DIRS = ["data", "tools", "content", "site", ".github"]
+SCAN_SUFFIXES = {".csv", ".json", ".geojson", ".md", ".py", ".sql", ".html", ".js", ".yml", ".yaml", ".txt", ".xlsx"}
 
 # Load order respects foreign keys.
 TABLES = ["source", "place", "stone", "attestation", "person", "story", "story_motif", "story_telling",
@@ -112,6 +129,14 @@ def main() -> int:
         "location point outside Finland (ETRS-TM35FIN, easting first)":
             f"SELECT location_id FROM location WHERE easting NOT BETWEEN {E_RANGE[0]} AND {E_RANGE[1]} "
             f"OR northing NOT BETWEEN {N_RANGE[0]} AND {N_RANGE[1]}",
+        "exact point in the public data of a stone on private land or with unknown access (move it to "
+        "points.csv in finnish-liftingstones-private, empty easting/northing here, set point_withheld = 1)":
+            "SELECT l.location_id FROM location l JOIN stone s USING (stone_id) "
+            "WHERE " + HIDDEN + " AND (l.easting IS NOT NULL OR l.northing IS NOT NULL)",
+        "point_withheld on a stone that is public or in a museum (copy its point back from "
+        "finnish-liftingstones-private and clear point_withheld)":
+            "SELECT l.location_id FROM location l JOIN stone s USING (stone_id) "
+            "WHERE l.point_withheld = 1 AND NOT " + HIDDEN,
         "place centre with only one coordinate or outside Finland":
             "SELECT place_id FROM place WHERE (centre_easting IS NULL) <> (centre_northing IS NULL) "
             f"OR centre_easting NOT BETWEEN {E_RANGE[0]} AND {E_RANGE[1]} "
@@ -136,10 +161,15 @@ def main() -> int:
         "stones with no source passage yet":
             "SELECT stone_id FROM stone WHERE stone_id NOT IN (SELECT stone_id FROM attestation WHERE stone_id IS NOT NULL)",
         "stones with no coordinates":
-            "SELECT stone_id FROM stone WHERE stone_id NOT IN (SELECT stone_id FROM location WHERE easting IS NOT NULL)",
+            "SELECT stone_id FROM stone WHERE stone_id NOT IN "
+            "(SELECT stone_id FROM location WHERE easting IS NOT NULL OR point_withheld = 1)",
         "sources with an open date question":
             "SELECT source_id FROM source WHERE date_note IS NOT NULL",
     }
+
+    withheld = load_private_points(con, errors)
+    if withheld:
+        errors.extend(scan_repo_for_points(withheld))
 
     counts = {t: con.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in TABLES}
     con.close()
@@ -158,6 +188,56 @@ def main() -> int:
         return 1
     print("all checks passed")
     return 0
+
+
+def load_private_points(con, errors: list[str]) -> list[dict]:
+    """Fill the withheld points from finnish-liftingstones-private/points.csv into the database,
+    if that repository is here. Returns the points filled."""
+    path = PRIVATE_DIR / "points.csv"
+    if not path.exists():
+        n = con.execute("SELECT count(*) FROM location WHERE point_withheld = 1").fetchone()[0]
+        if n:
+            print(f"note: {n} withheld point(s) not filled in: no {path} (fine for the public build)")
+        return []
+    withheld = {r[0] for r in con.execute("SELECT location_id FROM location WHERE point_withheld = 1")}
+    points = []
+    with path.open(encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["location_id"] not in withheld:
+                errors.append(f"{path} : {r['location_id']} is not a location with point_withheld = 1 here")
+                continue
+            con.execute("UPDATE location SET easting = ?, northing = ? WHERE location_id = ?",
+                        (int(r["easting"]), int(r["northing"]), r["location_id"]))
+            points.append(r)
+    con.commit()
+    missing = withheld - {p["location_id"] for p in points}
+    if missing:
+        print("note: point_withheld with no point in points.csv: " + ", ".join(sorted(missing)))
+    print(f"filled {len(points)} withheld point(s) from {path}")
+    return points
+
+
+def scan_repo_for_points(points: list[dict]) -> list[str]:
+    """Search this repository's files for the withheld points: easting and northing as whole
+    numbers (or with decimals) in the same file. Spreadsheets are read as the XML inside them."""
+    def texts():
+        for d in SCAN_DIRS:
+            for path in sorted((ROOT / d).rglob("*")):
+                if not path.is_file() or path.suffix not in SCAN_SUFFIXES:
+                    continue
+                if path.suffix == ".xlsx":
+                    with zipfile.ZipFile(path) as z:
+                        yield path, "\n".join(z.read(n).decode("utf-8", "replace")
+                                               for n in z.namelist() if n.endswith(".xml"))
+                else:
+                    yield path, path.read_text(encoding="utf-8", errors="replace")
+
+    found = []
+    for path, text in texts():
+        for p in points:
+            if all(re.search(rf"(?<![\d.]){v}(?![\d])", text) for v in (p["easting"], p["northing"])):
+                found.append(f"withheld point of {p['location_id']} found in {path.relative_to(ROOT)}")
+    return found
 
 
 if __name__ == "__main__":

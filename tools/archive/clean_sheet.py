@@ -117,9 +117,11 @@ STEJSKAL_STONES = [
 
 NEW_STONES = [
     # id, name, region, e, n, coord_ref, status, condition, location_type, context, note
-    ["perho2", "Jylhän naisten väkikivi", "Perho", 376080, 7008985, None, "unconfirmed", None, None, "local",
+    ["perho2", "Jylhän naisten väkikivi", "Perho", None, None,  # point kept in the private repo since 2026-12-14
+     None, "unconfirmed", None, None, "local",
      "Added: split from perho1. SKS archive and Pohjolan helleenit 2007 name a 'Jylhän naisten väkikivi' at the Jylhä farm, a different farm from Poranen. Coordinates from docs/stones.json (map, 2026-05-30)."],
-    ["jomala1", "Björsby lyftsten", "Jomala", 110147, 6693064, None, "unknown", None, None, "lyftsten",
+    ["jomala1", "Björsby lyftsten", "Jomala", None, None,  # point kept in the private repo since 2026-12-14
+     None, "unknown", None, None, "lyftsten",
      "Added: Stejskal 1954 p. D1 and fig. 27. Year 1783 carved into it, egg-shaped. Coordinates from docs/stones.json (map, 2026-05-30)."],
     ["sipoo1", "Nilsfafas lyftån", "Sipoo", 404498, 6689831, None, "unknown", None, None, "lyftsten",
      "Added: Stejskal 1954 ('i Gästerby, Si.'). Gästerby is a village in Sibbo/Sipoo, and the map has this stone in Sipoo, so 'Si' read as Sibbo, not Sideby (probable). Coordinates from docs/stones.json (map, 2026-05-30)."],
