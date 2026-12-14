@@ -28,6 +28,10 @@ jobs:
           python-version: "3.12"
       - run: pip install -r tools/requirements-site.txt
       - run: python tools/build_site.py
+      # Browser smoke tests of the built site (tests/test_site.py). A failure stops the deploy.
+      - run: pip install -r tests/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: pytest tests/ -q
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
