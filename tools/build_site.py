@@ -618,7 +618,7 @@ def build_pages(data: dict, i18n: dict, content: dict, generated: str) -> tuple[
                 lang=lang, root=root, t=t, tv=tv, u=u, d=d, icon=icon, asset=asset, kind=kind, repo=REPO, instagram=INSTAGRAM, generated=generated,
                 text=text,
                 twins=[(l, i18n["lang_name"][l], root + page_path(l, kind, ident)) for l in other],
-                canonical=SITE_URL + rel,
+                canonical=SITE_URL + rel, site_url=SITE_URL,
                 alternates=[(l, SITE_URL + page_path(l, kind, ident)) for l in LANGS],
                 stone_names=data["stone_names"], **ctx)
             write(OUT / rel / "index.html", html)
